@@ -225,12 +225,12 @@ it.skipIf(!desktopRoot)(
           "provider.installation.observed",
           "provider.turn.sent",
         ]);
-        expect(events[0].properties.contractRevision).toBe("11");
+        expect(events[0].properties.contractRevision).toBe("12");
       }
       expect(
         stored.batch.find((event: { event: string }) => event.event === "feature.viewed")
           .properties,
-      ).toMatchObject({ feature: "latex-visual", contractRevision: "11" });
+      ).toMatchObject({ feature: "latex-visual", contractRevision: "12" });
       const visualOutcomes = stored.batch.filter(
         (event: { properties: { operationKind?: string } }) =>
           event.properties.operationKind === "latex-visual-edit",
@@ -241,7 +241,7 @@ it.skipIf(!desktopRoot)(
           trigger: "user",
           durationBucket: "1-5s",
           failureClass: "unknown",
-          contractRevision: "11",
+          contractRevision: "12",
         });
       expect(
         stored.batch.find((event: { event: string }) => event.event === "provider.turn.usage")
