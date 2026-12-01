@@ -261,7 +261,7 @@ it.skipIf(!desktopRoot)(
         actor: "agent",
         entry: "console",
         runtimeSource: "managed",
-        contractRevision: "11",
+        contractRevision: "12",
       });
     } finally {
       await runtime.close();

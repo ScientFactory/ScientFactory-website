@@ -548,7 +548,7 @@ describe("event gateway routes", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toMatchObject({
       status: "ready",
-      contract_revision: "11",
+      contract_revision: "12",
       worker_version: "unavailable",
       worker_version_tag: null,
       worker_version_created_at: null,
