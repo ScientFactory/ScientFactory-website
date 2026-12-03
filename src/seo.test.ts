@@ -14,6 +14,7 @@ const sitemap = readFileSync(new URL("sitemap.xml", publicDirectory), "utf8");
 const publicURLs = [
   "https://scientfactory.com/",
   "https://scientfactory.com/about/",
+  "https://scientfactory.com/mobile/",
   "https://scientfactory.com/docs/getting-started/",
   "https://scientfactory.com/privacy/",
 ] as const;
@@ -23,6 +24,12 @@ describe("search discovery files", () => {
     const redirects = readFileSync(new URL("_redirects", publicDirectory), "utf8");
     expect(redirects).toContain("/download /about/#downloads 301");
     expect(redirects).toContain("/download/ /about/#downloads 301");
+  });
+
+  it("sends the retired Android preview page to the mobile page", () => {
+    const redirects = readFileSync(new URL("_redirects", publicDirectory), "utf8");
+    expect(redirects).toContain("/preview/android /mobile/ 301");
+    expect(redirects).toContain("/preview/android/ /mobile/ 301");
   });
 
   it("redirects the Docs landing page to Getting started", () => {

@@ -1,18 +1,23 @@
 ---
 // FILE: DownloadCards.astro
 // Purpose: Shared per-platform download cards, with a macOS chip switch and a
-//          "For your device" badge on the visitor's platform.
+//          "For your device" badge on the visitor's platform. The phone variant
+//          shows Android and iOS the same way.
 // Layer: Marketing component
-// Depends on: ../lib/releases for the latest release and its installer assets.
+// Depends on: ../lib/releases for the latest release and its installer assets,
+//             ../lib/mobile-downloads for the phone app.
 
-import { faApple, faLinux, faWindows } from "@fortawesome/free-brands-svg-icons";
+import { faAndroid, faApple, faLinux, faWindows } from "@fortawesome/free-brands-svg-icons";
+import { faMobileScreen } from "@fortawesome/free-solid-svg-icons";
+import { ANDROID_APK } from "../lib/mobile-downloads";
 import { LATEST_RELEASE_URL } from "../lib/releases";
 
 interface Props {
   layout?: "vertical" | "horizontal";
+  devices?: "desktop" | "mobile";
 }
 
-const { layout = "vertical" } = Astro.props;
+const { layout = "vertical", devices = "desktop" } = Astro.props;
 
 const iconPath = (icon: typeof faApple) => {
   const [width, height, , , pathData] = icon.icon;
@@ -47,8 +52,68 @@ const chips = [
   { key: "macArm64", label: "Apple silicon" },
   { key: "macX64", label: "Intel" },
 ] as const;
+
+const phones = [
+  { id: "android", name: "Android", icon: iconPath(faAndroid), href: ANDROID_APK.url as string | null },
+  { id: "ios", name: "iPhone", icon: iconPath(faApple), href: null },
+] as const;
+
+const phoneIcon = iconPath(faMobileScreen);
+
 ---
 
+{devices === "mobile" ? (
+<div class:list={["dl", "dl--phones", { "dl--horizontal": layout === "horizontal" }]} data-phone-download-cards>
+  <div class="dl__cards">
+    {
+      phones.map((phone) => (
+        <section class="dl-card" data-platform={phone.id} aria-labelledby={`dl-${phone.id}`}>
+          <p class="dl-card__badge" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+            For your device
+          </p>
+          <h3 class="dl-card__name" id={`dl-${phone.id}`}>{phone.name}</h3>
+          <svg class="dl-card__platform-icon" viewBox={phone.icon.viewBox} aria-hidden="true">
+            <path d={phone.icon.d} />
+          </svg>
+          {phone.href ? (
+            <a
+              class="dl-card__button"
+              href={phone.href}
+              download
+              aria-label={`Download Scient for ${phone.name}`}
+            >
+              Download
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2.5v12.5" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 20h14" />
+              </svg>
+            </a>
+          ) : (
+            <p class="dl-card__soon">Coming soon</p>
+          )}
+        </section>
+      ))
+    }
+  </div>
+
+  <p class="dl__release">
+    <span>Version {ANDROID_APK.version} for Android 7 or later</span>
+    Android may ask you to allow installs from your browser.
+  </p>
+</div>
+) : (
 <div class:list={["dl", { "dl--horizontal": layout === "horizontal" }]} data-download-cards>
   <div class="dl__cards">
     {
@@ -128,7 +193,29 @@ const chips = [
     <span data-release-version></span>
     <a href={LATEST_RELEASE_URL} target="_blank" rel="noopener noreferrer">All downloads and checksums</a>
   </p>
+
+  <p class="dl__mobile">
+    <a href="/mobile/">
+      <svg viewBox={phoneIcon.viewBox} aria-hidden="true"><path d={phoneIcon.d} /></svg>
+      Mobile
+    </a>
+  </p>
 </div>
+)}
+
+<script>
+  // Phone cards: mark the visitor's phone.
+  document.querySelectorAll<HTMLElement>("[data-phone-download-cards]").forEach((root) => {
+    const agent = navigator.userAgent.toLowerCase();
+    const iPadAsMac = /macintosh/.test(agent) && navigator.maxTouchPoints > 1;
+    const detected = /android/.test(agent) ? "android" : /iphone|ipad|ipod/.test(agent) || iPadAsMac ? "ios" : null;
+    if (!detected) return;
+    const card = root.querySelector<HTMLElement>(`[data-platform="${detected}"]`);
+    card?.setAttribute("data-detected", "");
+    const badge = card?.querySelector<HTMLElement>(".dl-card__badge");
+    if (badge) badge.hidden = false;
+  });
+</script>
 
 <script>
   import { detectPlatform } from "../lib/detect-platform";
@@ -497,8 +584,64 @@ const chips = [
     fill: currentColor;
   }
 
+  .dl--phones.dl--horizontal .dl__cards {
+    width: min(100%, 38rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dl-card__soon {
+    margin: 1rem 0 0;
+    padding: 0.38rem 0.95rem;
+    border-radius: 999px;
+    background: var(--dl-track);
+    color: var(--ink-dim);
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+
+  .dl__mobile {
+    margin: 1.1rem 0 0;
+    text-align: center;
+  }
+
+  .dl__mobile a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.95rem;
+    border: 1px solid var(--dl-line);
+    border-radius: 999px;
+    background: var(--dl-card);
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .dl__mobile svg {
+    width: 0.62rem;
+    height: 0.85rem;
+    fill: currentColor;
+  }
+
+  .dl__mobile a:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dl__mobile a:hover {
+      border-color: var(--dl-accent);
+      color: var(--ink);
+    }
+  }
+
   @media (max-width: 720px) {
-    .dl--horizontal .dl__cards {
+    .dl--horizontal .dl__cards,
+    .dl--phones.dl--horizontal .dl__cards {
       width: min(100%, 24rem);
       grid-template-columns: 1fr;
     }
