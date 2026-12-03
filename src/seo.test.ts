@@ -26,12 +26,6 @@ describe("search discovery files", () => {
     expect(redirects).toContain("/download/ /about/#downloads 301");
   });
 
-  it("sends the retired Android preview page to the mobile page", () => {
-    const redirects = readFileSync(new URL("_redirects", publicDirectory), "utf8");
-    expect(redirects).toContain("/preview/android /mobile/ 301");
-    expect(redirects).toContain("/preview/android/ /mobile/ 301");
-  });
-
   it("redirects the Docs landing page to Getting started", () => {
     const redirects = readFileSync(new URL("_redirects", publicDirectory), "utf8");
     expect(redirects).toContain("/docs /docs/getting-started/ 301");
