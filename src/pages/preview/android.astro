@@ -1,0 +1,99 @@
+---
+// Unlisted tester page for the Android preview build. Not in the sitemap or navigation,
+// and marked noindex: share the link only with invited testers.
+import Prose from "../../components/Prose.astro";
+import Layout from "../../layouts/Layout.astro";
+
+const apk = {
+  version: "1.0.0",
+  url: "https://downloads.scientfactory.com/scient-mobile/android-preview/1.0.0-1/Scient-Preview-1.0.0.apk",
+  size: "112 MB",
+  sha256: "376d3eb9b2569ca177e3d0e8b840f295e43bd510c8c12b02ff3a5db22f103023",
+};
+---
+
+<Layout
+  theme="light"
+  title="Scient for Android (Preview) — ScientFactory"
+  description="Preview build of the Scient phone app for invited Android testers."
+  robots="noindex, nofollow"
+>
+  <Prose
+    title="Scient for Android."
+    intro="A preview build for invited testers. It is not a released app."
+  >
+    <section class="content-section" aria-labelledby="preview-download">
+      <p class="content-section__label">Download</p>
+      <div class="content-section__body">
+        <h2 id="preview-download">Install the preview</h2>
+        <p>
+          <a class="apk-button" href={apk.url} download>
+            Download Scient (Preview) {apk.version}
+          </a>
+        </p>
+        <p class="apk-meta">
+          Android 7 or later · {apk.size} · SHA-256 <code>{apk.sha256}</code>
+        </p>
+        <ol>
+          <li>Open this page on your Android phone and tap the download button.</li>
+          <li>Open the downloaded file. If Android asks, allow your browser to install apps.</li>
+          <li>Open <strong>Scient (Preview)</strong> from your apps.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="preview-connect">
+      <p class="content-section__label">Connect</p>
+      <div class="content-section__body">
+        <h2 id="preview-connect">Connect to your computer</h2>
+        <p>The app works with a computer running Scient Desktop.</p>
+        <ol>
+          <li>On the computer, open <strong>Settings → Sharing &amp; access</strong> and create a pairing code.</li>
+          <li>In the phone app, choose <strong>Add environment</strong>, tap to scan, and scan the code.</li>
+        </ol>
+        <p>
+          The phone must be on the same Wi-Fi as the computer, or both on Tailscale. Signing in to Scient Connect does not work in this preview yet.
+        </p>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="preview-test">
+      <p class="content-section__label">Test</p>
+      <div class="content-section__body">
+        <h2 id="preview-test">What to try</h2>
+        <ol>
+          <li>Open an existing conversation and scroll through it.</li>
+          <li>Turn on airplane mode for 30 seconds, then turn it off.</li>
+          <li>Check that the conversation updates again without pairing a second time.</li>
+        </ol>
+        <p>
+          Send what happened, with your phone model and Android version, to
+          <a href="mailto:support@scientfactory.com">support@scientfactory.com</a>.
+        </p>
+      </div>
+    </section>
+  </Prose>
+</Layout>
+
+<style>
+  .apk-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .apk-button:hover {
+    background: var(--accent-hover);
+  }
+
+  .apk-meta {
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+</style>
