@@ -1,0 +1,113 @@
+---
+import DownloadCards from "../components/DownloadCards.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  theme="light"
+  title="Scient for mobile — ScientFactory"
+  description="Download Scient for Android. Follow and continue your work from your phone."
+>
+  <section class="mobile-downloads" aria-labelledby="mobile-title">
+    <div class="mobile-downloads__inner">
+      <h1 id="mobile-title">Scient on your phone</h1>
+      <p>Follow and continue your work from your phone.</p>
+      <DownloadCards devices="mobile" layout="horizontal" />
+    </div>
+  </section>
+
+  <section class="mobile-connect" aria-labelledby="mobile-connect-title">
+    <div class="mobile-connect__inner">
+      <h2 id="mobile-connect-title">Connect to your computer</h2>
+      <p class="mobile-connect__lead">The app works with Scient Desktop on your computer.</p>
+      <div class="mobile-connect__ways">
+        <div class="mobile-connect__way">
+          <h3>From anywhere</h3>
+          <p>
+            On the computer, sign in under <strong>Settings → Sharing &amp; access</strong>. In the app, choose
+            <strong>Add environment → Sign in to Scient Connect</strong> with the same account.
+          </p>
+        </div>
+        <div class="mobile-connect__way">
+          <h3>On the same network</h3>
+          <p>
+            On the computer, create a pairing code under <strong>Settings → Sharing &amp; access</strong>. In the app,
+            choose <strong>Add environment</strong> and scan it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .mobile-downloads {
+    padding: clamp(3rem, 7vw, 5rem) var(--page-gutter) 4.5rem;
+    background: #faf9f6;
+  }
+
+  .mobile-downloads__inner,
+  .mobile-connect__inner {
+    width: min(100%, 66rem);
+    margin-inline: auto;
+  }
+
+  .mobile-downloads h1,
+  .mobile-connect h2 {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.85rem, 2.35vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  .mobile-downloads__inner > p,
+  .mobile-connect__lead {
+    margin: 0.95rem auto 2.7rem;
+    max-width: 32em;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 1.08rem;
+    line-height: 1.48;
+  }
+
+  .mobile-connect {
+    padding: 4.5rem var(--page-gutter) 5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-connect__lead {
+    margin-bottom: 2.2rem;
+  }
+
+  .mobile-connect__ways {
+    width: min(100%, 38rem);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.7rem;
+  }
+
+  .mobile-connect__way h3 {
+    margin: 0 0 0.45rem;
+    color: var(--ink);
+    font-size: 1.06rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .mobile-connect__way p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 720px) {
+    .mobile-connect__ways {
+      width: min(100%, 24rem);
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
