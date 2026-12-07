@@ -1,7 +1,7 @@
 // Generated from scient-desktop/packages/scient-analytics/src/wireContract.ts. Do not edit here.
 // Shared desktop/gateway shape and privacy guard; event and property names are open.
 // Only install.account_observed may carry an email, in its validated email property.
-export const ANALYTICS_CONTRACT_REVISION = "11" as const;
+export const ANALYTICS_CONTRACT_REVISION = "12" as const;
 export const PRIVACY_LEVELS = ["essential", "product", "diagnostic", "contribution"] as const;
 
 export type PrivacyLevel = (typeof PRIVACY_LEVELS)[number];

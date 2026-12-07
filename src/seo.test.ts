@@ -14,6 +14,7 @@ const sitemap = readFileSync(new URL("sitemap.xml", publicDirectory), "utf8");
 const publicURLs = [
   "https://scientfactory.com/",
   "https://scientfactory.com/about/",
+  "https://scientfactory.com/mobile/",
   "https://scientfactory.com/docs/getting-started/",
   "https://scientfactory.com/privacy/",
 ] as const;
