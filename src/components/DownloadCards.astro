@@ -9,7 +9,7 @@
 
 import { faAndroid, faApple, faLinux, faWindows } from "@fortawesome/free-brands-svg-icons";
 import { faMobileScreen } from "@fortawesome/free-solid-svg-icons";
-import { ANDROID_APK } from "../lib/mobile-downloads";
+import { ANDROID_APK, IOS_APP_STORE_URL } from "../lib/mobile-downloads";
 import { LATEST_RELEASE_URL } from "../lib/releases";
 
 interface Props {
@@ -54,8 +54,8 @@ const chips = [
 ] as const;
 
 const phones = [
-  { id: "android", name: "Android", icon: iconPath(faAndroid), href: ANDROID_APK.url as string | null },
-  { id: "ios", name: "iPhone", icon: iconPath(faApple), href: null },
+  { id: "android", name: "Android", icon: iconPath(faAndroid), href: ANDROID_APK.url, store: false },
+  { id: "ios", name: "iPhone", icon: iconPath(faApple), href: IOS_APP_STORE_URL, store: true },
 ] as const;
 
 const phoneIcon = iconPath(faMobileScreen);
@@ -78,7 +78,23 @@ const phoneIcon = iconPath(faMobileScreen);
           <svg class="dl-card__platform-icon" viewBox={phone.icon.viewBox} aria-hidden="true">
             <path d={phone.icon.d} />
           </svg>
-          {phone.href ? (
+          {phone.store ? (
+            <a class="dl-card__button" href={phone.href} aria-label={`Get Scient for ${phone.name} on the App Store`}>
+              App Store
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          ) : (
             <a
               class="dl-card__button"
               href={phone.href}
@@ -100,8 +116,6 @@ const phoneIcon = iconPath(faMobileScreen);
                 <path d="M5 20h14" />
               </svg>
             </a>
-          ) : (
-            <p class="dl-card__soon">Coming soon</p>
           )}
         </section>
       ))
@@ -109,7 +123,7 @@ const phoneIcon = iconPath(faMobileScreen);
   </div>
 
   <p class="dl__release">
-    <span>Version {ANDROID_APK.version} for Android 7 or later</span>
+    <span>Android: version {ANDROID_APK.version} for Android 7 or later</span>
     Android may ask you to allow installs from your browser.
   </p>
 </div>
@@ -589,15 +603,6 @@ const phoneIcon = iconPath(faMobileScreen);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .dl-card__soon {
-    margin: 1rem 0 0;
-    padding: 0.38rem 0.95rem;
-    border-radius: 999px;
-    background: var(--dl-track);
-    color: var(--ink-dim);
-    font-size: 0.84rem;
-    font-weight: 500;
-  }
 
   .dl__mobile {
     margin: 1.1rem 0 0;
