@@ -2190,6 +2190,424 @@
       }
     },
     {
+      "case": "browser.page.loaded:fallbacks",
+      "name": "browser.page.loaded",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.loaded:representative",
+      "name": "browser.page.loaded",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.tab.closed:fallbacks",
+      "name": "browser.tab.closed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.tab.closed:representative",
+      "name": "browser.tab.closed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.blocked:fallbacks",
+      "name": "browser.page.blocked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "block": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.blocked:representative",
+      "name": "browser.page.blocked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "block": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.download.finished:fallbacks",
+      "name": "browser.download.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.download.finished:representative",
+      "name": "browser.download.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.site.viewed:fallbacks",
+      "name": "browser.site.viewed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.site.viewed:representative",
+      "name": "browser.site.viewed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.turn.summary:fallbacks",
+      "name": "browser.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "other",
+        "modelKey": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.turn.summary:representative",
+      "name": "browser.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "antigravity",
+        "modelKey": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.broke:fallbacks",
+      "name": "credential.broke",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "credentialKind": "unknown",
+        "detectedBy": "unknown",
+        "state": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.broke:representative",
+      "name": "credential.broke",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "credentialKind": "unknown",
+        "detectedBy": "unknown",
+        "state": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.restored:fallbacks",
+      "name": "credential.restored",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "via": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.restored:representative",
+      "name": "credential.restored",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "via": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.inventory:fallbacks",
+      "name": "credential.inventory",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "status": "unknown",
+        "ageBucket": "unknown",
+        "count": 0,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.inventory:representative",
+      "name": "credential.inventory",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "status": "unknown",
+        "ageBucket": "unknown",
+        "count": 0,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.repair:fallbacks",
+      "name": "credential.repair",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "surface": "unknown",
+        "action": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.repair:representative",
+      "name": "credential.repair",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "surface": "unknown",
+        "action": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.renewal:fallbacks",
+      "name": "credential.renewal",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "trigger": "unknown",
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.renewal:representative",
+      "name": "credential.renewal",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "trigger": "agent",
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.needs_you:fallbacks",
+      "name": "credential.needs_you",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "reason": "unknown",
+        "raisedBy": "unknown",
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.needs_you:representative",
+      "name": "credential.needs_you",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "reason": "unknown",
+        "raisedBy": "unknown",
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.check:fallbacks",
+      "name": "credential.check",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "outcome": "unknown",
+        "verdict": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.check:representative",
+      "name": "credential.check",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "outcome": "unknown",
+        "verdict": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.resumed:fallbacks",
+      "name": "credential.resumed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.resumed:representative",
+      "name": "credential.resumed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "outcome": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.transfer:fallbacks",
+      "name": "credential.transfer",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "stage": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.transfer:representative",
+      "name": "credential.transfer",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "stage": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.key:fallbacks",
+      "name": "credential.key",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "action": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.key:representative",
+      "name": "credential.key",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "unknown",
+        "action": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
       "case": "scient.operation.started:capture-v2-interactive-started",
       "name": "scient.operation.started",
       "privacyLevel": "product",
@@ -3175,6 +3593,361 @@
       }
     },
     {
+      "case": "credential.broke:university-2fa",
+      "name": "credential.broke",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "credentialKind": "university",
+        "credentialOwner": "idp.cc.huji.ac.il",
+        "site": "idp.cc.huji.ac.il",
+        "detectedBy": "renewal",
+        "state": "needs_2fa",
+        "sinceSignInBucket": "1-7d",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.broke:agent-turn",
+      "name": "credential.broke",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "credentialKind": "provider",
+        "credentialOwner": "claudeAgent",
+        "detectedBy": "turn_failure",
+        "state": "expired",
+        "sinceSignInBucket": "30-90d",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.broke:hostile",
+      "name": "credential.broke",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "credentialKind": "unknown",
+        "detectedBy": "unknown",
+        "state": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.restored:ip-site",
+      "name": "credential.restored",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "credentialOwner": "ip",
+        "site": "ip",
+        "via": "renewal",
+        "sinceBrokeBucket": "30m-2h",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.restored:connector",
+      "name": "credential.restored",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "connector",
+        "credentialOwner": "scient.curated/notion",
+        "site": "mcp.notion.com",
+        "via": "person",
+        "sinceBrokeBucket": "1-7d",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.inventory:daily",
+      "name": "credential.inventory",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "status": "working",
+        "ageBucket": "30-90d",
+        "count": 6,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.inventory:hostile",
+      "name": "credential.inventory",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "status": "unknown",
+        "ageBucket": "unknown",
+        "count": 0,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.repair:needs-you-reconnect",
+      "name": "credential.repair",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "credentialOwner": "portal.example.org",
+        "site": "portal.example.org",
+        "surface": "needs_you",
+        "action": "reconnect",
+        "outcome": "ok",
+        "sinceBrokeBucket": "2-24h",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.repair:hostile",
+      "name": "credential.repair",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "surface": "unknown",
+        "action": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.renewal:mail-code",
+      "name": "credential.renewal",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "credentialOwner": "portal.example.org",
+        "site": "portal.example.org",
+        "trigger": "background",
+        "outcome": "ok",
+        "twoFactor": "mail",
+        "codeWaitBucket": "under-5m",
+        "attemptsBucket": "1",
+        "sinceSignInBucket": "7-30d",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.renewal:hostile",
+      "name": "credential.renewal",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "trigger": "unknown",
+        "outcome": "unknown",
+        "attemptsBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.needs_you:answered",
+      "name": "credential.needs_you",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "credentialOwner": "portal.example.org",
+        "site": "portal.example.org",
+        "reason": "sign_in",
+        "raisedBy": "scheduled_task",
+        "outcome": "answered",
+        "waitBucket": "2-24h",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.check:internal-error",
+      "name": "credential.check",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "credentialOwner": "portal.example.org",
+        "site": "portal.example.org",
+        "outcome": "error",
+        "verdict": "internal_error",
+        "looked": false,
+        "runProceeds": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.resumed:ran",
+      "name": "credential.resumed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "credentialOwner": "portal.example.org",
+        "site": "portal.example.org",
+        "outcome": "ran",
+        "waitBucket": "1-7d",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.transfer:ended",
+      "name": "credential.transfer",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "stage": "ended",
+        "reason": "withdrawn",
+        "siteCountBucket": "2-3",
+        "ageBucket": "7-30d",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.transfer:hostile",
+      "name": "credential.transfer",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "stage": "unknown",
+        "siteCountBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.key:refused",
+      "name": "credential.key",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "api_key",
+        "action": "refused",
+        "delivery": "header",
+        "reason": "service_refused",
+        "consumersBucket": "2-3",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.key:identifier-shaped",
+      "name": "credential.key",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "api_key",
+        "action": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.repair:identifier-shaped",
+      "name": "credential.repair",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "connector",
+        "surface": "unknown",
+        "action": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "provider.lifecycle.completed:sign-in-paired",
+      "name": "provider.lifecycle.completed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "codex",
+        "action": "sign-in",
+        "runtimeSource": "unknown",
+        "stage": "waiting_for_browser",
+        "durationBucket": "15-60s",
+        "trigger": "user",
+        "signInPage": "primary",
+        "signInKind": "reconnect",
+        "attemptRef": "0123456789abcdef",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "provider.turn.failed:auth-failure",
+      "name": "provider.turn.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "provider": "claudeAgent",
+        "modelKey": "claude-opus-5",
+        "failureCode": "assistant_oauth_org_not_allowed",
+        "authFailure": "wrong_account",
+        "failureClass": "provider_error",
+        "durationBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "provider.turn.failed:auth-failure-hostile",
+      "name": "provider.turn.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "provider": "codex",
+        "modelKey": "gpt-5.6-sol",
+        "failureCode": "unauthorized",
+        "authFailure": "invalid",
+        "failureClass": "provider_error",
+        "durationBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
       "case": "panel.viewed:file-csv",
       "name": "panel.viewed",
       "privacyLevel": "product",
@@ -3668,6 +4441,283 @@
         "resumedBucket": "10-50mb",
         "progressBucket": "25-49",
         "throughputBucket": "1-5mbps",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.loaded:agent-load",
+      "name": "browser.page.loaded",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "agent",
+        "takenOver": true,
+        "runtime": "server",
+        "headless": false,
+        "profile": "main",
+        "site": "journals.example.org",
+        "outcome": "loaded",
+        "loadMs": 840,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.loaded:failed-load",
+      "name": "browser.page.loaded",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "user",
+        "runtime": "desktop",
+        "headless": false,
+        "profile": "incognito",
+        "site": "local",
+        "outcome": "failed",
+        "loadMs": 120,
+        "errorCode": -105,
+        "errorName": "ERR_NAME_NOT_RESOLVED",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.loaded:hostile",
+      "name": "browser.page.loaded",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "outcome": "loaded",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.tab.closed:papers-tab",
+      "name": "browser.tab.closed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "agent",
+        "takenOver": true,
+        "popup": true,
+        "openedFor": "papers",
+        "runtime": "server",
+        "headless": false,
+        "profile": "main",
+        "lifetimeMs": 64000,
+        "pageLoads": 3,
+        "pageFailures": 0,
+        "siteCount": 2,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.blocked:paywall",
+      "name": "browser.page.blocked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "agent",
+        "takenOver": true,
+        "openedFor": "papers",
+        "runtime": "server",
+        "headless": false,
+        "profile": "main",
+        "site": "journals.example.org",
+        "block": "paywall",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.blocked:hostile",
+      "name": "browser.page.blocked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "block": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.blocked:identifier-shaped",
+      "name": "browser.page.blocked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "block": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.page.loaded:ip-site",
+      "name": "browser.page.loaded",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "agent",
+        "takenOver": true,
+        "runtime": "server",
+        "headless": false,
+        "profile": "main",
+        "site": "ip",
+        "outcome": "loaded",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.download.finished:saved",
+      "name": "browser.download.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "agent",
+        "takenOver": true,
+        "openedFor": "papers",
+        "runtime": "server",
+        "headless": false,
+        "profile": "main",
+        "site": "journals.example.org",
+        "outcome": "saved",
+        "downloadSize": "under-10mb",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.download.finished:hostile",
+      "name": "browser.download.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "outcome": "saved",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.site.viewed:viewed",
+      "name": "browser.site.viewed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "user",
+        "runtime": "desktop",
+        "profile": "main",
+        "site": "scholar.example.org",
+        "visibleTime": "1-5m",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.site.viewed:hostile",
+      "name": "browser.site.viewed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.turn.summary:turn",
+      "name": "browser.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "claudeAgent",
+        "modelKey": "claude-opus-5",
+        "runRef": "3f9a0c1d2e4b5a67",
+        "turnOutcome": "completed",
+        "calls": 5,
+        "failures": 1,
+        "recoveredFailures": 1,
+        "longestFailureStreak": 1,
+        "endedOnFailure": false,
+        "totalMs": 9300,
+        "p50Ms": 900,
+        "p95Ms": 6000,
+        "maxMs": 6000,
+        "siteCount": 2,
+        "loadErrors": 1,
+        "accountNotes": 0,
+        "openCalls": 1,
+        "openMs": 2000,
+        "openMsBuckets": [0, 0, 1, 0, 0, 0, 0],
+        "actCalls": 4,
+        "actFailures": 1,
+        "actMs": 7300,
+        "actMsBuckets": [1, 2, 0, 1, 0, 0, 0],
+        "sites": ["journals.example.org", "local"],
+        "siteCalls": [4, 1],
+        "siteFailures": [1, 0],
+        "actActions": ["click", "type"],
+        "actActionCalls": [3, 1],
+        "actActionFailures": [1, 0],
+        "failedSites": ["journals.example.org"],
+        "errorCodes": ["timeout"],
+        "loadErrorCodes": [-102],
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.turn.summary:hostile",
+      "name": "browser.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "claudeAgent",
+        "modelKey": "claude-opus-5",
+        "calls": 3,
+        "sites": ["journals.example.org", "local"],
+        "siteCalls": [1, 1],
+        "actActions": ["click"],
+        "actActionCalls": [1],
+        "actActionFailures": [0],
+        "failedSites": ["journals.example.org"],
+        "errorCodes": ["timeout"],
+        "loadErrorCodes": [-105],
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "browser.turn.summary:identifier-shaped",
+      "name": "browser.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "codex",
+        "modelKey": "gpt-5",
+        "calls": 2,
+        "sites": ["journals.example.org"],
+        "siteCalls": [1],
+        "actActions": ["click"],
+        "actActionCalls": [1],
+        "errorCodes": ["timeout"],
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
