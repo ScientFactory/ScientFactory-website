@@ -3,13 +3,13 @@
   "channel": "stable",
   "source": {
     "repository": "ScientFactory/scient-desktop",
-    "revision": "562f55d77ac949df32d48bf826c6863dc55f29df",
-    "reviewedAt": "2026-11-29"
+    "revision": "166d3da93f13b1fd3c27cbd999da958f76b14ae6",
+    "reviewedAt": "2026-12-09"
   },
   "version": {
-    "label": "Scient v0.6.35",
-    "appliesTo": "Scient Desktop v0.6.35",
-    "stableReleaseTags": ["v0.6.35"]
+    "label": "Scient v0.6.36",
+    "appliesTo": "Scient Desktop v0.6.36",
+    "stableReleaseTags": ["v0.6.36"]
   },
   "corpusDefaults": {
     "product": "Scient Desktop",
@@ -39,7 +39,7 @@
       "summary": "Open, organize and configure projects.",
       "topic": "Essentials",
       "sourcePath": "docs/user/projects.md",
-      "sha256": "e038154f554daaa88978bc96c276632a7ecbfa7406054e3c2db36dc52dbd4e32"
+      "sha256": "bf1cc8a84d6c71eb6ff336d849a97221ebb0a7728bd135a9c664d680702a629f"
     },
     {
       "slug": "composer",
@@ -47,7 +47,7 @@
       "summary": "Send messages, attach files and manage ongoing work.",
       "topic": "Essentials",
       "sourcePath": "docs/user/composer.md",
-      "sha256": "041c4af17adff34404d1e79de37f23f03911a331b08c370b72cf1e14ba2a6e80"
+      "sha256": "110ff5c718a83b908d5a2cfe1beabe01f56d1dc10f5303080302756ba029aab1"
     },
     {
       "slug": "providers",
@@ -71,7 +71,7 @@
       "summary": "Organize and find your conversations.",
       "topic": "Work in Scient",
       "sourcePath": "docs/user/thread-sidebar.md",
-      "sha256": "37650161de3c96b732580909841cdaacebdbf8d2c03fe05e2a3698492d891bdb"
+      "sha256": "7693a79fa65c5675fa241d741d22207044ee88eeadcd9cc955cc1e97a43608eb"
     },
     {
       "slug": "permission-modes",
@@ -79,7 +79,7 @@
       "summary": "Choose what your agent may do.",
       "topic": "Work in Scient",
       "sourcePath": "docs/user/permission-modes.md",
-      "sha256": "09d4e50a2ce90207db71467408601ce5adf00eb7aa4a115cae96283bf903fef4"
+      "sha256": "bf5556c8ecb8f7514d85e74bc121e97f244fb6069fcee1044943e6f3ed96e8e6"
     },
     {
       "slug": "project-settings",
@@ -112,7 +112,7 @@
       "summary": "Find and customize keyboard shortcuts.",
       "topic": "Work in Scient",
       "sourcePath": "docs/user/keybindings.md",
-      "sha256": "19b42c68667288290657c37e2ea64d62b6ea380059535d09562a1887953d93b1",
+      "sha256": "b6fe4730495aff79e32f92013634d1d47068f97d135bf2637e356a6c3c271273",
       "secondary": true
     },
     {
@@ -121,7 +121,7 @@
       "summary": "Check usage and limits.",
       "topic": "Work in Scient",
       "sourcePath": "docs/user/usage.md",
-      "sha256": "f95300e2282e1189e025b67d27ea56404b267af0108def28385e12b8ac1fd3f9",
+      "sha256": "2e8e37c1a1fd73f6856393c6541729f7c06c305911cd45226a2ddb6cbc296777",
       "secondary": true
     },
     {
@@ -172,7 +172,7 @@
       "summary": "Review changes and manage pull requests.",
       "topic": "Research & files",
       "sourcePath": "docs/user/source-control.md",
-      "sha256": "96f27fc06b0c357a7e04d981d663a7c6bde52f6d555fc5c220e2629fddbc126f",
+      "sha256": "8affd6117d0c5f446829de47caf6ed406c3842ca68c945da7612b7e4e9590b16",
       "secondary": true
     },
     {
@@ -223,7 +223,7 @@
       "summary": "Connect and use Codex.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-codex.md",
-      "sha256": "8271f3e665db72f8c74c3b7421b3200a3c7e69ef3cf48b6e5a2346ff5583ccaa"
+      "sha256": "c474312ca9cf9907e3576e949b8711c63336e3917b7827ae0d4c62da2fee4958"
     },
     {
       "slug": "providers-claude",
@@ -231,7 +231,7 @@
       "summary": "Connect and use Claude Code.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-claude.md",
-      "sha256": "3aaa211084c0d95216941c74f510d9c327684a1716b4ed7c4cc5bc02a981de8c"
+      "sha256": "5b8fc936165b9929e8c0c889e17b1efbe6bca70a6b1ed7cfe2b550eede36183b"
     },
     {
       "slug": "providers-antigravity",
@@ -239,7 +239,7 @@
       "summary": "Connect and use Antigravity.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-antigravity.md",
-      "sha256": "fd104376c44547ce063b623c9630a1347ae25fe86f510751aca02dc0f93cbf19",
+      "sha256": "84497b9b9dd00ce58d8f279c5fc6a4f84fbb59dabec1ffa3228d2b180e68939e",
       "secondary": true
     },
     {
@@ -284,7 +284,7 @@
       "summary": "Install Scient on your computer.",
       "topic": "Installation & environments",
       "sourcePath": "docs/user/install.md",
-      "sha256": "52357802dc92cde7e44a79b28d0560f2d292b3611f6809c1ac679758a22135ee"
+      "sha256": "83bcaec47d1a0a3c5bd6a7b945b30c24964aa1f6d27b70c74eecbaf47e6a4dc5"
     },
     {
       "slug": "updating",
@@ -292,7 +292,7 @@
       "summary": "Update Scient and troubleshoot installation.",
       "topic": "Installation & environments",
       "sourcePath": "docs/user/updating.md",
-      "sha256": "16f46077598cd83214c8c15a845571002723ec5ea7e593ebfc1db472120cf9da"
+      "sha256": "bf44c2f3758918d026c752302162d8c16b3cf38e823bdc05a897e596d4c7be4c"
     },
     {
       "slug": "remote-access",
@@ -300,7 +300,7 @@
       "summary": "Connect to Scient on another machine.",
       "topic": "Installation & environments",
       "sourcePath": "docs/user/remote-access.md",
-      "sha256": "262e9edd23ae291d79c99fdd1b3af7a7ea47b563ba005a09fce8fdc3a9d96731"
+      "sha256": "fd93d724867342fbeef8e2629f3f82b3dadad20f37319ff4998d45b772064a23"
     },
     {
       "slug": "scient-connect-troubleshooting",
@@ -308,7 +308,7 @@
       "summary": "Find and fix the part of a Scient Connect connection that failed.",
       "topic": "Installation & environments",
       "sourcePath": "docs/user/scient-connect-troubleshooting.md",
-      "sha256": "11099034155d6607c79b9b074eef06401b1aa8fbfe3886affeb58339c0a5028c"
+      "sha256": "514a89a7a72bdb52fa27135d8d02ea442d8ad87e4767d2653ec5004b996deace"
     },
     {
       "slug": "background-service",
@@ -316,7 +316,7 @@
       "summary": "Manage Scient in the background.",
       "topic": "Installation & environments",
       "sourcePath": "docs/user/background-service.md",
-      "sha256": "f55d366090d78aafbf6966daec5a1aca7ab57447bd775fadabce0cb8fb475d4e"
+      "sha256": "2b8fa92d2064a0fbd63848a5e07c8d871dc495973cf871e84bb2ed83c562fa06"
     },
     {
       "slug": "browser-import",
