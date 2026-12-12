@@ -95,9 +95,10 @@ deployment history.
 
 ## Current corpus and deferred scope
 
-The stable manifest selects desktop-first Help pages, pinned to the newest
-stable release's exact source revision. Scient
-has no public mobile-specific Help corpus. Directory membership still does not
+The stable manifest selects desktop-first Help pages from the named release
+or a reviewed Help correction for that release. Keep the exact pinned commit
+reachable when merging a correction. Scient has no public mobile-specific
+Help corpus. Directory membership still does not
 imply publication, and future Help owners require factual qualification before
 entering the manifest.
 
