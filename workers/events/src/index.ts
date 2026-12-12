@@ -13,8 +13,7 @@ import {
   PRIVACY_LEVELS,
   type PrivacyLevel,
 } from "./eventContract";
-import { posthogRequest, readBoundedJson, TransportFailure } from "./transport";
-import { withDeletionLease } from "./deletionLease";
+import { readBoundedJson, TransportFailure } from "./transport";
 import { recordGithubReleaseDownloads } from "./githubDownloads";
 
 const ALLOWED_WEB_ORIGINS = new Set(["https://scientfactory.com", "https://www.scientfactory.com"]);
@@ -26,12 +25,6 @@ const SESSION_ID_PATTERN = /^session:[0-9a-f-]{36}$/i;
 const MAX_REQUEST_BYTES = 128 * 1024;
 const MAX_BATCH_SIZE = 50;
 const MAX_PROPERTIES_BYTES = 16 * 1024;
-// D1 is the only analytics store. Nothing is sent to PostHog any more. Its only
-// remaining use is erasing the copies sent before 17 November 2026; remove this
-// and the deletion code below once that PostHog project is deleted.
-const POSTHOG_API_HOST = "https://eu.posthog.com";
-const POSTHOG_DELETION_BATCH_SIZE = 1;
-const POSTHOG_DELETION_MAX_ATTEMPTS = 10;
 const INSTALLATION_TOKEN_HEADER = "X-Scient-Installation-Token";
 const INSTALLATION_TOKEN_PATTERN = /^[0-9a-f]{64}$/i;
 const RAW_EVENT_RETENTION_DAYS = 180;
@@ -44,12 +37,8 @@ type AnalyticsEnv = Omit<
   | "CF_VERSION_METADATA"
   | "IDENTITY_ANALYTICS_ENABLED"
   | "DESKTOP_INGESTION_ENABLED"
-  | "POSTHOG_PERSONAL_API_KEY"
-  | "POSTHOG_PROJECT_ID"
 > & {
   readonly CF_VERSION_METADATA?: WorkerVersionMetadata;
-  readonly POSTHOG_PERSONAL_API_KEY?: string;
-  readonly POSTHOG_PROJECT_ID?: string;
   readonly IDENTITY_LINK_TOKEN?: string;
   /** Optional; GitHub's release totals are public, a token only raises the rate limit. */
   readonly GITHUB_TOKEN?: string;
@@ -68,15 +57,6 @@ interface AcceptedEvent {
   readonly privacyLevel: PrivacyLevel;
   readonly consentLevel: PrivacyLevel;
   readonly properties: Record<string, unknown>;
-}
-
-interface PendingDeletionRow {
-  readonly request_id: string;
-  readonly posthog_distinct_id: string;
-  readonly posthog_attempts: number;
-  readonly requested_at: string;
-  readonly posthog_person_uuid: string | null;
-  readonly posthog_submitted_at: string | null;
 }
 
 // Closed rejection reasons. They are logged and returned with every 400 so a
@@ -550,186 +530,6 @@ async function persistEvents(
   }
 }
 
-async function markPosthogDeletionFailure(
-  database: D1Database,
-  row: PendingDeletionRow,
-  errorClass: string,
-): Promise<void> {
-  await database
-    .prepare(
-      `UPDATE analytics_deletion_requests
-          SET posthog_attempts = posthog_attempts + 1,
-              posthog_last_error_class = ?,
-              next_attempt_at = datetime('now', '+30 minutes'),
-              posthog_state = CASE
-                WHEN posthog_attempts + 1 >= ? THEN 'blocked'
-                ELSE 'pending'
-              END
-        WHERE request_id = ? AND posthog_state = 'pending'`,
-    )
-    .bind(errorClass.slice(0, 120), POSTHOG_DELETION_MAX_ATTEMPTS, row.request_id)
-    .run();
-}
-
-/**
- * Erases an installation's copies from PostHog, the only PostHog request left.
- * A capture acknowledgement is not an erasure acknowledgement. Poll verified status.
- */
-export async function flushPendingDeletions(env: AnalyticsEnv): Promise<number> {
-  if (!env.POSTHOG_PERSONAL_API_KEY || !env.POSTHOG_PROJECT_ID) return 0;
-  return withDeletionLease(env.ANALYTICS_DB, (beforeRequest) =>
-    processPendingDeletion(env, beforeRequest),
-  );
-}
-
-async function processPendingDeletion(
-  env: AnalyticsEnv,
-  beforeRequest: () => Promise<void>,
-): Promise<number> {
-  const result = await env.ANALYTICS_DB.prepare(
-    `SELECT request_id, posthog_distinct_id, posthog_attempts, requested_at,
-            posthog_person_uuid, posthog_submitted_at
-       FROM analytics_deletion_requests
-      WHERE posthog_state = 'pending'
-        AND (next_attempt_at IS NULL OR julianday(next_attempt_at) <= julianday('now'))
-      ORDER BY requested_at, request_id
-      LIMIT ?`,
-  )
-    .bind(POSTHOG_DELETION_BATCH_SIZE)
-    .all<PendingDeletionRow>();
-
-  const base = `${POSTHOG_API_HOST}/api/projects/${encodeURIComponent(env.POSTHOG_PROJECT_ID!)}`;
-  const headers = {
-    Authorization: `Bearer ${env.POSTHOG_PERSONAL_API_KEY}`,
-    "Content-Type": "application/json",
-  };
-  const api = async (path: string, init: RequestInit = {}) => {
-    await beforeRequest();
-    return readBoundedJson(await posthogRequest(`${base}${path}`, { ...init, headers }), 64 * 1024);
-  };
-  let failed = false;
-  let completed = 0;
-  for (const row of result.results) {
-    try {
-      if (!INSTALLATION_ID_PATTERN.test(row.posthog_distinct_id)) {
-        await env.ANALYTICS_DB.prepare(
-          "UPDATE analytics_deletion_requests SET posthog_state = 'blocked', posthog_last_error_class = 'linked-identity-review' WHERE request_id = ?",
-        )
-          .bind(row.request_id)
-          .run();
-        failed = true;
-        continue;
-      }
-      if (row.posthog_person_uuid) {
-        const body = await api(
-          `/persons/deletion_status/?person_uuid=${encodeURIComponent(row.posthog_person_uuid)}&limit=10`,
-        );
-        if (!isRecord(body) || !Array.isArray(body.results))
-          throw new TransportFailure("invalid-json");
-        const status = body.results.find(
-          (item: unknown) =>
-            isRecord(item) &&
-            item.person_uuid === row.posthog_person_uuid &&
-            typeof item.created_at === "string" &&
-            Date.parse(item.created_at) >= Date.parse(row.requested_at),
-        ) as Record<string, unknown> | undefined;
-        if (status) {
-          const verified =
-            status.status === "completed" &&
-            typeof status.delete_verified_at === "string" &&
-            Date.parse(status.delete_verified_at) >= Date.parse(String(status.created_at));
-          await env.ANALYTICS_DB.prepare(
-            `UPDATE analytics_deletion_requests SET posthog_state = ?,
-               posthog_verified_at = ?, posthog_last_error_class = ?,
-               completed_at = ?,
-               next_attempt_at = datetime('now', '+30 minutes') WHERE request_id = ?`,
-          )
-            .bind(
-              verified ? "completed" : "pending",
-              verified ? status.delete_verified_at : null,
-              null,
-              verified ? status.delete_verified_at : null,
-              row.request_id,
-            )
-            .run();
-          // Completion is PostHog's verified asynchronous erasure, not its
-          // submission acknowledgement. The tombstone rejects future uploads.
-          if (verified) completed += 1;
-          continue;
-        }
-      }
-
-      // Resolve and save the person UUID before a possibly ambiguous submission.
-      // Never erase a person that also represents another installation/account.
-      const people = await api(
-        `/persons/?distinct_id=${encodeURIComponent(row.posthog_distinct_id)}&limit=2`,
-      );
-      if (!isRecord(people) || !Array.isArray(people.results))
-        throw new TransportFailure("invalid-json");
-      const person: unknown = people.results[0];
-      if (
-        people.results.length !== 1 ||
-        !isRecord(person) ||
-        typeof person.uuid !== "string" ||
-        !/^[0-9a-f-]{36}$/i.test(person.uuid) ||
-        !Array.isArray(person.distinct_ids) ||
-        person.distinct_ids.length !== 1 ||
-        person.distinct_ids[0] !== row.posthog_distinct_id
-      ) {
-        await markPosthogDeletionFailure(
-          env.ANALYTICS_DB,
-          row,
-          people.results.length === 0 ? "export-not-yet-visible" : "linked-identity-review",
-        );
-        failed = true;
-        continue;
-      }
-      await env.ANALYTICS_DB.prepare(
-        "UPDATE analytics_deletion_requests SET posthog_person_uuid = ? WHERE request_id = ?",
-      )
-        .bind(person.uuid, row.request_id)
-        .run();
-      const body = await api("/persons/bulk_delete/", {
-        method: "POST",
-        body: JSON.stringify({
-          ids: [person.uuid],
-          delete_events: true,
-          delete_recordings: false,
-          keep_person: false,
-        }),
-      });
-      if (
-        !isRecord(body) ||
-        body.persons_found !== 1 ||
-        body.events_queued_for_deletion !== true ||
-        !Array.isArray(body.deletion_errors) ||
-        body.deletion_errors.length !== 0
-      ) {
-        throw new TransportFailure("invalid-json");
-      }
-      await env.ANALYTICS_DB.prepare(
-        `UPDATE analytics_deletion_requests
-            SET posthog_submitted_at = CURRENT_TIMESTAMP,
-                posthog_attempts = posthog_attempts + 1,
-                posthog_last_error_class = NULL,
-                next_attempt_at = datetime('now', '+30 minutes')
-          WHERE request_id = ? AND posthog_state = 'pending'`,
-      )
-        .bind(row.request_id)
-        .run();
-    } catch (error) {
-      await markPosthogDeletionFailure(
-        env.ANALYTICS_DB,
-        row,
-        error instanceof TransportFailure ? error.kind : "internal",
-      );
-      failed = true;
-    }
-  }
-  if (failed) throw new Error("posthog-deletion-incomplete");
-  return completed;
-}
-
 function identityType(identityId: string): "web_visitor" | "desktop_installation" {
   if (VISITOR_ID_PATTERN.test(identityId)) return "web_visitor";
   if (INSTALLATION_ID_PATTERN.test(identityId)) return "desktop_installation";
@@ -944,16 +744,12 @@ async function handleInstallationDeletion(request: Request, env: AnalyticsEnv): 
          ) ON CONFLICT(installation_id) DO NOTHING`,
       ).bind(installationId, tokenHash, requestId, requestedAt, installationId, tokenHash),
       env.ANALYTICS_DB.prepare(
+        // Keep the existing receipt field for older Desktop clients.
         `INSERT INTO analytics_deletion_requests (
-           request_id, installation_id, posthog_distinct_id, requested_at, posthog_state,
-           completed_at, next_attempt_at, posthog_last_error_class
-         ) SELECT tomb.request_id, tomb.installation_id, tomb.installation_id, tomb.requested_at,
-             CASE WHEN identities.canonical_id <> tomb.installation_id THEN 'blocked'
-                  WHEN COALESCE(identities.posthog_attempted, 0) = 0 THEN 'completed' ELSE 'pending' END,
-             CASE WHEN identities.canonical_id <> tomb.installation_id THEN NULL
-                  WHEN COALESCE(identities.posthog_attempted, 0) = 0 THEN tomb.requested_at ELSE NULL END,
-             datetime('now', '+5 minutes'),
-             CASE WHEN identities.canonical_id <> tomb.installation_id THEN 'linked-identity-review' ELSE NULL END
+request_id, installation_id, requested_at, posthog_state, completed_at
+         ) SELECT tomb.request_id, tomb.installation_id, tomb.requested_at,
+             CASE WHEN identities.canonical_id <> tomb.installation_id THEN 'blocked' ELSE 'completed' END,
+             CASE WHEN identities.canonical_id <> tomb.installation_id THEN NULL ELSE tomb.requested_at END
            FROM analytics_deleted_installations AS tomb
            LEFT JOIN analytics_identities AS identities ON identities.identity_id = tomb.installation_id
            WHERE tomb.installation_id = ? AND tomb.deletion_token_hash = ?
@@ -1132,11 +928,11 @@ const worker = {
       let retentionReady = false;
       try {
         // Compile against the required schema without scanning or exposing user rows.
-        await env.ANALYTICS_DB.prepare(`SELECT events.consent_level, identities.posthog_attempted,
-          deletions.posthog_person_uuid, tomb.deletion_token_hash, leases.expires_at, maintenance.outcome
+        await env.ANALYTICS_DB.prepare(`SELECT events.consent_level, identities.deletion_token_hash,
+          deletions.completed_at, tomb.deletion_token_hash, maintenance.outcome
           FROM analytics_events AS events, analytics_identities AS identities,
             analytics_deletion_requests AS deletions, analytics_deleted_installations AS tomb,
-            analytics_maintenance_leases AS leases, analytics_maintenance_status AS maintenance
+            analytics_maintenance_status AS maintenance
           LIMIT 0`).all();
         storageReady = true;
         const retention = await env.ANALYTICS_DB.prepare(
@@ -1158,20 +954,12 @@ const worker = {
           storage: storageReady ? "ready" : "unavailable_or_unmigrated",
           retention: retentionReady ? "recent_success" : "pending_verification",
           activation_prerequisites_configured: Boolean(
-            storageReady &&
-            retentionReady &&
-            env.ANALYTICS_INGESTION_RATE_LIMITER &&
-            env.POSTHOG_PERSONAL_API_KEY &&
-            env.POSTHOG_PROJECT_ID,
+            storageReady && retentionReady && env.ANALYTICS_INGESTION_RATE_LIMITER,
           ),
           desktop_ingestion: env.DESKTOP_INGESTION_ENABLED === "true" ? "enabled" : "disabled",
           rate_limiting: env.ANALYTICS_INGESTION_RATE_LIMITER
             ? "configured"
             : "pending_configuration",
-          posthog_deletion:
-            env.POSTHOG_PERSONAL_API_KEY && env.POSTHOG_PROJECT_ID
-              ? "configured"
-              : "pending_configuration",
           identity_linking: env.IDENTITY_LINK_TOKEN ? "configured" : "pending_configuration",
         },
         storageReady ? 200 : 503,
@@ -1225,44 +1013,36 @@ const worker = {
     }
     context.waitUntil(
       (async () => {
-        for (const [name, operation] of [
-          [
-            "retention",
-            () =>
-              env.IDENTITY_ANALYTICS_ENABLED === "true"
-                ? prunePeopleAnalytics(env.ANALYTICS_DB)
-                : pruneExpiredAnalyticsEvents(env.ANALYTICS_DB),
-          ],
-          ["deletion", () => flushPendingDeletions(env)],
-        ] as const) {
-          let outcome = "ok";
-          try {
-            await operation();
-          } catch (error) {
-            outcome = "failed";
-            console.error(
-              JSON.stringify({
-                message: "Analytics maintenance failed",
-                operation: name,
-                ...errorDiagnostics(error),
-              }),
-            );
-          }
-          try {
-            await env.ANALYTICS_DB.prepare(
-              `INSERT INTO analytics_maintenance_status (name, completed_at, outcome)
+        const name = "retention";
+        let outcome = "ok";
+        try {
+          if (env.IDENTITY_ANALYTICS_ENABLED === "true")
+            await prunePeopleAnalytics(env.ANALYTICS_DB);
+          else await pruneExpiredAnalyticsEvents(env.ANALYTICS_DB);
+        } catch (error) {
+          outcome = "failed";
+          console.error(
+            JSON.stringify({
+              message: "Analytics maintenance failed",
+              operation: name,
+              ...errorDiagnostics(error),
+            }),
+          );
+        }
+        try {
+          await env.ANALYTICS_DB.prepare(
+            `INSERT INTO analytics_maintenance_status (name, completed_at, outcome)
               VALUES (?, ?, ?) ON CONFLICT(name) DO UPDATE SET completed_at = excluded.completed_at, outcome = excluded.outcome`,
-            )
-              .bind(name, new Date().toISOString(), outcome)
-              .run();
-          } catch {
-            console.error(
-              JSON.stringify({
-                message: "Analytics maintenance status unavailable",
-                operation: name,
-              }),
-            );
-          }
+          )
+            .bind(name, new Date().toISOString(), outcome)
+            .run();
+        } catch {
+          console.error(
+            JSON.stringify({
+              message: "Analytics maintenance status unavailable",
+              operation: name,
+            }),
+          );
         }
       })(),
     );

@@ -1,6 +1,6 @@
-/** Bounded transport shared by ingestion and PostHog erasure. */
+/** Bounded ingestion transport. */
 export class TransportFailure extends Error {
-  constructor(readonly kind: "body-too-large" | "invalid-json" | "network" | "timeout" | "http") {
+  constructor(readonly kind: "body-too-large" | "invalid-json") {
     super(kind);
   }
 }
@@ -37,30 +37,5 @@ export async function readBoundedJson(
   } finally {
     await reader.cancel().catch(() => undefined);
     reader.releaseLock();
-  }
-}
-
-/** Never follow redirects with the PostHog deletion credential. */
-export async function posthogRequest(url: string, init: RequestInit): Promise<Response> {
-  try {
-    const response = await fetch(url, {
-      ...init,
-      // A manual redirect response is never followed, so credentials remain
-      // scoped to the configured PostHog origin. Cloudflare's runtime rejects
-      // `redirect: "error"` as a failed subrequest before a response is
-      // available, which prevents otherwise valid requests.
-      redirect: "manual",
-      signal: AbortSignal.timeout(5_000),
-    });
-    if (!response.ok) {
-      await response.body?.cancel();
-      throw new TransportFailure("http");
-    }
-    return response;
-  } catch (error) {
-    if (error instanceof TransportFailure) throw error;
-    throw new TransportFailure(
-      error instanceof Error && error.name === "TimeoutError" ? "timeout" : "network",
-    );
   }
 }

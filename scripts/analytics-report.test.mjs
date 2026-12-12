@@ -70,10 +70,7 @@ it("shows blocked erasure and missing or stale maintenance without identifiers",
       event_count: 1,
     });
     const maintenance = rows.filter((row) => row.report_section === "maintenance");
-    expect(maintenance.map((row) => row.item).sort()).toEqual([
-      "deletion:never-run",
-      "retention:stale-ok",
-    ]);
+    expect(maintenance.map((row) => row.item).sort()).toEqual(["retention:stale-ok"]);
     expect(JSON.stringify(rows)).not.toContain("private-id");
   } finally {
     store.close();
