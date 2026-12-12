@@ -329,3 +329,74 @@ it("cannot replay expired usage into permanent totals, but accepts fresh returni
       .get()!.n,
   ).toBe(2);
 });
+
+it("uses bounded index searches for event cleanup and every backlog check", async () => {
+  const f = fixture();
+  const sql: string[] = [];
+  const prepare = f.database.prepare.bind(f.database);
+  const spy = vi.spyOn(f.database, "prepare").mockImplementation((statement) => {
+    if (/\banalytics_events\b/.test(statement)) sql.push(statement);
+    return prepare(statement);
+  });
+  try {
+    await prunePeopleAnalytics(f.database);
+  } finally {
+    spy.mockRestore();
+  }
+  expect(sql).toHaveLength(4);
+  const plans = sql.map((statement) =>
+    f.sqlite
+      .prepare("EXPLAIN QUERY PLAN " + statement)
+      .all()
+      .map((row) => row.detail)
+      .join("\n"),
+  );
+  for (const plan of plans) expect(plan).not.toMatch(/SCAN (?:analytics_events|e)\b/);
+  expect(plans[0]).toContain("analytics_events_by_distinct");
+  expect(plans[0]).toContain("analytics_events_diagnostic_expiry");
+  expect(plans[0]).toContain("analytics_events_receipt_jd");
+  expect(plans[1]).toContain("analytics_events_by_distinct");
+  expect(plans[2]).toContain("analytics_events_diagnostic_expiry");
+  expect(plans[3]).toContain("analytics_events_receipt_jd");
+});
+
+it("keeps the two diagnostic clocks, strict cutoff and orphan policy when pruning indexed events", async () => {
+  const f = fixture();
+  const now = new Date("2026-12-12T00:00:00.000Z");
+  const edge = new Date(now.getTime() - 60 * 86400000).toISOString();
+  const old = new Date(Date.parse(edge) - 1).toISOString();
+  const insert = f.sqlite.prepare(`INSERT INTO analytics_events
+    (event_id, event_name, source, privacy_level, occurred_at, received_at, distinct_id, properties_json)
+    VALUES (?, ?, 'desktop', 'product', ?, ?, 'unknown', ?)`);
+  insert.run("edge", "operation.failed", edge, edge, "{}");
+  insert.run("occurrence", "operation.failed", old, edge, "{}");
+  insert.run("receipt", "download_failed", edge, old, "{}");
+  insert.run("outcome", "operation", "invalid", old, '{"outcome":"error"}');
+  insert.run("invalid", "operation", old, old, "invalid");
+  insert.run("orphan", "operation", edge, "2024-12-11 23:59:59", "{}");
+  await prunePeopleAnalytics(f.database, now);
+  expect(f.sqlite.prepare("SELECT event_id FROM analytics_events ORDER BY event_id").all()).toEqual(
+    [{ event_id: "edge" }, { event_id: "invalid" }],
+  );
+});
+
+it.each([3000, 5001])(
+  "deletes 5,000 unique events with %i overlapping diagnostics",
+  async (owned) => {
+    const f = fixture();
+    f.sqlite
+      .exec(`INSERT INTO analytics_identities(identity_id, identity_type, canonical_id, consent_level, first_seen_at, last_seen_at)
+    VALUES ('old', 'desktop_installation', 'old', 'diagnostic', '2020-01-01', '2020-01-01');
+    WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x < 5001)
+    INSERT INTO analytics_events(event_id, event_name, source, privacy_level, occurred_at, received_at, distinct_id, properties_json)
+    SELECT 'evt-' || x, 'operation.failed', 'desktop', 'diagnostic', '2020-01-01', '2020-01-01', CASE WHEN x <= ${owned} THEN 'old' ELSE 'missing' END, '{}' FROM n`);
+    await expect(prunePeopleAnalytics(f.database)).rejects.toThrow("retention-backlog");
+    expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(1);
+    expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_identities").get()!.n).toBe(
+      owned === 5001 ? 1 : 0,
+    );
+    await prunePeopleAnalytics(f.database);
+    expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(0);
+    expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_identities").get()!.n).toBe(0);
+  },
+);
