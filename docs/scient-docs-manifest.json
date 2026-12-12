@@ -328,6 +328,38 @@
       "sha256": "2b8fa92d2064a0fbd63848a5e07c8d871dc495973cf871e84bb2ed83c562fa06"
     },
     {
+      "slug": "accounts",
+      "title": "Accounts & secrets",
+      "summary": "Manage saved logins, university access, API keys and what agents can use.",
+      "topic": "Work in Scient",
+      "sourcePath": "docs/user/accounts.md",
+      "sha256": "a60d9c00a70e5559bd08cd8eb2eaed76911f30ee22a27b121f1abd2d9fc55f87"
+    },
+    {
+      "slug": "secrets",
+      "title": "Secrets",
+      "summary": "Use a private request or a reference to a secret in 1Password.",
+      "topic": "Work in Scient",
+      "sourcePath": "docs/user/secrets.md",
+      "sha256": "54916d2cdacf5ffdfb42ce1366943ef2a172e4bd1e47237f32bb88a632e98322"
+    },
+    {
+      "slug": "secrets-1password-service-account",
+      "title": "1Password service account on a remote server",
+      "summary": "Give a remote Scient server access to selected vaults with a 1Password service account.",
+      "topic": "Installation & environments",
+      "sourcePath": "docs/user/secrets-1password-service-account.md",
+      "sha256": "2de92c398c88ab51333f1705e3a295342de2bf4bc3271faf1f2ddee2030e0861"
+    },
+    {
+      "slug": "secrets-1password-connect",
+      "title": "1Password Connect on a remote server",
+      "summary": "Connect a remote Scient server to your 1Password Connect server.",
+      "topic": "Installation & environments",
+      "sourcePath": "docs/user/secrets-1password-connect.md",
+      "sha256": "b4562f4de94f3927d7ad83232d8bf1fb8c45c40edd7434bc4d91062f68d7344c"
+    },
+    {
       "slug": "browser-import",
       "title": "Import browser logins",
       "summary": "Bring existing browser logins into Scient.",

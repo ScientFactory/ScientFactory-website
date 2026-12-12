@@ -95,7 +95,7 @@ deployment history.
 
 ## Current corpus and deferred scope
 
-The stable manifest selects 37 desktop-first Help pages, pinned to the newest
+The stable manifest selects desktop-first Help pages, pinned to the newest
 stable release's exact source revision. Scient
 has no public mobile-specific Help corpus. Directory membership still does not
 imply publication, and future Help owners require factual qualification before
