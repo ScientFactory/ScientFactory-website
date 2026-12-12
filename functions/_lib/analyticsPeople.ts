@@ -220,6 +220,15 @@ export const DIAGNOSTIC_SQL = `(privacy_level = 'diagnostic' OR event_name LIKE 
   OR event_name = 'download_failed' OR CASE WHEN json_valid(properties_json)
   THEN COALESCE(json_extract(properties_json, '$.outcome') IN ('error', 'failed'), 0) ELSE 0 END)`;
 
+// Match migration 0010 exactly. Treat a missing Julian day as later than
+// any valid date, preserving the original OR when one timestamp is invalid.
+const EXPIRED_DIAGNOSTIC_SQL = `${DIAGNOSTIC_SQL}
+  AND min(coalesce(julianday(occurred_at), 1e99),
+      coalesce(julianday(received_at), 1e99)) < julianday(?)`;
+
+const EXPIRED_ORPHAN_SQL = `julianday(received_at) < julianday(?)
+  AND NOT EXISTS (SELECT 1 FROM analytics_identities WHERE identity_id = distinct_id)`;
+
 export function diagnosticObservation(
   name: string,
   privacy: string,
@@ -278,13 +287,20 @@ export async function prunePeopleAnalytics(db: D1Database, now = new Date()): Pr
     db.prepare(
       `DELETE FROM analytics_consents WHERE identity_id IN (SELECT identity_id FROM analytics_expired_identities)`,
     ),
+    // Separate search paths let SQLite use one index per retention rule.
+    // Start from the bounded identity list. Deduplicate overlapping rules
+    // before the shared limit so one pass can still delete 5,000 events.
     db
-      .prepare(`DELETE FROM analytics_events WHERE event_id IN (SELECT event_id FROM analytics_events
-      WHERE distinct_id IN (SELECT identity_id FROM analytics_expired_identities)
-      OR (${DIAGNOSTIC_SQL} AND (julianday(occurred_at) < julianday(?) OR julianday(received_at) < julianday(?)))
-      OR (NOT EXISTS (SELECT 1 FROM analytics_identities WHERE identity_id = distinct_id)
-        AND julianday(received_at) < julianday(?)) LIMIT 5000)`)
-      .bind(diagnostic, diagnostic, cutoff),
+      .prepare(`DELETE FROM analytics_events WHERE event_id IN (
+        SELECT DISTINCT event_id FROM (
+          SELECT e.event_id FROM analytics_expired_identities AS x
+            CROSS JOIN analytics_events AS e ON e.distinct_id = x.identity_id
+          UNION ALL
+          SELECT event_id FROM analytics_events WHERE ${EXPIRED_DIAGNOSTIC_SQL}
+          UNION ALL
+          SELECT event_id FROM analytics_events WHERE ${EXPIRED_ORPHAN_SQL}
+        ) LIMIT 5000)`)
+      .bind(diagnostic, cutoff),
     // Keep identities with remaining events for the next bounded maintenance pass.
     db.prepare(`DELETE FROM analytics_identities WHERE identity_id IN (SELECT identity_id FROM analytics_expired_identities)
       AND NOT EXISTS (SELECT 1 FROM analytics_events WHERE distinct_id = identity_id)
@@ -305,14 +321,11 @@ export async function prunePeopleAnalytics(db: D1Database, now = new Date()): Pr
     .bind(cutoff, cutoff)
     .first();
   const diagnosticsRemaining = await db
-    .prepare(`SELECT 1 AS expired FROM analytics_events WHERE ${DIAGNOSTIC_SQL}
-    AND (julianday(occurred_at) < julianday(?) OR julianday(received_at) < julianday(?)) LIMIT 1`)
-    .bind(diagnostic, diagnostic)
+    .prepare(`SELECT 1 AS expired FROM analytics_events WHERE ${EXPIRED_DIAGNOSTIC_SQL} LIMIT 1`)
+    .bind(diagnostic)
     .first();
   const orphanRemaining = await db
-    .prepare(`SELECT 1 AS expired FROM analytics_events
-    WHERE NOT EXISTS (SELECT 1 FROM analytics_identities WHERE identity_id = distinct_id)
-    AND julianday(received_at) < julianday(?) LIMIT 1`)
+    .prepare(`SELECT 1 AS expired FROM analytics_events WHERE ${EXPIRED_ORPHAN_SQL} LIMIT 1`)
     .bind(cutoff)
     .first();
   const legacyRemaining = await db
