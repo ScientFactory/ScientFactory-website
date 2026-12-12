@@ -177,6 +177,7 @@ it("erases installation observations, preserves aggregates and prevents resurrec
     "analytics_installation_devices",
     "analytics_installation_sightings",
     "analytics_daily_members",
+    "analytics_desktop_daily",
   ])
     expect(f.sqlite.prepare(`SELECT count(*) AS n FROM ${table}`).get()!.n).toBe(0);
   expect(
@@ -198,6 +199,7 @@ it("retains active usage history and expires inactive identities and 60-day diag
   );
   await prunePeopleAnalytics(f.database);
   expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(0);
+  expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_desktop_daily").get()!.n).toBe(0);
   await f.send("provider.turn.sent", {});
   f.sqlite.exec("UPDATE analytics_identities SET last_seen_at = datetime('now', '-3 years')");
   await prunePeopleAnalytics(f.database);
