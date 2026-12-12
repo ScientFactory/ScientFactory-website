@@ -1,4 +1,4 @@
--- Keep each scheduled retention lookup independent of total event volume.
+-- Index the retention candidates. Orphan checks still visit old receipts.
 CREATE INDEX analytics_events_by_distinct ON analytics_events (distinct_id);
 CREATE INDEX analytics_events_receipt_jd ON analytics_events (julianday(received_at));
 

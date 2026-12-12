@@ -380,18 +380,23 @@ it("keeps the two diagnostic clocks, strict cutoff and orphan policy when prunin
   );
 });
 
-it("deletes at most 5,000 unique events even when expired identities overlap diagnostics", async () => {
-  const f = fixture();
-  f.sqlite
-    .exec(`INSERT INTO analytics_identities(identity_id, identity_type, canonical_id, consent_level, first_seen_at, last_seen_at)
+it.each([3000, 5001])(
+  "deletes 5,000 unique events with %i overlapping diagnostics",
+  async (owned) => {
+    const f = fixture();
+    f.sqlite
+      .exec(`INSERT INTO analytics_identities(identity_id, identity_type, canonical_id, consent_level, first_seen_at, last_seen_at)
     VALUES ('old', 'desktop_installation', 'old', 'diagnostic', '2020-01-01', '2020-01-01');
     WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n WHERE x < 5001)
     INSERT INTO analytics_events(event_id, event_name, source, privacy_level, occurred_at, received_at, distinct_id, properties_json)
-    SELECT 'evt-' || x, 'operation.failed', 'desktop', 'diagnostic', '2020-01-01', '2020-01-01', 'old', '{}' FROM n`);
-  await expect(prunePeopleAnalytics(f.database)).rejects.toThrow("retention-backlog");
-  expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(1);
-  expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_identities").get()!.n).toBe(1);
-  await prunePeopleAnalytics(f.database);
-  expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(0);
-  expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_identities").get()!.n).toBe(0);
-});
+    SELECT 'evt-' || x, 'operation.failed', 'desktop', 'diagnostic', '2020-01-01', '2020-01-01', CASE WHEN x <= ${owned} THEN 'old' ELSE 'missing' END, '{}' FROM n`);
+    await expect(prunePeopleAnalytics(f.database)).rejects.toThrow("retention-backlog");
+    expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(1);
+    expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_identities").get()!.n).toBe(
+      owned === 5001 ? 1 : 0,
+    );
+    await prunePeopleAnalytics(f.database);
+    expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(0);
+    expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_identities").get()!.n).toBe(0);
+  },
+);
