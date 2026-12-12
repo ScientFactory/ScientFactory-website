@@ -3,13 +3,13 @@
   "channel": "stable",
   "source": {
     "repository": "ScientFactory/scient-desktop",
-    "revision": "ff5f6830ff6c32a0d61edb4f0680523603ec096b",
-    "reviewedAt": "2026-12-09"
+    "revision": "895ff50ec99ae2a69af08f03187f521375d7650f",
+    "reviewedAt": "2026-12-10"
   },
   "version": {
-    "label": "Scient v0.6.37",
-    "appliesTo": "Scient Desktop v0.6.37",
-    "stableReleaseTags": ["v0.6.37"]
+    "label": "Scient v0.6.38",
+    "appliesTo": "Scient Desktop v0.6.38",
+    "stableReleaseTags": ["v0.6.38"]
   },
   "corpusDefaults": {
     "product": "Scient Desktop",
@@ -55,7 +55,7 @@
       "summary": "Connect an AI provider and manage its installation.",
       "topic": "Essentials",
       "sourcePath": "docs/user/providers.md",
-      "sha256": "518c1e442503ff78e38b96bdde38c60ff5608ab5c85bef262fc481296127f7de"
+      "sha256": "63f151545d864ce03c68f8aafab31575750bf477c5af40692ecbf2eedabadff3"
     },
     {
       "slug": "file-previews",
@@ -248,7 +248,7 @@
       "summary": "Connect and use Antigravity.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-antigravity.md",
-      "sha256": "416e654a9baa80a591953adc40e4f75a0509c69f42a2415797c369970221c294",
+      "sha256": "191ea1f8abd7c8823e2865482a849478a554be9fc4b47cf47016ab1c39218ed3",
       "secondary": true
     },
     {
