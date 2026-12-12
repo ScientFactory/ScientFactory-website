@@ -154,14 +154,7 @@ Local and Cloudflare preview hosts do not write events, which keeps production c
 
 The Worker under `workers/events` is ScientFactory's first-party telemetry and identity gateway. Desktop clients submit bounded event batches to `https://events.scientfactory.com/v1/events`; the Worker stores them in D1, the only analytics store.
 
-Until 17 November 2026 the Worker also forwarded pseudonymous copies of website
-and desktop usage events, and website identity links, to the ScientFactory EU
-PostHog project. It no longer sends anything there. The only remaining PostHog
-code is erasure: installation deletion requests still delete that
-installation's earlier copies from PostHog. Remove the deletion code,
-`POSTHOG_PERSONAL_API_KEY` and `POSTHOG_PROJECT_ID` once that PostHog project is
-deleted. The `posthog_*` columns of shipped migrations stay; new event and identity
-link rows keep `posthog_state='pending'` forever and nothing reads it.
+Historical export columns remain in shipped migrations. The legacy deletion receipt field reports the local result for compatibility. No export or remote erasure job runs.
 
 Desktop ingestion works like T3's: the Worker accepts any event the app records, with no list of
 event or property names. It checks schema version 1, the event's shape and size (an event name,
@@ -185,25 +178,12 @@ rate-limit key. Keep the variable absent or false during preparation and use it
 as the immediate ingestion kill switch during a selected-user rollout.
 
 `POST /v1/installations/delete` authenticates an installation, deletes its D1
-events, consent, identity links, and identity record, and, if that installation's
-events were ever sent to PostHog, queues the matching PostHog person and
-historical-event deletion by opaque distinct ID. A request from an installation that has never uploaded is
+events, consent, identity links and identity record in a single D1 batch. A request from an installation that has never uploaded is
 acknowledged idempotently so the desktop can still clear local data and rotate
 its anonymous identity. A minimal opaque-ID/authentication-hash tombstone blocks
 late uploads from recreating deleted history. Migration 0006 preserves legacy
 erasure tombstones conservatively; missing legacy credentials cannot be guessed.
 No behavioral payload is retained in the tombstone.
-
-Erasure completes without PostHog only if no export was ever attempted (every
-installation first seen after the export stopped). Otherwise
-the scheduled Worker submits/polls PostHog's person/event deletion, with bounded
-failure retries and an operator-visible blocked state. Provider verification,
-not submission, completes the gateway request. A database lease, renewed before
-each PostHog request, keeps overlapping cron runs from submitting the same
-deletion twice; deleted identities are tombstoned and never deliberately reused. Completion
-records PostHog's verified operation, not a synchronous transaction covering
-every ambiguous capture or a guaranteed physical-deletion deadline.
-Do not claim remote deletion is complete while its state is pending or blocked.
 
 The scheduled Worker prunes canonical raw events older than 180 days in
 bounded batches of 5,000; diagnostics have a 30-day limit. An unfinished backlog
@@ -211,9 +191,7 @@ does not count as a successful retention pass. Desktop occurrence age is also
 enforced during ingestion and pruning, so offline delivery does not
 reset its retention clock. `bun run analytics:report` exposes the bounded
 30-day aggregate breakdown of desktop diagnostics alongside maintenance health;
-no access to a user's computer is required. Copies already in PostHog follow
-PostHog's own retention until that project is deleted; do not advertise a
-PostHog deletion deadline.
+no access to a user's computer is required.
 
 Website visitors, desktop installations, sessions, and future Scient accounts use separate opaque identifiers. The service-authenticated `POST /v1/identity/link` endpoint can connect a website visitor to an account after Scient's account service has authenticated that user. Desktop linking is rejected until its per-installation erasure model is qualified. Browser and desktop clients cannot claim account identity. Website linking preserves consent and is stored only in D1.
 
@@ -248,13 +226,7 @@ Deploy the Worker only from an approved production change:
 bun run events:deploy
 ```
 
-`POSTHOG_PERSONAL_API_KEY` and `IDENTITY_LINK_TOKEN` are Cloudflare Worker
-secrets and must never be committed. The personal key is used only for queued
-PostHog deletion and needs the reviewed person read/write scopes for lookup,
-submission, and verification; `POSTHOG_PROJECT_ID` selects the project and is
-committed as non-secret Worker configuration. The old `POSTHOG_PROJECT_TOKEN`
-secret is no longer read and can be deleted. If the
-deletion key or project ID is absent, accepted erasures remain queued in D1. If
+`IDENTITY_LINK_TOKEN` is a Cloudflare Worker secret and must never be committed. If
 the identity-link token is absent, account linking returns `503` while ordinary
 ingestion continues.
 
@@ -266,12 +238,10 @@ Before activating an owner-approved rollout:
    recent successful retention pass are checked, and the Worker version ID, tag,
    and creation time identify the deployed artifact. Configured secrets are not
    proof of valid permissions. Tag production uploads with the reviewed Git commit.
-3. Verify asynchronous PostHog erasure with synthetic identifiers; an arbitrary
-   delay or repeat-delete loop is not proof.
-4. Exercise authorized synthetic end-to-end delivery,
+3. Exercise authorized synthetic end-to-end delivery,
    rejection, erasure, retry and retention. Never use
    live researchers' records for a test or expose credentials in logs.
-5. Complete human privacy-copy/consent/cohort review. Enable the approved
+4. Complete human privacy-copy/consent/cohort review. Enable the approved
    ingestion gate only after qualification. A desktop release is still needed;
    packaged apps are on by default, and `SCIENT_ANALYTICS_ENABLED=false` is the
    only off switch.

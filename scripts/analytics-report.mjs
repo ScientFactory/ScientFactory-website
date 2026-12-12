@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 export const analyticsReportQuery = `
   WITH expected_maintenance(name) AS (
-    VALUES ('retention'), ('deletion')
+    VALUES ('retention')
   )
   SELECT
     '30_day_identity' AS report_section,

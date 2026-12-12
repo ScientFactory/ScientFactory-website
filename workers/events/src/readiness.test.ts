@@ -1,8 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import worker, { flushPendingDeletions, pruneExpiredAnalyticsEvents } from "./index";
+import worker, { pruneExpiredAnalyticsEvents } from "./index";
 import { testDatabase } from "./sqlite.testSupport";
-import { posthogRequest, readBoundedJson } from "./transport";
-import { withDeletionLease } from "./deletionLease";
+import { readBoundedJson } from "./transport";
 
 const installation = "installation:10000000-0000-4000-8000-000000000001";
 const token = "a".repeat(64);
@@ -66,16 +65,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
   for (const db of databases.splice(0)) db.close();
-});
-
-it("does not follow PostHog redirects or turn them into network failures", async () => {
-  const fetcher = vi.fn().mockResolvedValue(new Response(null, { status: 302 }));
-  vi.stubGlobal("fetch", fetcher);
-
-  await expect(
-    posthogRequest("https://eu.posthog.com/api/projects/1/persons/", { method: "GET" }),
-  ).rejects.toThrow("http");
-  expect(fetcher.mock.calls[0]![1].redirect).toBe("manual");
 });
 
 describe("inactive gateway readiness with real SQL", () => {
@@ -191,38 +180,6 @@ describe("inactive gateway readiness with real SQL", () => {
     ).toMatchObject({ posthog_state: "blocked", completed_at: null });
   });
 
-  it("records deletion maintenance failure without preventing the other maintenance passes", async () => {
-    const f = fixture();
-    await f.request("/v1/events", f.event());
-    f.sqlite.exec("UPDATE analytics_identities SET posthog_attempted = 1");
-    await f.erase();
-    f.sqlite.exec("UPDATE analytics_deletion_requests SET next_attempt_at = NULL");
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("private remote detail")));
-    await worker.scheduled!(
-      {} as ScheduledController,
-      { ...f.env, POSTHOG_PROJECT_ID: "1", POSTHOG_PERSONAL_API_KEY: "synthetic" },
-      f.context,
-    );
-    await Promise.all(f.tasks);
-    expect(
-      f.sqlite
-        .prepare("SELECT outcome FROM analytics_maintenance_status WHERE name = 'deletion'")
-        .get(),
-    ).toEqual({ outcome: "failed" });
-    expect(
-      f.sqlite
-        .prepare("SELECT outcome FROM analytics_maintenance_status WHERE name = 'retention'")
-        .get(),
-    ).toEqual({ outcome: "ok" });
-    expect(
-      f.sqlite.prepare("SELECT count(*) AS n FROM analytics_maintenance_status").get()!.n,
-    ).toBe(2);
-    expect(console.error).not.toHaveBeenCalledWith(
-      expect.stringContaining("private remote detail"),
-    );
-  });
-
   it("preserves a legacy erasure across migration without inventing authentication or completion", async () => {
     const f = fixture((sqlite) => {
       sqlite
@@ -269,28 +226,6 @@ describe("inactive gateway readiness with real SQL", () => {
       last_seen_at: latest.events[0]!.occurred_at,
       product_first_seen_at: old.events[0]!.occurred_at,
     });
-  });
-
-  it("renews a live lease before transport and aborts an expired owner", async () => {
-    const f = fixture();
-    let requests = 0;
-    await expect(
-      withDeletionLease(f.database, async (beforeRequest) => {
-        await beforeRequest();
-        f.sqlite.exec("UPDATE analytics_maintenance_leases SET expires_at = 0");
-        expect(
-          await withDeletionLease(f.database, async (newOwnerRequest) => {
-            await newOwnerRequest();
-            requests += 1;
-            return 1;
-          }),
-        ).toBe(1);
-        await beforeRequest();
-        requests += 1;
-        return 1;
-      }),
-    ).rejects.toThrow("deletion-lease-lost");
-    expect(requests).toBe(1);
   });
 
   it("rejects desktop account linking even with service credentials", async () => {
@@ -346,71 +281,28 @@ describe("inactive gateway readiness with real SQL", () => {
     expect((await f.request("/v1/events", f.event())).status).toBe(403);
   });
 
-  it("completes only after provider-verified erasure and continues rejecting the old identity", async () => {
+  it("erases previously exported installations without remote requests or a scheduled erasure job", async () => {
     const f = fixture();
     await f.request("/v1/events", f.event());
     f.sqlite.exec("UPDATE analytics_identities SET posthog_attempted = 1");
-    await f.erase();
-    f.sqlite.exec("UPDATE analytics_deletion_requests SET next_attempt_at = NULL");
-    const uuid = "20000000-0000-4000-8000-000000000001";
-    const fetcher = vi
-      .fn()
-      .mockResolvedValueOnce(Response.json({ results: [{ uuid, distinct_ids: [installation] }] }))
-      .mockResolvedValueOnce(
-        Response.json({ persons_found: 1, events_queued_for_deletion: true, deletion_errors: [] }),
-      )
-      .mockResolvedValueOnce(
-        Response.json({
-          results: [
-            {
-              person_uuid: uuid,
-              created_at: new Date(Date.now() + 1000).toISOString(),
-              status: "pending",
-              delete_verified_at: null,
-            },
-          ],
-        }),
-      )
-      .mockResolvedValueOnce(
-        Response.json({
-          results: [
-            {
-              person_uuid: uuid,
-              created_at: new Date(Date.now() + 1000).toISOString(),
-              status: "completed",
-              delete_verified_at: new Date(Date.now() + 2000).toISOString(),
-            },
-          ],
-        }),
-      );
-    vi.stubGlobal("fetch", fetcher);
-    const env = { ...f.env, POSTHOG_PROJECT_ID: "1", POSTHOG_PERSONAL_API_KEY: "synthetic" };
-    expect(await flushPendingDeletions(env)).toBe(0);
-    expect(
-      f.sqlite
-        .prepare("SELECT posthog_state, posthog_submitted_at FROM analytics_deletion_requests")
-        .get(),
-    ).toMatchObject({ posthog_state: "pending", posthog_submitted_at: expect.any(String) });
-    f.sqlite.exec("UPDATE analytics_deletion_requests SET next_attempt_at = NULL");
-    expect(await flushPendingDeletions(env)).toBe(0);
-    f.sqlite.exec("UPDATE analytics_deletion_requests SET next_attempt_at = NULL");
-    expect(await flushPendingDeletions(env)).toBe(1);
-    expect(await (await f.erase()).json()).toMatchObject({ posthog_state: "completed" });
-    expect((await f.request("/v1/events", f.event())).status).toBe(403);
-    expect(await flushPendingDeletions(env)).toBe(0);
-    expect(
-      f.sqlite
-        .prepare(
-          "SELECT posthog_verified_at, posthog_last_error_class, completed_at FROM analytics_deletion_requests",
-        )
-        .get(),
-    ).toMatchObject({
-      posthog_verified_at: expect.any(String),
-      posthog_last_error_class: null,
-      completed_at: expect.any(String),
+    const outbound = vi.fn();
+    vi.stubGlobal("fetch", outbound);
+    const receipt = await (await f.erase()).json();
+    expect(receipt).toMatchObject({
+      accepted: true,
+      local_state: "deleted",
+      posthog_state: "completed",
     });
+    expect(await (await f.erase()).json()).toEqual(receipt);
+    expect((await f.request("/v1/events", f.event())).status).toBe(403);
+    expect(outbound).not.toHaveBeenCalled();
+    await worker.scheduled!({} as ScheduledController, f.env, f.context);
+    await Promise.all(f.tasks);
+    expect(f.sqlite.prepare("SELECT name,outcome FROM analytics_maintenance_status").all()).toEqual(
+      [{ name: "retention", outcome: "ok" }],
+    );
+    expect(outbound.mock.calls.some(([url]) => String(url).includes("posthog"))).toBe(false);
   });
-
   it("uses actual instants for retention, with a shorter diagnostic lifetime", async () => {
     const f = fixture();
     const now = new Date("2026-08-31T12:00:00Z");
