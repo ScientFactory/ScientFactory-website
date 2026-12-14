@@ -46,7 +46,7 @@ const identity = {
 
 const primaryLinks = [
   { href: "/", label: "Home", active: currentPath === "/" },
-  { href: "/about", label: "About", active: currentPath.startsWith("/about") },
+  { href: "/about/", label: "About", active: currentPath.startsWith("/about") },
   { href: "/docs/getting-started/", label: "Docs", active: currentPath.startsWith("/docs") },
 ] as const;
 ---
@@ -114,9 +114,9 @@ const primaryLinks = [
           <button type="button" class="footer-link-button" data-analytics-settings>
             Cookie settings
           </button>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/support">Support</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/support/">Support</a>
           <a
             class="footer-whatsapp-link"
             href="https://chat.whatsapp.com/Cewlzu6iLQFBa025tftLNF?s=cl&p=i&iam=2">
@@ -138,7 +138,7 @@ const primaryLinks = [
 
     <aside class="analytics-consent" data-analytics-consent hidden aria-label="Cookie choice">
       <p class="analytics-consent-copy">
-        Optional analytics cookies help us improve Scient. <a href="/privacy">Learn more</a>
+        Optional analytics cookies help us improve Scient. <a href="/privacy/">Learn more</a>
       </p>
       <div class="analytics-consent-actions">
         <button type="button" class="analytics-consent-secondary" data-consent-level="essential">
