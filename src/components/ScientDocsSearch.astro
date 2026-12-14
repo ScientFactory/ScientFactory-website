@@ -35,8 +35,11 @@ const inputId = `docs-search-${compact ? "mobile" : "desktop"}`;
         if (!response.ok) throw new Error("Help index unavailable");
         const index: { pages: { url: string; searchText: string }[] } = await response.json();
         const body = new Map(index.pages.map((page) => [page.url, page.searchText]));
+        if (!pages.every((page) => typeof body.get(page.url) === "string")) {
+          throw new Error("Help index incomplete");
+        }
         indexedPages = indexPages(pages, body);
-        complete = pages.every((page) => body.has(page.url));
+        complete = true;
       })
       .catch(() => { loading = undefined; });
   }
@@ -74,9 +77,14 @@ const inputId = `docs-search-${compact ? "mobile" : "desktop"}`;
       if (!input.value.trim() || complete) return render();
       render("Searching full text…");
       await loadText();
-      if (current === generation && !list.contains(document.activeElement)) {
-        render(complete ? "" : "Titles and summaries only");
-      }
+      if (current !== generation) return;
+      const update = () => {
+        if (current === generation) render(complete ? "" : "Titles and summaries only");
+      };
+      // Do not replace a link under keyboard focus as full text arrives.
+      if (list.contains(document.activeElement)) {
+        input.addEventListener("focus", update, { once: true });
+      } else update();
     });
     input.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {

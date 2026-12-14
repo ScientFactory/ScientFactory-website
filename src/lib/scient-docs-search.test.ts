@@ -29,3 +29,17 @@ it("matches full text across fields, ignoring accents and hyphens", () => {
   expect(searchPages(index, "resume unknown")).toHaveLength(0);
   expect(searchPages(index, " ")).toHaveLength(0);
 });
+
+it("ranks an exact command above scattered matches in a title and body", () => {
+  const index = indexPages(
+    [
+      { title: "Accounts", summary: "Sign in", url: "/accounts" },
+      { title: "Secrets", summary: "Use a password manager", url: "/secrets" },
+    ],
+    new Map([
+      ["/accounts", "Open the list of accounts"],
+      ["/secrets", "Run op account list"],
+    ]),
+  );
+  expect(searchPages(index, "op account list")[0]?.url).toBe("/secrets");
+});
