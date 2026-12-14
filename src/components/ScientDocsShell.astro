@@ -13,7 +13,6 @@ interface DocsPage {
   url: string;
   rawUrl: string;
   sourceUrl: string;
-  searchText: string;
 }
 
 interface Props {
@@ -95,7 +94,7 @@ const sourceRevisionUrl = `https://github.com/${index.source.repository}/tree/${
     </div>
   </div>
 
-  <script type="application/json" id="docs-search-index" set:html={JSON.stringify(index.pages.map(({ title, summary, url, searchText }) => ({ title, summary, url, searchText }))).replaceAll("<", "\\u003c")} />
+  <script type="application/json" id="docs-search-index" set:html={JSON.stringify(index.pages.map(({ title, summary, url }) => ({ title, summary, url }))).replaceAll("<", "\\u003c")} />
 
   <template id="docs-download-icon-template">
     <svg
