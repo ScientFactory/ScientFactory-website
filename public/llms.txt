@@ -2,7 +2,11 @@
 
 > Scient is a desktop AI workspace for researchers on macOS, Windows and Linux. Work with project files, papers, code and manuscripts. Scient is free to download. AI providers may require separate subscriptions or credentials.
 
+ScientFactory is also written Scient Factory.
+
 ## Reproducible examples
+
+- [Research guides](https://scientfactory.com/guides/): plan an experiment, review a draft and compare models.
 
 - [Literature review with Zotero](https://scientfactory.com/guides/literature-review/): compare three papers and check a claim against specific pages.
 - [Analyze a CSV in Python](https://scientfactory.com/guides/data-analysis/): plot individual observations and means, with source data and script.
@@ -10,6 +14,7 @@
 
 ## Official resources
 
+- [Scient Desktop on GitHub](https://github.com/ScientFactory/scient-desktop)
 - [Download Scient](https://scientfactory.com/about/#downloads)
 - [Getting started](https://scientfactory.com/docs/getting-started/)
 - [Versioned help index](https://scientfactory.com/docs/index.json): use each entry's url for readers and rawUrl for Markdown. Check the version before giving setup instructions.

@@ -7,11 +7,11 @@ import Guide from "../../components/Guide.astro";
   <h2>Does predicting the next sentence help?</h2>
   <p>In the original BERT experiment, removing next sentence prediction (NSP) hurt accuracy. A later team changed how text was grouped during training and got a different result. A third team tested another task, detecting sentences in the wrong order.</p>
   <dl>
-    <dt><a href="https://arxiv.org/pdf/1810.04805#page=8">BERT · PDF page 8, Table 5</a></dt>
-    <dd>Read the QNLI column. Accuracy drops from 88.4 to 84.9 when the authors remove NSP. The last row also changes how the model reads context, so it is a different comparison.</dd>
-    <dt><a href="https://arxiv.org/pdf/1907.11692#page=5">RoBERTa · PDF page 5, section 4.2</a></dt>
+    <dt><a href="https://arxiv.org/pdf/1810.04805v2#page=8">BERT · PDF page 8, Table 5</a></dt>
+    <dd>Read the QNLI column. Accuracy drops from 88.4 to 84.9 when the authors remove NSP. The “LTR & No NSP” row also changes how the model reads context, so it is a different comparison.</dd>
+    <dt><a href="https://arxiv.org/pdf/1907.11692v1#page=5">RoBERTa · PDF page 5, section 4.2</a></dt>
     <dd>The authors describe performance that “matches or slightly improves” after removing NSP. They also pack sentences into blocks from one document. That changes what the model sees.</dd>
-    <dt><a href="https://arxiv.org/pdf/1909.11942#page=8">ALBERT · PDF page 8, Table 5</a></dt>
+    <dt><a href="https://arxiv.org/pdf/1909.11942v6#page=8">ALBERT · PDF page 8, Table 5</a></dt>
     <dd>Across the tasks in this table, sentence order prediction scores 80.1 on average, compared with 79.2 for NSP and 79.0 for neither. These averages cannot be compared directly with BERT’s QNLI score.</dd>
   </dl>
   <p><a download href="/examples/evidence.csv">Download the evidence table (CSV)</a></p>

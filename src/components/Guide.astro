@@ -4,7 +4,7 @@ interface Props {
   topic: string;
   title: string;
   description: string;
-  prompt: string;
+  prompt?: string;
 }
 const { topic, title, description, prompt } = Astro.props;
 const guides = [
@@ -16,11 +16,12 @@ const guides = [
 <Layout theme="light" title={title + " | Scient by ScientFactory"} description={description}>
   <article>
     <header>
-      <p class="topic">Scient &nbsp; / &nbsp; {topic}</p>
+      <p class="topic"><a href="/">Scient</a> &nbsp; / &nbsp; {prompt && <><a href="/guides/">Guides</a> &nbsp; / &nbsp; </>}{topic}</p>
       <h1>{title}</h1>
       <p class="lead">{description}</p>
     </header>
     <slot />
+    {prompt && <>
     <section>
       <h2>Try this in Scient</h2>
       <blockquote>{prompt}</blockquote>
@@ -29,6 +30,7 @@ const guides = [
     <nav aria-label="More research guides">
       {guides.map(([slug, label]) => !Astro.url.pathname.includes("/" + slug + "/") && <a href={"/guides/" + slug + "/"}>{label} →</a>)}
     </nav>
+    </>}
   </article>
 </Layout>
 <style>
@@ -36,8 +38,10 @@ const guides = [
   header { margin-bottom:2.25rem; }
   .topic { font-size:.88rem; color:#11685c; font-weight:600; }
   h1 { color:var(--ink); font-size:clamp(2.2rem,5vw,4rem); font-weight:500; letter-spacing:-.05em; line-height:1.06; text-wrap:balance; margin:.85rem 0 1.3rem; }
+  .topic a { text-decoration:none; }
+  .topic a:hover { text-decoration:underline; }
   .lead { font-size:clamp(1.1rem,2vw,1.3rem); line-height:1.5; }
-  article :global(h2) { font-weight:500; font-size:1.6rem; color:var(--ink); line-height:1.2; letter-spacing:-.035em; margin:2.4rem 0 .85rem; }
+  article :global(h2) { scroll-margin-top:6rem; font-weight:500; font-size:1.6rem; color:var(--ink); line-height:1.2; letter-spacing:-.035em; margin:2.4rem 0 .85rem; }
   article :global(p) { margin:.9rem 0; }
   article :global(a) { color:#11685c; text-decoration:underline; text-underline-offset:.2em; }
   article :global(figure) { margin:1.8rem 0; }

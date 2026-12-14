@@ -34,10 +34,11 @@ const identity = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "Organization", "@id": publisher, name: "ScientFactory", alternateName: "Scient Factory",
-      legalName: "GENORE PREV LTD", url: site, logo: site + "icon-192.png" },
+      legalName: "GENORE PREV LTD", sameAs: ["https://github.com/ScientFactory"], url: site, logo: site + "icon-192.png" },
     { "@type": "WebSite", "@id": site + "#site", name: "ScientFactory", alternateName: "Scient Factory",
       url: site, publisher: { "@id": publisher } },
     { "@type": "SoftwareApplication", "@id": site + "#scient", name: "Scient",
+      sameAs: ["https://github.com/ScientFactory/scient-desktop"],
       applicationCategory: "EducationalApplication", operatingSystem: ["macOS", "Windows", "Linux"],
       description, url: site, downloadUrl: site + "about/#downloads", publisher: { "@id": publisher },
       offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } },
@@ -114,6 +115,7 @@ const primaryLinks = [
           <button type="button" class="footer-link-button" data-analytics-settings>
             Cookie settings
           </button>
+          <a href="/guides/">Research guides</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
           <a href="/support/">Support</a>

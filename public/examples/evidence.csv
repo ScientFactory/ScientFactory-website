@@ -1,4 +1,4 @@
 paper,arxiv_id,pdf_page,location,comparison,result
-BERT,1810.04805,8,Table 5,QNLI accuracy with and without NSP,88.4 vs 84.9
-RoBERTa,1907.11692,5,Section 4.2,Removing NSP with changed text packing,Matched or slightly improved performance
-ALBERT,1909.11942,8,Table 5,Average with sentence order vs next sentence prediction,80.1 vs 79.2
+BERT,1810.04805v2,8,Table 5,QNLI accuracy with and without NSP,88.4 vs 84.9
+RoBERTa,1907.11692v1,5,Section 4.2,Removing NSP with changed text packing,Matched or slightly improved performance
+ALBERT,1909.11942v6,8,Table 5,Average with sentence order vs next sentence prediction,80.1 vs 79.2

@@ -15,6 +15,7 @@ export const marketing = [
   "/terms/",
   "/legal/",
   "/support/",
+  "/guides/",
   "/guides/literature-review/",
   "/guides/scientific-writing/",
   "/guides/data-analysis/",
@@ -85,8 +86,11 @@ function checkDiscovery(index, read) {
     if (node.tagName === "a" || node.tagName === "img") {
       const href = attrs.href ?? attrs.src;
       if (href?.startsWith("/docs/") || href?.startsWith("/guides/")) {
-        if (!published.has(href)) throw new Error("Missing destination: " + href);
-        links.add(href);
+        const [path, anchor] = href.split("#");
+        if (!published.has(path)) throw new Error("Missing destination: " + href);
+        if (anchor && !read(path + "index.html").includes('id="' + anchor + '"'))
+          throw new Error("Missing anchor: " + href);
+        links.add(path);
       }
       if (href?.startsWith("/examples/")) read(href);
     }

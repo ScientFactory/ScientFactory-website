@@ -7,9 +7,10 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
+import { sitemap as generate } from "../scripts/sitemap.mjs";
+
 const publicDirectory = new URL("../public/", import.meta.url);
 const robots = readFileSync(new URL("robots.txt", publicDirectory), "utf8");
-import { sitemap as generate } from "../scripts/sitemap.mjs";
 const render = (path: string) =>
   '<link rel="canonical" href="https://scientfactory.com' + path + '">';
 const stable = { url: "/docs/getting-started/", channel: "stable" };
@@ -25,6 +26,7 @@ const publicURLs = [
   "https://scientfactory.com/terms/",
   "https://scientfactory.com/legal/",
   "https://scientfactory.com/support/",
+  "https://scientfactory.com/guides/",
   "https://scientfactory.com/guides/literature-review/",
   "https://scientfactory.com/guides/scientific-writing/",
   "https://scientfactory.com/guides/data-analysis/",
