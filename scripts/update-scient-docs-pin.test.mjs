@@ -119,6 +119,20 @@ describe("liveLag", () => {
     assert.equal(result.overdue, true);
   });
 
+  it("reports missing guides even for a corrected pin with the current label", async () => {
+    const checkCoverage = (hours) =>
+      liveLag({
+        index: { ...index, version: { ...index.version, stableReleaseTags: [release.tag] } },
+        release,
+        releasePaths: [...Object.keys(pinned), "docs/user/new.md"],
+        now: Date.parse(release.publishedAt) + hours * 3600000,
+      });
+    assert.equal((await checkCoverage(23)).overdue, false);
+    const late = await checkCoverage(25);
+    assert.deepEqual(late.missingPages, ["docs/user/new.md"]);
+    assert.equal(late.overdue, true);
+  });
+
   it("treats a live pin naming the release as current, even with corrected text", async () => {
     const corrected = { ...pinned, "docs/user/a.md": "# A\n\nBefore the correction.\n" };
     const covering = {

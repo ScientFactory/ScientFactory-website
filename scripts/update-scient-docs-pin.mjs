@@ -100,7 +100,14 @@ export async function repinManifest({ manifest, release, loadSource, reviewedAt 
  * A live pin that already names the release is current, including a reviewed Help
  * correction published after it.
  */
-export async function liveLag({ index, release, loadReleaseSource, loadLiveRaw, now }) {
+export async function liveLag({
+  index,
+  release,
+  loadReleaseSource,
+  loadLiveRaw,
+  now,
+  releasePaths = [],
+}) {
   const covered = index.version.stableReleaseTags?.includes(release.tag) === true;
   const comparisons = covered
     ? []
@@ -115,6 +122,8 @@ export async function liveLag({ index, release, loadReleaseSource, loadLiveRaw, 
           return same ? null : page.sourcePath;
         }),
       );
+  const published = new Set(index.pages.map((page) => page.sourcePath));
+  const missingPages = releasePaths.filter((path) => !published.has(path));
   const stalePages = comparisons.filter((path) => path !== null);
   const lagHours = (now - Date.parse(release.publishedAt)) / 3_600_000;
   const maximumLagHours = index.publication.maximumLagHours;
@@ -122,9 +131,10 @@ export async function liveLag({ index, release, loadReleaseSource, loadLiveRaw, 
     liveRevision: index.source.revision,
     liveLabel: index.version.label,
     stalePages,
+    missingPages,
     lagHours,
     maximumLagHours,
-    overdue: stalePages.length > 0 && lagHours > maximumLagHours,
+    overdue: (stalePages.length > 0 || missingPages.length > 0) && lagHours > maximumLagHours,
   };
 }
 
@@ -186,19 +196,25 @@ async function main() {
       release,
       loadReleaseSource: rawSourceLoader(repository, release.revision),
       loadLiveRaw: (slug) => getText(`${siteUrl}/docs/raw/${slug}.md`),
+      releasePaths: await helpSourcePaths(repository, release.revision),
       now: Date.now(),
     });
     const hours = result.lagHours.toFixed(1);
-    if (result.stalePages.length === 0) {
+    if (result.missingPages.length) {
+      process.stderr.write(
+        `Release Help missing from the live index: ${result.missingPages.join(", ")}. Review and add the missing guides to the website manifest.\n`,
+      );
+    }
+    if (result.stalePages.length === 0 && !result.missingPages.length) {
       process.stdout.write(`Live Help matches ${release.tag} (${result.liveLabel}).\n`);
-    } else {
+    } else if (result.stalePages.length) {
       process.stdout.write(
         `Live Help (${result.liveLabel}) differs from ${release.tag}, released ${hours} h ago, in ${result.stalePages.length} pages: ${result.stalePages.join(", ")}\n`,
       );
     }
     if (result.overdue) {
       process.stderr.write(
-        `Public Help is more than ${result.maximumLagHours} h behind ${release.tag}. Merge its Help pin PR.\n`,
+        `Public Help is more than ${result.maximumLagHours} h behind ${release.tag}. Review the release pin and page selection.\n`,
       );
       process.exitCode = 1;
     }

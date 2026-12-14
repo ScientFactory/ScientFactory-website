@@ -3,7 +3,7 @@
 Status: Active
 Owner: Yaacov
 Created: 2026-08-28
-Last updated: 2026-11-26
+Last updated: 2026-12-14
 Purpose: Defines the website-owned transport, provenance, failure, correction, and rollback contract for publishing canonical Scient Desktop Help.
 Doc type: Architecture decision
 
@@ -85,8 +85,11 @@ Website CI on the branch itself; this relies on the organization and repository
 setting that lets Actions create pull requests. Once a day `check-live` fails
 when the live pin does not name the newest release and the live text of some
 page still differs from that release's text after `maximumLagHours`; a stale
-label over identical text does not count, and a reviewed correction under a pin
-that names the release is current.
+label over identical text does not count. A reviewed correction under a pin
+that names the release is current for text comparisons. Missing release guides
+are reported even for a current label and fail the daily check after the same
+publication window. Review the missing paths and add their metadata and hashes
+to the manifest. A release PR still needs review before merge.
 
 Rollback reverts the manifest pin or website publishing change. It never
 rewrites canonical desktop Help. A reverted or failed deployment leaves the
@@ -95,11 +98,22 @@ deployment history.
 
 ## Current corpus and deferred scope
 
-The stable manifest selects 37 desktop-first Help pages, pinned to the newest
-stable release's exact source revision. Scient
-has no public mobile-specific Help corpus. Directory membership still does not
-imply publication, and future Help owners require factual qualification before
-entering the manifest.
+The manifest groups Help by user task. Cover each top-level Markdown guide
+in the released desktop Help directory, including setup on a paired phone.
+For a new page, check the instructions against the release, give it a short
+title and a summary with the words a user might search for, then place it in
+the relevant topic. The release job lists unselected pages for review.
+Changes on desktop main may describe unreleased features. For a correction,
+pin the reviewed docs-only commit on the applicable release and carry the
+same fixes into desktop main.
+
+Search shows title and summary results immediately and fetches the full
+index on demand. A failed request leaves navigation and summary search
+available. The website build verifies rendered Help links and anchors, a
+single article heading per guide and the raw copy against each index digest.
+Check the mobile and desktop layouts and try a body-only search in preview.
+After deployment, compare the live revision, paths and raw pages with the
+reviewed manifest.
 
 A documentation MCP and any larger metadata schema remain separate decisions.
 Evaluate MCP only after stable HTML, raw Markdown, the index, and search reveal
