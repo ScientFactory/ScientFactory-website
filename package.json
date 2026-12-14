@@ -9,7 +9,7 @@
     "predev": "bun run docs:sync",
     "dev": "astro dev",
     "prebuild": "bun run docs:sync",
-    "build": "astro build && node scripts/check-scient-docs.mjs",
+    "build": "astro build && node scripts/check-scient-docs.mjs && node scripts/sitemap.mjs",
     "build:edge": "wrangler pages functions build --outdir .tmp/scientfactory-pages-worker",
     "preview": "astro preview",
     "pretypecheck": "bun run docs:sync",

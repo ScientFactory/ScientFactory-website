@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+interface Props {
+  topic: string;
+  title: string;
+  description: string;
+  prompt: string;
+}
+const { topic, title, description, prompt } = Astro.props;
+const guides = [
+  ["literature-review", "Compare papers"],
+  ["data-analysis", "Plot a CSV"],
+  ["scientific-writing", "Write in LaTeX"],
+];
+---
+<Layout theme="light" title={title + " | Scient by ScientFactory"} description={description}>
+  <article>
+    <header>
+      <p class="topic">Scient &nbsp; / &nbsp; {topic}</p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+    </header>
+    <slot />
+    <section>
+      <h2>Try this in Scient</h2>
+      <blockquote>{prompt}</blockquote>
+      <p><a href="/about/#downloads">Download Scient</a> or <a href="/docs/getting-started/">open your first project</a>.</p>
+    </section>
+    <nav aria-label="More research guides">
+      {guides.map(([slug, label]) => !Astro.url.pathname.includes("/" + slug + "/") && <a href={"/guides/" + slug + "/"}>{label} →</a>)}
+    </nav>
+  </article>
+</Layout>
+<style>
+  article { width:min(100% - 2.5rem, 45rem); margin:clamp(3rem,7vw,7rem) auto; line-height:1.65; font-size:1.08rem; color:var(--ink-muted); }
+  header { margin-bottom:2.25rem; }
+  .topic { font-size:.88rem; color:#11685c; font-weight:600; }
+  h1 { color:var(--ink); font-size:clamp(2.2rem,5vw,4rem); font-weight:500; letter-spacing:-.05em; line-height:1.06; text-wrap:balance; margin:.85rem 0 1.3rem; }
+  .lead { font-size:clamp(1.1rem,2vw,1.3rem); line-height:1.5; }
+  article :global(h2) { font-weight:500; font-size:1.6rem; color:var(--ink); line-height:1.2; letter-spacing:-.035em; margin:2.4rem 0 .85rem; }
+  article :global(p) { margin:.9rem 0; }
+  article :global(a) { color:#11685c; text-decoration:underline; text-underline-offset:.2em; }
+  article :global(figure) { margin:1.8rem 0; }
+  article :global(img) { display:block; max-width:100%; margin:auto; height:auto; border:1px solid var(--line); border-radius:.7rem; }
+  article :global(figcaption) { margin-top:.9rem; font-size:.95rem; }
+  article :global(dl) { margin:0; }
+  article :global(dt) { border-top:1px solid var(--line); padding-top:1rem; font-weight:600; }
+  article :global(dd) { margin:.25rem 0 1rem; }
+  blockquote { margin:1rem 0 1.75rem; background:#f3f8f7; border-left:3px solid #11685c; padding:1.3rem; color:var(--ink); }
+  nav { border-top:1px solid var(--line); margin-top:3rem; padding-top:1.4rem; display:flex; flex-wrap:wrap; gap:.8rem 2rem; }
+</style>

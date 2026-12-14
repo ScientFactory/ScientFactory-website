@@ -9,7 +9,12 @@ import { describe, expect, it } from "vitest";
 
 const publicDirectory = new URL("../public/", import.meta.url);
 const robots = readFileSync(new URL("robots.txt", publicDirectory), "utf8");
-const sitemap = readFileSync(new URL("sitemap.xml", publicDirectory), "utf8");
+import { sitemap as generate } from "../scripts/sitemap.mjs";
+const render = (path: string) =>
+  '<link rel="canonical" href="https://scientfactory.com' + path + '">';
+const stable = { url: "/docs/getting-started/", channel: "stable" };
+const index = { channel: "stable", pages: [stable, { channel: "preview", url: "/docs/next/" }] };
+const sitemap = generate(index, render);
 
 const publicURLs = [
   "https://scientfactory.com/",
@@ -17,6 +22,12 @@ const publicURLs = [
   "https://scientfactory.com/mobile/",
   "https://scientfactory.com/docs/getting-started/",
   "https://scientfactory.com/privacy/",
+  "https://scientfactory.com/terms/",
+  "https://scientfactory.com/legal/",
+  "https://scientfactory.com/support/",
+  "https://scientfactory.com/guides/literature-review/",
+  "https://scientfactory.com/guides/scientific-writing/",
+  "https://scientfactory.com/guides/data-analysis/",
 ] as const;
 
 describe("search discovery files", () => {
@@ -49,5 +60,18 @@ describe("search discovery files", () => {
     expect(sitemap.match(/<url>/g)).toHaveLength(publicURLs.length);
     expect(sitemap).not.toContain("/404");
     expect(sitemap).not.toContain("/download/");
+  });
+
+  it("rejects missing or ambiguous canonicals, noindex, redirects and duplicates", () => {
+    for (const extra of [
+      '<meta name="robots" content="noindex,follow">',
+      '<meta http-equiv="refresh" content="0">',
+      render("/"),
+    ]) {
+      expect(() => generate(index, (path: string) => render(path) + extra)).toThrow();
+    }
+    expect(() => generate(index, () => "")).toThrow();
+    expect(() => generate({ ...index, pages: [stable, stable] }, render)).toThrow();
+    expect(generate({ ...index, channel: "preview" }, render)).not.toContain("/docs/");
   });
 });
