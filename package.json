@@ -9,7 +9,7 @@
     "predev": "bun run docs:sync",
     "dev": "astro dev",
     "prebuild": "bun run docs:sync",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-scient-docs.mjs",
     "build:edge": "wrangler pages functions build --outdir .tmp/scientfactory-pages-worker",
     "preview": "astro preview",
     "pretypecheck": "bun run docs:sync",
@@ -43,6 +43,7 @@
     "@cloudflare/workers-types": "5.20261202.1",
     "@types/node": "24.19.4",
     "oxfmt": "0.81.0",
+    "parse5": "7.3.0",
     "typescript": "5.9.3",
     "vitest": "4.1.12",
     "wrangler": "4.171.0"

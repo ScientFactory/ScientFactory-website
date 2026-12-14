@@ -677,7 +677,7 @@ export async function pruneExpiredAnalyticsEvents(
                OR (privacy_level = 'diagnostic' AND julianday(occurred_at) < julianday(?))))
           ORDER BY received_at, event_id
           LIMIT ?
-        )`,
+        ) RETURNING 1 AS removed`,
     )
     .bind(
       cutoff.toISOString(),
@@ -686,8 +686,10 @@ export async function pruneExpiredAnalyticsEvents(
       diagnosticCutoff.toISOString(),
       RETENTION_BATCH_SIZE,
     )
-    .run();
-  if (result.meta.changes === RETENTION_BATCH_SIZE) {
+    .all();
+  // D1 change counts can include trigger writes. Only deleted source events
+  // count against the batch limit or belong in the maintenance result.
+  if (result.results.length === RETENTION_BATCH_SIZE) {
     const remaining = await database
       .prepare(`SELECT 1 AS expired FROM analytics_events
       WHERE julianday(received_at) < julianday(?)
@@ -705,7 +707,7 @@ export async function pruneExpiredAnalyticsEvents(
     // retention pass while records older than the policy still remain.
     if (remaining) throw new Error("retention-backlog");
   }
-  return result.meta.changes;
+  return result.results.length;
 }
 
 function validateDeletionPayload(value: unknown): string {

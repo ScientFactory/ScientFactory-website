@@ -72,11 +72,16 @@ describe("inactive gateway readiness with real SQL", () => {
     const f = fixture();
     f.sqlite
       .exec(`WITH RECURSIVE seq(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM seq WHERE n < 5001)
-      INSERT INTO analytics_events (event_id, event_name, source, privacy_level, occurred_at, received_at, distinct_id, properties_json)
-      SELECT 'expired-' || n, 'test', 'desktop', 'essential', '2020-01-01', '2020-01-01', 'test', '{}' FROM seq`);
+      INSERT INTO analytics_events (event_id, event_name, source, identity_type, privacy_level, occurred_at, received_at, distinct_id, properties_json)
+      SELECT 'expired-' || n, 'test', 'desktop', 'desktop_installation', 'essential', '2020-01-01', '2020-01-01', 'test', '{}' FROM seq`);
+    const remaining = () =>
+      f.sqlite.prepare("SELECT sum(n) AS n FROM analytics_desktop_daily").get()!.n;
+    expect(remaining()).toBe(5001);
     await expect(pruneExpiredAnalyticsEvents(f.database)).rejects.toThrow("retention-backlog");
+    expect(remaining()).toBe(1);
     expect(f.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(1);
     expect(await pruneExpiredAnalyticsEvents(f.database)).toBe(1);
+    expect(remaining()).toBeNull();
   });
 
   it("backfills excluded rows without recounting totals and keeps the table's triggers", async () => {
