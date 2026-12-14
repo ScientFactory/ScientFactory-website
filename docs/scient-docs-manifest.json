@@ -3,7 +3,7 @@
   "channel": "stable",
   "source": {
     "repository": "ScientFactory/scient-desktop",
-    "revision": "4eb48718a8104d95ab1019d306c9983ec0752c28",
+    "revision": "5f88fe6ca2e413f42f16db2498701f954d97e5ac",
     "reviewedAt": "2026-12-14"
   },
   "version": {
@@ -63,7 +63,7 @@
       "summary": "Attach files, quote spreadsheet cells, mention skills, queue prompts and fork a chat.",
       "topic": "Get started",
       "sourcePath": "docs/user/composer.md",
-      "sha256": "37a76c153d8d1b38f68cb2837481667ab67029208c9045dd8ee5a195dad5bdb2"
+      "sha256": "a4bf698d0ce989228b3022290fb1a6fcc7cfe39b222cd1456c72e479204bb2dc"
     },
     {
       "slug": "welcome-wizard",
@@ -178,7 +178,7 @@
       "summary": "Edit documents, switch views and export your work.",
       "topic": "Research and write",
       "sourcePath": "docs/user/markdown.md",
-      "sha256": "353ebad9bc717e341949aaac9fc11ed99946f5ae2eecc38311289c659312e7be"
+      "sha256": "a2630506414eddaf1dc5eafb0ddcd2a175e8c7bd4f7aa212ca00b45e23a4a752"
     },
     {
       "slug": "latex",
@@ -202,7 +202,7 @@
       "summary": "Read documents, inspect spreadsheets and preview project files.",
       "topic": "Research and write",
       "sourcePath": "docs/user/file-previews.md",
-      "sha256": "51a0a3c2b42bc8869c70afa9144243ae5fb28bb012e4306bf0a9749be4aabf4e"
+      "sha256": "0b8f174ea39e0a1b9d026f3baab26c4fbdded530fae9060f09f867e6f5c57923"
     },
     {
       "slug": "scientific-computing",
@@ -234,7 +234,7 @@
       "summary": "Review changes and manage pull requests.",
       "topic": "Run analyses and code",
       "sourcePath": "docs/user/source-control.md",
-      "sha256": "8affd6117d0c5f446829de47caf6ed406c3842ca68c945da7612b7e4e9590b16"
+      "sha256": "9eff2893eadbc011cdd90269ccd3e09eaa2296886b0feeb579f98fce5d2047b1"
     },
     {
       "slug": "multi-repo-projects",
@@ -267,7 +267,7 @@
       "summary": "Organize and find your conversations.",
       "topic": "Organize and share",
       "sourcePath": "docs/user/thread-sidebar.md",
-      "sha256": "191b0beca7883a94e9263ec8dc5ec0a1744a94cf7216819bcbf20dc09ed0abe1"
+      "sha256": "2a831a30d2fc38efe3c8dd493524870666383da9b03fe2e03c27be86e0bfae97"
     },
     {
       "slug": "scient-cloud",
