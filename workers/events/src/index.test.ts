@@ -1,10 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import worker, {
-  flushPendingDeletions,
-  validateIdentityLinkPayload,
-  validateIngestionPayload,
-} from "./index";
+import worker, { validateIdentityLinkPayload, validateIngestionPayload } from "./index";
 import { testDatabase } from "./sqlite.testSupport";
 
 const realDatabases: ReturnType<typeof testDatabase>[] = [];
@@ -555,7 +551,6 @@ describe("event gateway routes", () => {
       storage: "ready",
       retention: "pending_verification",
       activation_prerequisites_configured: false,
-      posthog_deletion: "pending_configuration",
       identity_linking: "pending_configuration",
     });
   });
@@ -661,74 +656,5 @@ describe("identity link validation", () => {
         ],
       }).identityIds,
     ).toHaveLength(2);
-  });
-});
-
-describe("PostHog erasure", () => {
-  it("resolves the person before submitting an erasure and keeps it pending verification", async () => {
-    const row = {
-      request_id: "delete-1",
-      posthog_distinct_id: "installation:16ace444-e7c3-4b26-893f-98713188ae52",
-      posthog_attempts: 0,
-    };
-    const { database, sqlite } = realDatabase();
-    sqlite
-      .prepare(
-        `INSERT INTO analytics_deletion_requests
-      (request_id, installation_id, posthog_distinct_id, requested_at) VALUES (?, ?, ?, ?)`,
-      )
-      .run(
-        row.request_id,
-        row.posthog_distinct_id,
-        row.posthog_distinct_id,
-        new Date().toISOString(),
-      );
-    const personUuid = "11111111-1111-4111-8111-111111111111";
-    const fetchMock = vi
-      .fn<typeof fetch>()
-      .mockResolvedValueOnce(
-        Response.json({
-          results: [{ uuid: personUuid, distinct_ids: [row.posthog_distinct_id] }],
-        }),
-      )
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            persons_found: 1,
-            persons_deleted: 1,
-            events_queued_for_deletion: true,
-            recordings_queued_for_deletion: false,
-            deletion_errors: [],
-          }),
-          { status: 202, headers: { "Content-Type": "application/json" } },
-        ),
-      );
-    vi.stubGlobal("fetch", fetchMock);
-
-    const submitted = await flushPendingDeletions({
-      ANALYTICS_DB: database,
-      POSTHOG_PERSONAL_API_KEY: "phx_person_write_test",
-      POSTHOG_PROJECT_ID: "228610",
-    });
-
-    expect(submitted).toBe(0);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    const [url, request] = fetchMock.mock.calls[1] ?? [];
-    expect(url).toBe("https://eu.posthog.com/api/projects/228610/persons/bulk_delete/");
-    expect(new Headers(request?.headers).get("Authorization")).toBe("Bearer phx_person_write_test");
-    expect(JSON.parse(String(request?.body))).toEqual({
-      ids: [personUuid],
-      delete_events: true,
-      delete_recordings: false,
-      keep_person: false,
-    });
-    expect(
-      sqlite
-        .prepare("SELECT posthog_state, posthog_submitted_at FROM analytics_deletion_requests")
-        .get(),
-    ).toMatchObject({
-      posthog_state: "pending",
-      posthog_submitted_at: expect.any(String),
-    });
   });
 });
