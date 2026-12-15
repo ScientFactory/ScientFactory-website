@@ -330,3 +330,19 @@ must not be presented as proof of one human.
 
 Provider capability and desktop behavior are documented in the dependent desktop
 PR. The public privacy wording is being reviewed separately with the owner.
+
+### Search discovery
+
+Run `bun run build` for a deployable site. After Astro renders HTML, the build checks the
+canonical marketing routes and pinned stable help pages before emitting
+`dist/sitemap.xml`. Classify new marketing pages in `scripts/sitemap.mjs` and
+update the independent route expectations in `src/seo.test.ts`. Keep the homepage
+identity graph, visible product copy and `public/llms.txt` in sync. The Bing
+verification meta tag is a public site ownership record.
+
+The three guides are worked examples. Keep setup instructions in the pinned help.
+Run `python public/examples/plot.py` with Matplotlib installed to rebuild the
+synthetic figure. Compile `public/examples/main.tex` twice with a LaTeX distribution
+or use Tectonic. Render the first page of the PDF with
+`pdftoppm -singlefile -scale-to 1300 -png -H 770 public/examples/main.pdf public/examples/manuscript`.
+Check table references, units and values against the CSV before publishing.

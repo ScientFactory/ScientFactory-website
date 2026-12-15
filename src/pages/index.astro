@@ -10,61 +10,73 @@ const closePath = Array.isArray(closePathData) ? closePathData[0] : closePathDat
 const capabilities = [
   {
     kind: "literature",
+    href: "/guides/literature-review/",
     label: "Literature review",
     description: "Find, compare, and read papers side by side with the chat.",
   },
   {
     kind: "planning",
+    href: "/guides/#plan",
     label: "Experiment planning",
     description: "Shape methods and protocols before the work begins.",
   },
   {
     kind: "analysis",
+    href: "/guides/data-analysis/",
     label: "Data analysis",
     description: "Run Python, MATLAB, and more to explore and visualize your results.",
   },
   {
     kind: "figures",
+    href: "/docs/charts-in-chat/",
     label: "Figure creation",
     description: "Make charts, diagrams, and publication-ready figures.",
   },
   {
     kind: "writing",
+    href: "/guides/scientific-writing/",
     label: "Scientific writing",
     description: "Write with your AI in the same document, with live math, tables, and diagrams.",
   },
   {
     kind: "latex",
+    href: "/docs/latex/",
     label: "LaTeX and PDF",
     description: "Write, compile, read, and edit your paper as a live PDF, then annotate it or export to Word.",
   },
   {
     kind: "citations",
+    href: "/docs/sources/",
     label: "Citation management",
     description: "Build a library from Zotero, PDFs, or DOIs, and cite in any style.",
   },
   {
     kind: "review",
+    href: "/guides/#review",
     label: "Pre-submission review",
     description: "Get rigorous AI feedback on your paper before it goes out.",
   },
   {
     kind: "skills",
+    href: "/docs/extensions/#your-skills",
     label: "Research skills",
     description: "Scient skills guide your AI through every step of your research.",
   },
   {
     kind: "compare",
+    href: "/guides/#compare",
     label: "Compare models",
     description: "Give several models the same task and keep the best result.",
   },
   {
     kind: "development",
+    href: "/docs/source-control/",
     label: "Software development",
     description: "Write and test code with AI, review changes, and manage pull requests from your project.",
   },
   {
     kind: "connectors",
+    href: "/docs/extensions/#add-a-connected-service",
     label: "MCP and connectors",
     description: "Give your AI access to the tools and data you already use, or connect your own MCP server.",
   },
@@ -73,8 +85,8 @@ const capabilities = [
 
 <Layout
   theme="light"
-  title="ScientFactory — One intelligent workspace for research and development"
-  description="Scient is an agentic workspace that brings your research tools and AI agents together—from the first question to final publication."
+  title="Scient – AI Workspace for Research and Development by ScientFactory"
+  description="Study, write, analyze data, and build software with AI agents that work directly with your files and tools. Download Scient by ScientFactory for Mac, Windows or Linux."
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-surface" aria-hidden="true"></div>
@@ -90,6 +102,7 @@ const capabilities = [
     />
 
     <div class="hero-content">
+      <p class="product-name reveal"><strong>Scient</strong> by ScientFactory</p>
       <h1 id="hero-title" class="headline reveal" style="--reveal-delay: 90ms">
         <span>One intelligent</span>
         <span>workspace for every</span>
@@ -98,7 +111,12 @@ const capabilities = [
       </h1>
 
       <p class="description reveal" style="--reveal-delay: 160ms">
-        Scient is an agentic workspace that brings your research tools and AI agents together—from the first question to final publication.
+        Work alongside AI agents that understand your projects, use your tools, and work directly with your files.
+        From the first idea to the final result, everything stays connected.
+      </p>
+
+      <p class="use-cases reveal" style="--reveal-delay: 230ms">
+        Study, write, analyze data, and build software without switching between AI apps.
       </p>
 
       <ul class="capabilities reveal" style="--reveal-delay: 230ms" aria-label="Scient capabilities">
@@ -282,6 +300,18 @@ const capabilities = [
     animation: reveal-up 720ms var(--ease-out) var(--reveal-delay, 0ms) forwards;
   }
 
+  .product-name {
+    margin: 0 0 1rem;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    letter-spacing: -0.015em;
+  }
+
+  .product-name strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .headline {
     margin: 0;
     color: var(--ink);
@@ -299,7 +329,7 @@ const capabilities = [
   .description {
     /* In em so the line breaks stay put as the font scales with the window. */
     max-width: 34em;
-    margin: 2.9rem 0 0;
+    margin: 1.8rem 0 0;
     color: var(--ink-muted);
     font-size: clamp(1rem, 1.28vw, 1.15rem);
     font-weight: 400;
@@ -307,12 +337,21 @@ const capabilities = [
     line-height: 1.55;
   }
 
+  .use-cases {
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
   .capabilities {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.3rem 0.45rem;
-    margin: 2.4rem 0 0;
+    margin: 1.1rem 0 0;
     padding: 0;
     list-style: none;
   }
@@ -744,8 +783,10 @@ const capabilities = [
   }
 
   @media (max-width: 430px) {
+    .product-name,
     .headline,
-    .description {
+    .description,
+    .use-cases {
       width: min(100%, 21rem);
       margin-inline: auto;
       text-align: left;
@@ -757,8 +798,10 @@ const capabilities = [
       --mobile-copy-width: 17rem;
     }
 
+    .product-name,
     .headline,
-    .description {
+    .description,
+    .use-cases {
       width: min(100%, var(--mobile-copy-width));
       margin-inline: auto;
       text-align: left;

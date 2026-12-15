@@ -1,0 +1,21 @@
+---
+import Guide from "../../components/Guide.astro";
+---
+<Guide topic="Literature review" title="Compare papers from Zotero and check each claim"
+  description="Import a Zotero collection into Scient and ask your AI to compare the evidence page by page. Here’s how three language model papers give different answers to one question."
+  prompt="Compare BERT, RoBERTa and ALBERT on next sentence prediction. For each paper, give the experiment, metric, result and PDF page. Flag differences in the training setup. Leave a cell blank if you can’t verify it in the paper.">
+  <h2>Does predicting the next sentence help?</h2>
+  <p>In the original BERT experiment, removing next sentence prediction (NSP) hurt accuracy. A later team changed how text was grouped during training and got a different result. A third team tested another task, detecting sentences in the wrong order.</p>
+  <dl>
+    <dt><a href="https://arxiv.org/pdf/1810.04805v2#page=8">BERT · PDF page 8, Table 5</a></dt>
+    <dd>Read the QNLI column. Accuracy drops from 88.4 to 84.9 when the authors remove NSP. The “LTR & No NSP” row also changes how the model reads context, so it is a different comparison.</dd>
+    <dt><a href="https://arxiv.org/pdf/1907.11692v1#page=5">RoBERTa · PDF page 5, section 4.2</a></dt>
+    <dd>The authors describe performance that “matches or slightly improves” after removing NSP. They also pack sentences into blocks from one document. That changes what the model sees.</dd>
+    <dt><a href="https://arxiv.org/pdf/1909.11942v6#page=8">ALBERT · PDF page 8, Table 5</a></dt>
+    <dd>Across the tasks in this table, sentence order prediction scores 80.1 on average, compared with 79.2 for NSP and 79.0 for neither. These averages cannot be compared directly with BERT’s QNLI score.</dd>
+  </dl>
+  <p><a download href="/examples/evidence.csv">Download the evidence table (CSV)</a></p>
+  <h2>Check the sentence before citing it</h2>
+  <p>“Removing NSP always helps” fails the first row. A defensible sentence is narrower. RoBERTa matched or improved downstream performance without NSP when the authors also changed how they grouped the input text.</p>
+  <p>Save the three papers and their PDFs in Zotero. In Scient’s <a href="/docs/sources/">Library</a>, choose Import from Zotero and review the matches. Open the <a href="/docs/pdf-reader/">PDF reader</a> beside your conversation and check each table heading, row and unit. A citation record alone cannot verify the result.</p>
+</Guide>

@@ -5,3 +5,7 @@
 /docs/index.json
   Content-Type: application/json; charset=utf-8
   X-Content-Type-Options: nosniff
+
+/examples/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff

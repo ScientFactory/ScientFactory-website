@@ -28,9 +28,26 @@ const whatsappIconPaths = Array.isArray(whatsappIconPathData)
   ? whatsappIconPathData
   : [whatsappIconPathData];
 
+const publisher = "https://scientfactory.com/#publisher";
+const site = "https://scientfactory.com/";
+const identity = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": publisher, name: "ScientFactory", alternateName: "Scient Factory",
+      legalName: "GENORE PREV LTD", sameAs: ["https://github.com/ScientFactory"], url: site, logo: site + "icon-192.png" },
+    { "@type": "WebSite", "@id": site + "#site", name: "ScientFactory", alternateName: "Scient Factory",
+      url: site, publisher: { "@id": publisher } },
+    { "@type": "SoftwareApplication", "@id": site + "#scient", name: "Scient",
+      sameAs: ["https://github.com/ScientFactory/scient-desktop"],
+      applicationCategory: "EducationalApplication", operatingSystem: ["macOS", "Windows", "Linux"],
+      description, url: site, downloadUrl: site + "about/#downloads", publisher: { "@id": publisher },
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } },
+  ],
+};
+
 const primaryLinks = [
   { href: "/", label: "Home", active: currentPath === "/" },
-  { href: "/about", label: "About", active: currentPath.startsWith("/about") },
+  { href: "/about/", label: "About", active: currentPath.startsWith("/about") },
   { href: "/docs/getting-started/", label: "Docs", active: currentPath.startsWith("/docs") },
 ] as const;
 ---
@@ -63,6 +80,9 @@ const primaryLinks = [
     <link rel="icon" type="image/png" href="/favicon-16x16.png?v=20261003b" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261003b" />
     <title>{title}</title>
+    {currentPath === "/" && <meta name="msvalidate.01" content="714D02EF59CD8B2C3F63E6A07B8BFF70" />}
+    {currentPath === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(identity).replaceAll("<", "\\u003c")} />}
+    <link rel="help" type="text/plain" href="/llms.txt" title="Scient research workflows and documentation" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -95,9 +115,10 @@ const primaryLinks = [
           <button type="button" class="footer-link-button" data-analytics-settings>
             Cookie settings
           </button>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/support">Support</a>
+          <a href="/guides/">Research guides</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+          <a href="/support/">Support</a>
           <a
             class="footer-whatsapp-link"
             href="https://chat.whatsapp.com/Cewlzu6iLQFBa025tftLNF?s=cl&p=i&iam=2">
@@ -119,7 +140,7 @@ const primaryLinks = [
 
     <aside class="analytics-consent" data-analytics-consent hidden aria-label="Cookie choice">
       <p class="analytics-consent-copy">
-        Optional analytics cookies help us improve Scient. <a href="/privacy">Learn more</a>
+        Optional analytics cookies help us improve Scient. <a href="/privacy/">Learn more</a>
       </p>
       <div class="analytics-consent-actions">
         <button type="button" class="analytics-consent-secondary" data-consent-level="essential">
