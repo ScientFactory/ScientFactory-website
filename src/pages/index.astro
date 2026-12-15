@@ -85,8 +85,8 @@ const capabilities = [
 
 <Layout
   theme="light"
-  title="Scient – AI Workspace for Researchers by ScientFactory"
-  description="Download Scient by ScientFactory for Mac, Windows or Linux. Read papers from Zotero, run Python or R, and write LaTeX with your AI agents."
+  title="Scient – AI Workspace for Research and Development by ScientFactory"
+  description="Study, write, analyze data, and build software with AI agents that work directly with your files and tools. Download Scient by ScientFactory for Mac, Windows or Linux."
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-surface" aria-hidden="true"></div>
@@ -102,15 +102,21 @@ const capabilities = [
     />
 
     <div class="hero-content">
+      <p class="product-name reveal"><strong>Scient</strong> by ScientFactory</p>
       <h1 id="hero-title" class="headline reveal" style="--reveal-delay: 90ms">
-        <span>Scient, an AI</span>
-        <span>workspace for</span>
-        <span>research.</span>
+        <span>One intelligent</span>
+        <span>workspace for every</span>
+        <span>stage of research</span>
+        <span>and development.</span>
       </h1>
 
       <p class="description reveal" style="--reveal-delay: 160ms">
-        Bring papers in from Zotero, analyze data in Python or R, and write in LaTeX.
-        Scient by ScientFactory brings your files and AI agents together in one desktop app.
+        Work alongside AI agents that understand your projects, use your tools, and work directly with your files.
+        From the first idea to the final result, everything stays connected.
+      </p>
+
+      <p class="use-cases reveal" style="--reveal-delay: 230ms">
+        Study, write, analyze data, and build software without switching between AI apps.
       </p>
 
       <ul class="capabilities reveal" style="--reveal-delay: 230ms" aria-label="Scient capabilities">
@@ -294,6 +300,18 @@ const capabilities = [
     animation: reveal-up 720ms var(--ease-out) var(--reveal-delay, 0ms) forwards;
   }
 
+  .product-name {
+    margin: 0 0 1rem;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    letter-spacing: -0.015em;
+  }
+
+  .product-name strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
   .headline {
     margin: 0;
     color: var(--ink);
@@ -311,7 +329,7 @@ const capabilities = [
   .description {
     /* In em so the line breaks stay put as the font scales with the window. */
     max-width: 34em;
-    margin: 2.9rem 0 0;
+    margin: 1.8rem 0 0;
     color: var(--ink-muted);
     font-size: clamp(1rem, 1.28vw, 1.15rem);
     font-weight: 400;
@@ -319,12 +337,21 @@ const capabilities = [
     line-height: 1.55;
   }
 
+  .use-cases {
+    margin: 1.25rem 0 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
   .capabilities {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.3rem 0.45rem;
-    margin: 2.4rem 0 0;
+    margin: 1.1rem 0 0;
     padding: 0;
     list-style: none;
   }
@@ -756,8 +783,10 @@ const capabilities = [
   }
 
   @media (max-width: 430px) {
+    .product-name,
     .headline,
-    .description {
+    .description,
+    .use-cases {
       width: min(100%, 21rem);
       margin-inline: auto;
       text-align: left;
@@ -769,8 +798,10 @@ const capabilities = [
       --mobile-copy-width: 17rem;
     }
 
+    .product-name,
     .headline,
-    .description {
+    .description,
+    .use-cases {
       width: min(100%, var(--mobile-copy-width));
       margin-inline: auto;
       text-align: left;
