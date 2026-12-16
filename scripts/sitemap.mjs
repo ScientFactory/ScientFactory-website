@@ -10,6 +10,7 @@ const origin = "https://scientfactory.com";
 export const marketing = [
   "/",
   "/about/",
+  "/scient/",
   "/mobile/",
   "/privacy/",
   "/terms/",
@@ -85,7 +86,12 @@ function checkDiscovery(index, read) {
       identity = JSON.parse(node.childNodes[0].value);
     if (node.tagName === "a" || node.tagName === "img") {
       const href = attrs.href ?? attrs.src;
-      if (href?.startsWith("/docs/") || href?.startsWith("/guides/")) {
+      if (
+        href?.startsWith("/docs/") ||
+        href?.startsWith("/guides/") ||
+        href?.startsWith("/scient/") ||
+        href?.startsWith("/about/")
+      ) {
         const [path, anchor] = href.split("#");
         if (!published.has(path)) throw new Error("Missing destination: " + href);
         if (anchor && !read(path + "index.html").includes('id="' + anchor + '"'))
@@ -112,7 +118,10 @@ function checkDiscovery(index, read) {
   for (const path of guides) {
     if (!links.has(path)) throw new Error("Guide not linked from home: " + path);
   }
-  for (const path of guides) visit(parse(read(path + "index.html")));
+  for (const path of ["/scient/", "/about/", ...guides]) {
+    if (!links.has(path)) throw new Error("Missing product link: " + path);
+    visit(parse(read(path + "index.html")));
+  }
   for (const match of read("/llms.txt").matchAll(/\(https:\/\/scientfactory\.com([^#)]+)/g)) {
     if (!published.has(match[1]) && match[1] !== "/docs/index.json")
       throw new Error("Unknown overview link: " + match[1]);
