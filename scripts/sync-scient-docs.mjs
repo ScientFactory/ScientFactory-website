@@ -120,8 +120,17 @@ export function rewriteHelpLinks(markdown, page, manifest) {
     if (!targetPath.endsWith(".md")) return whole;
     const normalized = posix.normalize(posix.join(posix.dirname(page.sourcePath), targetPath));
     const selected = selectedByPath.get(normalized);
+    // The v0.6.41 Voice Input guide still links to the old heading. Only
+    // translate that link in the published HTML. Raw Help stays byte-exact.
+    const publishedFragment =
+      manifest.source.revision === "a6e2bf605920911758378b17a948dd050783ad45" &&
+      page.sourcePath === "docs/user/voice-input.md" &&
+      selected?.slug === "providers-antigravity" &&
+      fragment === "#skills-and-attachments"
+        ? "#models-files-and-permissions"
+        : fragment;
     const rewritten = selected
-      ? `/docs/${selected.slug}/${fragment}`
+      ? `/docs/${selected.slug}/${publishedFragment}`
       : `${sourceWebUrl(manifest, normalized)}${fragment}`;
     return `${open}${rewritten}${close}`;
   });
