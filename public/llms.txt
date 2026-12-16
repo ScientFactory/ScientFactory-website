@@ -4,7 +4,7 @@
 
 ScientFactory is also written Scient Factory.
 
-- [What is Scient?](https://scientfactory.com/scient/): follow a change from a data file to a manuscript and learn which AI providers you can use.
+- [What is Scient?](https://scientfactory.com/scient/): explore six examples of studying, research, data analysis, coding, writing and automation.
 - [About Scient Factory](https://scientfactory.com/about/): the team, release history and desktop downloads.
 
 ## Reproducible examples
