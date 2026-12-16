@@ -20,6 +20,7 @@ const sitemap = generate(index, render);
 const publicURLs = [
   "https://scientfactory.com/",
   "https://scientfactory.com/about/",
+  "https://scientfactory.com/scient/",
   "https://scientfactory.com/mobile/",
   "https://scientfactory.com/docs/getting-started/",
   "https://scientfactory.com/privacy/",

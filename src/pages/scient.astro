@@ -1,0 +1,161 @@
+---
+import Layout from "../layouts/Layout.astro";
+import MoonOrbit from "../components/MoonOrbit.astro";
+import { examples } from "../lib/product-examples";
+import "../components/product-examples.css";
+
+const papers = [
+  { name: "BERT", source: "Table 5", href: "https://arxiv.org/pdf/1810.04805v2#page=8",
+    finding: "Without the task, QNLI accuracy fell from", score: "88.4% to 84.9%" },
+  { name: "RoBERTa", source: "§ 4.2", href: "https://arxiv.org/pdf/1907.11692v1#page=5",
+    finding: "Scores held steady or rose slightly, but text grouping also changed" },
+  { name: "ALBERT", source: "Table 5", href: "https://arxiv.org/pdf/1909.11942v6#page=8",
+    finding: "With sentence order prediction, the average rose from", score: "79.2 to 80.1" },
+];
+const heights = [[12, 15, 18], [17, 19, 24]];
+const headings = {
+  study: ["Practice question", "Astronomy"],
+  analyze: ["Seedling height", "Day 7 · synthetic data"],
+  write: ["Project brief", "Suggested edit"],
+  automate: ["Weekly project update", "Draft"],
+};
+---
+<Layout theme="light" title="Scient, an AI workspace for research and development"
+  description="Scient is a desktop app by ScientFactory. Work with AI agents on your papers, data, code and drafts. Try six interactive project examples.">
+<div class="overview">
+<section class="intro">
+<div class="by"><b>Scient</b> by ScientFactory</div>
+<h1>What are you working on?</h1>
+<p class="lead">Scient is a desktop AI workspace for research and development. Bring your files and work alongside AI agents that use your tools.</p>
+<div class="links"><a class="cta" href="/about/#downloads">Download Scient <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="/docs/getting-started/">Get started →</a></div></section>
+
+  <div class="tabs" role="group" aria-label="Choose an example" hidden>
+    {examples.map(({label, id, icon}) => (
+      <button aria-controls={id} aria-pressed={id === "research"}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d={icon}/></svg>
+        {label}
+      </button>
+    ))}
+  </div>
+  <div class="stage">
+    {examples.map(({id, label, icon, project, file, title, body, prompt, link, href}) => (
+      <section id={id} class:list={["desk", {focus: id==="research" || id==="code"}]}
+        data-mode={label} aria-label={label + " example"}>
+        <div class="copy">
+          <div class="file">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h7l2 3h9v12H3z"/></svg>
+            {project}
+          </div>
+          <h2>{title}</h2>
+          <p>{body}</p>
+          <div class="question"><img src="/icon-192.png" width="21" height="21" alt="" /><span>“{prompt}”</span></div>
+          <a class="details" href={href}>{link} →</a>
+        </div>
+        <div class="display">
+          <div class="result">
+            {id!=="research" && id!=="code" && (
+              <div class="heading">
+                <span class="symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d={icon}/></svg></span>
+                {headings[id][0]}<span class="meta">{headings[id][1]}</span>
+              </div>
+            )}
+            {id==="study" && <>
+              <h3>Why do we always see roughly the same side of the Moon?</h3>
+              <div id="hint"><MoonOrbit /></div>
+              <div id="solution" class="reveal" hidden>The Moon spins once on its axis for every trip around Earth. That keeps the orange dot facing us. This is called synchronous rotation.</div>
+              <button class="answer" aria-expanded="false" aria-controls="solution" hidden>Reveal answer</button>
+            </>}
+            {id==="research" && <>
+              <div class="sheet-title"><h3>Does next sentence prediction help?</h3></div>
+              <table aria-label="Evidence from three papers">
+                <thead><tr><th>Paper</th><th>Finding</th><th>Source</th></tr></thead>
+                <tbody>{papers.map(paper => (
+                  <tr class="paper">
+                    <th scope="row">{paper.name}</th>
+                    <td>{paper.finding}{paper.score && <b> {paper.score}</b>}.</td>
+                    <td><a href={paper.href} target="_blank" rel="noopener noreferrer" aria-label={paper.name + " " + paper.source + " (PDF)"}>
+                      {paper.source} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18 18 6M6 6h12v12"/></svg>
+                    </a></td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </>}
+            {id==="analyze" && <>
+              <div class="topline">
+                <div><span class="small">Mean height gap</span>
+                  <div class="measure" aria-live="polite"><span class="gap">5</span><span>mm</span><small hidden>↓ 2 mm</small></div>
+                </div>
+                <div class="selector" hidden><button aria-pressed="true">All six</button><button aria-pressed="false">Without F</button></div>
+              </div>
+              <div class="chart" role="group" aria-label="Seedling heights in millimeters">
+                {[0,8,16,24].map(v => <div class="rule" aria-hidden="true" style={{bottom:v*100/28+"%"}}><span>{v}</span></div>)}
+                {heights.map((group,i) => (
+                  <div class={`group g${i}`}>
+                    {group.map((v,k) => {
+                      const letter="ABCDEF"[i*3+k];
+                      return <div class={`column ${letter}`} style={`--h:${100*v/28}%`}>
+                        <span class="stem"><b>{v}</b></span><span class="id">{letter}</span>
+                        {letter==="F" && <button class="switch-f" aria-label="Exclude F" hidden></button>}
+                      </div>
+                    })}
+                    <div class="mean" style={{bottom:(i?20:15)*100/28+"%"}}></div>
+                    <div class="group-label">{i?12:8}h light · <strong>{i?20:15} mm</strong></div>
+                  </div>
+                ))}
+              </div>
+              <div class="key"><span><i></i> Group mean</span><span>Height in mm</span></div>
+            </>}
+            {id==="code" && <>
+              <div class="sheet-title"><h3>Why is Sunday missing?</h3>
+                <div class="selector" hidden><button aria-pressed="true">Before</button><button aria-pressed="false">After</button></div>
+              </div>
+              <div class="editor">
+                <div class="source-file"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d={icon}/></svg>calendar.ts</div>
+                <pre><code><em>let</em> day = <i>1</i>
+<em>while</em> (day <mark>&lt;</mark> <i>7</i>) &#123;
+  <b>addDay</b>(day++)
+&#125;</code></pre>
+              </div>
+              <div class="week" aria-hidden="true">
+                {["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d,i) => <div>{d}<span>{i===6?"–":i+1}</span></div>)}
+              </div>
+              <p class="test" aria-live="polite">6 of 7 days. The loop stops just before day 7.</p>
+            </>}
+            {id==="write" && <>
+              <div class="draft">
+                <div class="sub">01 &nbsp;/&nbsp; Onboarding</div>
+                <p class="quote"><del>Everyone found the setup confusing.</del></p>
+                <p class="quote"><ins>Three of the five participants asked for help connecting their first account.</ins></p>
+              </div>
+              <div class="sub"><span>Source · interviews.md</span><span>5 participants</span></div>
+              <div class="participants">
+                {Array.from({length:5},()=> <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0M3 22a9 7 0 0 1 18 0Z"/></svg></span>)}
+                <span>3 asked for help</span>
+              </div>
+            </>}
+            {id==="automate" && <>
+              <div class="task"><b>Every Monday</b><span>9:00 AM</span></div>
+              <div class="timeline">
+                <div><small>Finished</small><b>Interview round 2</b></div>
+                <div><small>In progress</small><b>Analysis of feedback</b></div>
+                <div><small>Needs a decision</small><b>Pilot start date</b></div>
+              </div>
+              <p class="memo">Two dates appear in the notes. Confirm the start date before sharing.</p>
+            </>}
+          </div>
+          <span class="filename">{file}</span>
+        </div>
+      </section>
+    ))}
+  </div>
+<div class="next">
+<section><h2>Bring your files.</h2><p>Start with a folder of notes, papers, code or data on your computer.</p><a href="/docs/projects/">Open a project →</a></section>
+<section><h2>Choose your AI.</h2><p>Connect Codex, Claude, Cursor or another provider you already use.</p><a href="/docs/providers/">Explore providers →</a></section>
+<section><h2>Check the work.</h2><p>Review the commands your agent ran and inspect the results in your project.</p><a href="/docs/tool-activity/">See tool activity →</a></section>
+</div>
+
+</div>
+</Layout>
+<script>
+  import "../lib/product-demo";
+</script>

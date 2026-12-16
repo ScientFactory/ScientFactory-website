@@ -4,6 +4,9 @@
 
 ScientFactory is also written Scient Factory.
 
+- [What is Scient?](https://scientfactory.com/scient/): explore six examples of studying, research, data analysis, coding, writing and automation.
+- [About Scient Factory](https://scientfactory.com/about/): the team, release history and desktop downloads.
+
 ## Reproducible examples
 
 - [Research guides](https://scientfactory.com/guides/): plan an experiment, review a draft and compare models.
