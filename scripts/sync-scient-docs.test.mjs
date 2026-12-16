@@ -109,6 +109,28 @@ describe("Scient Docs manifest", () => {
     assert.match(rewritten, /https:\/\/example\.com/);
   });
 
+  it("maps the stale v0.6.41 Voice Input link only for that release and target", () => {
+    const manifest = fixtureManifest();
+    const voice = { sourcePath: "docs/user/voice-input.md" };
+    manifest.pages.push({
+      slug: "providers-antigravity",
+      sourcePath: "docs/user/providers-antigravity.md",
+    });
+    const link = "[Antigravity](./providers-antigravity.md#skills-and-attachments)";
+    const original = "[Antigravity](/docs/providers-antigravity/#skills-and-attachments)";
+    assert.equal(rewriteHelpLinks(link, voice, manifest), original);
+    manifest.source.revision = "a6e2bf605920911758378b17a948dd050783ad45";
+    assert.equal(
+      rewriteHelpLinks(link, voice, manifest),
+      "[Antigravity](/docs/providers-antigravity/#models-files-and-permissions)",
+    );
+    assert.equal(rewriteHelpLinks(link, manifest.pages[0], manifest), original);
+    assert.equal(
+      rewriteHelpLinks("[Other](./providers-antigravity.md#other)", voice, manifest),
+      "[Other](/docs/providers-antigravity/#other)",
+    );
+  });
+
   it("generates deterministic page, raw, and index artifacts and rejects unsafe or changed source", async () => {
     const markdown = "# Getting started\n\nSee [Providers](./providers.md).\n";
     const manifest = fixtureManifest(markdown);
