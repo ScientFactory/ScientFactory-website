@@ -1,8 +1,7 @@
 const page = document.querySelector<HTMLElement>(".overview")!;
 const tabs = page.querySelector<HTMLElement>(".tabs")!;
 const panels = Array.from(page.querySelectorAll<HTMLElement>(".desk"));
-function select(id: string) {
-  const active = panels.find((panel) => panel.id === id)?.id ?? "research";
+function select(active: string) {
   panels.forEach((panel) => {
     panel.hidden = panel.id !== active;
   });
@@ -19,8 +18,15 @@ tabs.querySelectorAll("button").forEach((button) => {
     history.replaceState(history.state, "", "#" + id);
   };
 });
-window.addEventListener("hashchange", () => select(location.hash.slice(1)));
-select(location.hash.slice(1));
+function linkedPanel() {
+  return panels.find((panel) => panel.id === location.hash.slice(1));
+}
+window.addEventListener("hashchange", () => {
+  // The shared skip link also changes the hash. Preserve the selected example.
+  const panel = linkedPanel();
+  if (panel) select(panel.id);
+});
+select(linkedPanel()?.id ?? "research");
 tabs.hidden = false;
 
 const answer = page.querySelector<HTMLButtonElement>(".answer")!;
@@ -30,7 +36,7 @@ answer.hidden = false;
 answer.onclick = () => {
   solution.hidden = !solution.hidden;
   hint.hidden = !solution.hidden;
-  answer.textContent = solution.hidden ? "Reveal answer" : "Show the hint";
+  answer.textContent = solution.hidden ? "Reveal answer" : "Hide answer";
   answer.setAttribute("aria-expanded", String(!solution.hidden));
 };
 
