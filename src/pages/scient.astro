@@ -165,8 +165,13 @@ const headings = {
                         <tr class="paper">
                           <th scope="row">{paper.name}</th>
                           <td>
-                            {paper.finding}
-                            {paper.score && <b> {paper.score}</b>}.
+                            {paper.score ? (
+                              <>
+                                {paper.finding} <b>{paper.score}</b>.
+                              </>
+                            ) : (
+                              `${paper.finding}.`
+                            )}
                           </td>
                           <td>
                             <a
