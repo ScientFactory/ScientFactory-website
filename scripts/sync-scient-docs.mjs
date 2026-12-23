@@ -105,6 +105,12 @@ function sourceWebUrl(manifest, sourcePath) {
   return `https://github.com/${manifest.source.repository}/blob/${manifest.source.revision}/${sourcePath}`;
 }
 
+// Releases whose Voice Input guide still links to a retired Antigravity heading.
+const STALE_VOICE_INPUT_LINK_REVISIONS = new Set([
+  "a6e2bf605920911758378b17a948dd050783ad45", // v0.6.41
+  "b9c46a05d6827f40e0e764d18bca4c646d032c5f", // v0.6.43
+]);
+
 export function rewriteHelpLinks(markdown, page, manifest) {
   const selectedByPath = new Map(
     manifest.pages.map((candidate) => [candidate.sourcePath, candidate]),
@@ -120,10 +126,9 @@ export function rewriteHelpLinks(markdown, page, manifest) {
     if (!targetPath.endsWith(".md")) return whole;
     const normalized = posix.normalize(posix.join(posix.dirname(page.sourcePath), targetPath));
     const selected = selectedByPath.get(normalized);
-    // The v0.6.41 Voice Input guide still links to the old heading. Only
-    // translate that link in the published HTML. Raw Help stays byte-exact.
+    // Only translate the stale link in the published HTML. Raw Help stays byte-exact.
     const publishedFragment =
-      manifest.source.revision === "a6e2bf605920911758378b17a948dd050783ad45" &&
+      STALE_VOICE_INPUT_LINK_REVISIONS.has(manifest.source.revision) &&
       page.sourcePath === "docs/user/voice-input.md" &&
       selected?.slug === "providers-antigravity" &&
       fragment === "#skills-and-attachments"
