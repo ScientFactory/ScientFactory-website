@@ -1,19 +1,51 @@
 ---
 import Guide from "../../components/Guide.astro";
 ---
-<Guide topic="Scientific writing" title="Edit LaTeX with AI while coauthors use Overleaf"
+
+<Guide
+  topic="Scientific writing"
+  title="Edit LaTeX with AI while coauthors use Overleaf"
   description="Revise a passage in Scient, compile the paper locally and check the PDF before syncing with Overleaf. Linking a project requires Overleaf Git access."
-  prompt="Check the Results paragraph in main.tex against the six observations in Table 1. Describe the difference in millimeters without making a causal claim. Compile the paper, show the changed sentence and wait before syncing.">
+  prompt="Check the Results paragraph in main.tex against the six observations in Table 1. Describe the difference in millimeters without making a causal claim. Compile the paper, show the changed sentence and wait before syncing."
+>
   <h2>Replace a claim with a measurement</h2>
-  <p>Suppose the draft says “Longer days made the seedlings grow faster.” The <a href="/guides/data-analysis/">example data</a> give heights at one time point. We measured neither a growth rate nor the effect of changing the light on an individual seedling.</p>
-  <p><strong>Revision.</strong> Mean height was 5 mm greater in the 12-hour group than in the 8-hour group (Table 1). This difference describes these six seedlings.</p>
+  <p>
+    Suppose the draft says “Longer days made the seedlings grow faster.” The{" "}
+    <a href="/guides/data-analysis/">example data</a> give heights at one time point. We measured
+    neither a growth rate nor the effect of changing the light on an individual seedling.
+  </p>
+  <p>
+    <strong>Revision.</strong> Mean height was 5 mm greater in the 12-hour group than in the 8-hour
+    group (Table 1). This difference describes these six seedlings.
+  </p>
   <figure>
-    <img src="/examples/manuscript.png" width="680" height="521" alt="Compiled Methods, Table 1 and the revised Results paragraph from the seedling example." />
-    <figcaption><a download href="/examples/main.tex">Download the LaTeX source</a> · <a href="/examples/main.pdf">Open the compiled PDF</a></figcaption>
+    <img
+      src="/examples/manuscript.png"
+      width="680"
+      height="521"
+      alt="Compiled Methods, Table 1 and the revised Results paragraph from the seedling example."
+    />
+    <figcaption>
+      <a download href="/examples/main.tex" set:text="Download the LaTeX source" /> ·{" "}
+      <a href="/examples/main.pdf">Open the compiled PDF</a>
+    </figcaption>
   </figure>
   <h2>Check the PDF together</h2>
-  <p>Open the sample in a separate project. Edit the Results paragraph, <a href="/docs/latex/">build the PDF in Scient</a> and check that the reference resolves to Table 1. Verify the two means and units before sharing.</p>
+  <p>
+    Open the sample in a separate project. Edit the Results paragraph,{" "}
+    <a href="/docs/latex/">build the PDF in Scient</a> and check that the reference resolves to
+    Table 1. Verify the two means and units before sharing.
+  </p>
   <h2>What will your coauthors see?</h2>
-  <p>Use a test project with <a href="/docs/overleaf/">Overleaf Git access</a>. Choose a dedicated folder containing only the files you want to share. Connecting starts the first sync. After that, you or an agent you ask starts each sync.</p>
-  <p>For example, if a coauthor updates the Methods while you revise Results, choose <strong>Sync now</strong> in the Overleaf menu to exchange the changes. If the same passage changed on both sides, review the conflict before continuing. Rebuild and check both passages after syncing.</p>
+  <p>
+    Use a test project with <a href="/docs/overleaf/">Overleaf Git access</a>. Choose a dedicated
+    folder containing only the files you want to share. Connecting starts the first sync. After
+    that, you or an agent you ask starts each sync.
+  </p>
+  <p>
+    For example, if a coauthor updates the Methods while you revise Results, choose{" "}
+    <strong>Sync now</strong> in the Overleaf menu to exchange the changes. If the same passage
+    changed on both sides, review the conflict before continuing. Rebuild and check both passages
+    after syncing.
+  </p>
 </Guide>

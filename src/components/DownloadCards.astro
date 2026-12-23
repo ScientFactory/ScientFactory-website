@@ -54,19 +54,26 @@ const chips = [
 ] as const;
 
 const phones = [
-  { id: "android", name: "Android", icon: iconPath(faAndroid), href: ANDROID_APK.url, store: false },
+  {
+    id: "android",
+    name: "Android",
+    icon: iconPath(faAndroid),
+    href: ANDROID_APK.url,
+    store: false,
+  },
   { id: "ios", name: "iPhone", icon: iconPath(faApple), href: IOS_APP_STORE_URL, store: true },
 ] as const;
 
 const phoneIcon = iconPath(faMobileScreen);
-
 ---
 
 {devices === "mobile" ? (
-<div class:list={["dl", "dl--phones", { "dl--horizontal": layout === "horizontal" }]} data-phone-download-cards>
-  <div class="dl__cards">
-    {
-      phones.map((phone) => (
+  <div
+    class:list={["dl", "dl--phones", { "dl--horizontal": layout === "horizontal" }]}
+    data-phone-download-cards
+  >
+    <div class="dl__cards">
+      {phones.map((phone) => (
         <section class="dl-card" data-platform={phone.id} aria-labelledby={`dl-${phone.id}`}>
           <p class="dl-card__badge" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -74,12 +81,18 @@ const phoneIcon = iconPath(faMobileScreen);
             </svg>
             For your device
           </p>
-          <h3 class="dl-card__name" id={`dl-${phone.id}`}>{phone.name}</h3>
+          <h3 class="dl-card__name" id={`dl-${phone.id}`}>
+            {phone.name}
+          </h3>
           <svg class="dl-card__platform-icon" viewBox={phone.icon.viewBox} aria-hidden="true">
             <path d={phone.icon.d} />
           </svg>
           {phone.store ? (
-            <a class="dl-card__button" href={phone.href} aria-label={`Get Scient for ${phone.name} on the App Store`}>
+            <a
+              class="dl-card__button"
+              href={phone.href}
+              aria-label={`Get Scient for ${phone.name} on the App Store`}
+            >
               App Store
               <svg
                 viewBox="0 0 24 24"
@@ -118,20 +131,18 @@ const phoneIcon = iconPath(faMobileScreen);
             </a>
           )}
         </section>
-      ))
-    }
-  </div>
+      ))}
+    </div>
 
-  <p class="dl__release">
-    <span>Android: version {ANDROID_APK.version} for Android 7 or later</span>
-    Android may ask you to allow installs from your browser.
-  </p>
-</div>
+    <p class="dl__release">
+      <span>Android: version {ANDROID_APK.version} for Android 7 or later</span>
+      Android may ask you to allow installs from your browser.
+    </p>
+  </div>
 ) : (
-<div class:list={["dl", { "dl--horizontal": layout === "horizontal" }]} data-download-cards>
-  <div class="dl__cards">
-    {
-      platforms.map((platform) => (
+  <div class:list={["dl", { "dl--horizontal": layout === "horizontal" }]} data-download-cards>
+    <div class="dl__cards">
+      {platforms.map((platform) => (
         <section class="dl-card" data-platform={platform.id} aria-labelledby={`dl-${platform.id}`}>
           <p class="dl-card__badge" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -158,16 +169,27 @@ const phoneIcon = iconPath(faMobileScreen);
             <div class="dl-card__chips" role="group" aria-label="Mac chip" data-selected="macArm64">
               <span class="dl-card__thumb" aria-hidden="true" />
               {chips.map((chip, index) => (
-                <button type="button" data-chip={chip.key} aria-label={chip.label} aria-pressed={index === 0 ? "true" : "false"}>
+                <button
+                  type="button"
+                  data-chip={chip.key}
+                  aria-label={chip.label}
+                  aria-pressed={index === 0 ? "true" : "false"}
+                >
                   {chip.key === "macArm64" ? (
                     <>
-                      <span class="dl-chip__full" aria-hidden="true">{chip.label}</span>
+                      <span class="dl-chip__full" aria-hidden="true">
+                        {chip.label}
+                      </span>
                       <span class="dl-chip__compact" aria-hidden="true">
-                        <svg viewBox={platform.icon.viewBox}><path d={platform.icon.d} /></svg>
+                        <svg viewBox={platform.icon.viewBox}>
+                          <path d={platform.icon.d} />
+                        </svg>
                         Silicon
                       </span>
                     </>
-                  ) : chip.label}
+                  ) : (
+                    chip.label
+                  )}
                 </button>
               ))}
             </div>
@@ -199,22 +221,25 @@ const phoneIcon = iconPath(faMobileScreen);
             </svg>
           </a>
         </section>
-      ))
-    }
+      ))}
+    </div>
+
+    <p class="dl__release">
+      <span data-release-version></span>
+      <a href={LATEST_RELEASE_URL} target="_blank" rel="noopener noreferrer">
+        All downloads and checksums
+      </a>
+    </p>
+
+    <p class="dl__mobile">
+      <a href="/mobile/">
+        <svg viewBox={phoneIcon.viewBox} aria-hidden="true">
+          <path d={phoneIcon.d} />
+        </svg>
+        Mobile
+      </a>
+    </p>
   </div>
-
-  <p class="dl__release">
-    <span data-release-version></span>
-    <a href={LATEST_RELEASE_URL} target="_blank" rel="noopener noreferrer">All downloads and checksums</a>
-  </p>
-
-  <p class="dl__mobile">
-    <a href="/mobile/">
-      <svg viewBox={phoneIcon.viewBox} aria-hidden="true"><path d={phoneIcon.d} /></svg>
-      Mobile
-    </a>
-  </p>
-</div>
 )}
 
 <script>
@@ -222,7 +247,11 @@ const phoneIcon = iconPath(faMobileScreen);
   document.querySelectorAll<HTMLElement>("[data-phone-download-cards]").forEach((root) => {
     const agent = navigator.userAgent.toLowerCase();
     const iPadAsMac = /macintosh/.test(agent) && navigator.maxTouchPoints > 1;
-    const detected = /android/.test(agent) ? "android" : /iphone|ipad|ipod/.test(agent) || iPadAsMac ? "ios" : null;
+    const detected = /android/.test(agent)
+      ? "android"
+      : /iphone|ipad|ipod/.test(agent) || iPadAsMac
+        ? "ios"
+        : null;
     if (!detected) return;
     const card = root.querySelector<HTMLElement>(`[data-platform="${detected}"]`);
     card?.setAttribute("data-detected", "");
@@ -249,12 +278,16 @@ const phoneIcon = iconPath(faMobileScreen);
 
   document.querySelectorAll<HTMLElement>("[data-download-cards]").forEach((root) => {
     const nav = navigator as NavigatorWithUAData;
-    const macButton = root.querySelector<HTMLAnchorElement>('[data-platform="macos"] .dl-card__button');
+    const macButton = root.querySelector<HTMLAnchorElement>(
+      '[data-platform="macos"] .dl-card__button',
+    );
     const chipButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-chip]")];
     const hrefs = new Map<string, string>();
 
     const selectChip = (key: string) => {
-      chipButtons.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.chip === key)));
+      chipButtons.forEach((chip) =>
+        chip.setAttribute("aria-pressed", String(chip.dataset.chip === key)),
+      );
       chipButtons[0]?.parentElement?.setAttribute("data-selected", key);
       if (!macButton) return;
       macButton.dataset.downloadAsset = key;
@@ -262,7 +295,9 @@ const phoneIcon = iconPath(faMobileScreen);
       macButton.href = hrefs.get(key) ?? `/api/download/${encodeURIComponent(key)}`;
     };
 
-    chipButtons.forEach((chip) => chip.addEventListener("click", () => selectChip(chip.dataset.chip ?? "macArm64")));
+    chipButtons.forEach((chip) =>
+      chip.addEventListener("click", () => selectChip(chip.dataset.chip ?? "macArm64")),
+    );
 
     const detected = detectPlatform({
       userAgent: nav.userAgent,
@@ -291,7 +326,8 @@ const phoneIcon = iconPath(faMobileScreen);
       .then((release) => {
         const keys: DownloadAssetKey[] = ["macArm64", "macX64", "windowsX64", "linuxX64"];
         keys.forEach((key) => {
-          if (findDownloadAsset(release, key)) hrefs.set(key, `/api/download/${encodeURIComponent(key)}`);
+          if (findDownloadAsset(release, key))
+            hrefs.set(key, `/api/download/${encodeURIComponent(key)}`);
         });
         root.querySelectorAll<HTMLAnchorElement>("[data-download-asset]").forEach((button) => {
           const href = hrefs.get(button.dataset.downloadAsset ?? "");
@@ -602,7 +638,6 @@ const phoneIcon = iconPath(faMobileScreen);
     width: min(100%, 38rem);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 
   .dl__mobile {
     margin: 1.1rem 0 0;

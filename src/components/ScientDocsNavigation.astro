@@ -27,79 +27,88 @@ const chevronPath = Array.isArray(chevronPathData) ? chevronPathData[0] : chevro
   aria-label="Scient Docs pages"
   class:list={["docs-navigation", { "docs-navigation--compact": compact }]}
 >
-  {
-    navigationGroups.map((group, groupIndex) => {
-      const topic = group.title;
-      const { pages: topicPages, primaryPages, secondaryPages } = group;
-      const currentPageIsSecondary = secondaryPages.some((page) => page.slug === currentSlug);
-      const currentPageIsInTopic = topicPages.some((page) => page.slug === currentSlug);
-      const openByDefault = groupIndex === 0 || currentPageIsInTopic;
-      const topicId = `docs-topic-${compact ? "mobile-" : ""}${topic.replaceAll(" ", "-")}`;
+  {navigationGroups.map((group, groupIndex) => {
+    const topic = group.title;
+    const { pages: topicPages, primaryPages, secondaryPages } = group;
+    const currentPageIsSecondary = secondaryPages.some((page) => page.slug === currentSlug);
+    const currentPageIsInTopic = topicPages.some((page) => page.slug === currentSlug);
+    const openByDefault = groupIndex === 0 || currentPageIsInTopic;
+    const topicId = `docs-topic-${compact ? "mobile-" : ""}${topic.replaceAll(" ", "-")}`;
 
-      return (
-        <details
-          class="docs-navigation__group"
-          open={openByDefault}
-          data-docs-navigation-topic={topic}
-          data-docs-navigation-current-topic={currentPageIsInTopic ? "true" : undefined}
-        >
-          <summary class="docs-navigation__topic-summary" id={topicId}>
-            <span class="docs-navigation__topic-title">{topic}</span>
-            <svg
-              class="docs-navigation__topic-chevron"
-              viewBox={`0 0 ${chevronWidth} ${chevronHeight}`}
-              width="8"
-              height="8"
-              aria-hidden="true"
-              focusable="false"
+    return (
+      <details
+        class="docs-navigation__group"
+        open={openByDefault}
+        data-docs-navigation-topic={topic}
+        data-docs-navigation-current-topic={currentPageIsInTopic ? "true" : undefined}
+      >
+        <summary class="docs-navigation__topic-summary" id={topicId}>
+          <span class="docs-navigation__topic-title">{topic}</span>
+          <svg
+            class="docs-navigation__topic-chevron"
+            viewBox={`0 0 ${chevronWidth} ${chevronHeight}`}
+            width="8"
+            height="8"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d={chevronPath}></path>
+          </svg>
+        </summary>
+        <div class="docs-navigation__topic-content">
+          <ul>
+            {primaryPages.map((page) => (
+              <li>
+                <a href={page.url} aria-current={page.slug === currentSlug ? "page" : undefined}>
+                  {page.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {secondaryPages.length > 0 && (
+            <details
+              class="docs-navigation__more"
+              open={currentPageIsSecondary}
+              data-docs-navigation-more
             >
-              <path d={chevronPath}></path>
-            </svg>
-          </summary>
-          <div class="docs-navigation__topic-content">
-            <ul>
-              {primaryPages.map((page) => (
-                <li>
-                  <a href={page.url} aria-current={page.slug === currentSlug ? "page" : undefined}>
-                    {page.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {secondaryPages.length > 0 && (
-              <details
-                class="docs-navigation__more"
-                open={currentPageIsSecondary}
-                data-docs-navigation-more
-              >
-                <summary>
-                  <span data-docs-navigation-more-label>{currentPageIsSecondary ? "Less" : "More"}</span>
-                  <span class="docs-navigation__more-arrow" data-docs-navigation-more-arrow aria-hidden="true">
-                    {currentPageIsSecondary ? "↑" : "↓"}
-                  </span>
-                </summary>
-                <ul>
-                  {secondaryPages.map((page) => (
-                    <li>
-                      <a href={page.url} aria-current={page.slug === currentSlug ? "page" : undefined}>
-                        {page.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            )}
-          </div>
-        </details>
-      );
-    })
-  }
+              <summary>
+                <span data-docs-navigation-more-label>
+                  {currentPageIsSecondary ? "Less" : "More"}
+                </span>
+                <span
+                  class="docs-navigation__more-arrow"
+                  data-docs-navigation-more-arrow
+                  aria-hidden="true"
+                >
+                  {currentPageIsSecondary ? "↑" : "↓"}
+                </span>
+              </summary>
+              <ul>
+                {secondaryPages.map((page) => (
+                  <li>
+                    <a
+                      href={page.url}
+                      aria-current={page.slug === currentSlug ? "page" : undefined}
+                    >
+                      {page.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      </details>
+    );
+  })}
 </nav>
 
 <script>
   const topicStoragePrefix = "scient-docs-topic:v3:";
   const isGettingStarted = Boolean(
-    document.querySelector('.docs-navigation a[aria-current="page"][href="/docs/getting-started/"]'),
+    document.querySelector(
+      '.docs-navigation a[aria-current="page"][href="/docs/getting-started/"]',
+    ),
   );
   const topicDisclosures = [
     ...document.querySelectorAll<HTMLDetailsElement>("[data-docs-navigation-topic]"),
@@ -163,9 +172,7 @@ const chevronPath = Array.isArray(chevronPathData) ? chevronPathData[0] : chevro
 
   window.requestAnimationFrame(() => {
     const currentLink = [
-      ...document.querySelectorAll<HTMLAnchorElement>(
-        '.docs-navigation a[aria-current="page"]',
-      ),
+      ...document.querySelectorAll<HTMLAnchorElement>('.docs-navigation a[aria-current="page"]'),
     ].find((link) => link.getClientRects().length > 0);
     currentLink?.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
@@ -228,7 +235,9 @@ const chevronPath = Array.isArray(chevronPathData) ? chevronPathData[0] : chevro
     fill: currentColor;
     opacity: 0.52;
     transform: rotate(-90deg);
-    transition: transform 160ms var(--ease-out), opacity 140ms var(--ease-out);
+    transition:
+      transform 160ms var(--ease-out),
+      opacity 140ms var(--ease-out);
   }
 
   .docs-navigation__group[open] > .docs-navigation__topic-summary .docs-navigation__topic-chevron {
@@ -249,7 +258,9 @@ const chevronPath = Array.isArray(chevronPathData) ? chevronPathData[0] : chevro
     color: var(--ink-muted);
     font-size: 0.88rem;
     line-height: 1.35;
-    transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    transition:
+      background-color 140ms var(--ease-out),
+      color 140ms var(--ease-out);
   }
 
   .docs-navigation__group li + li {
@@ -304,7 +315,9 @@ const chevronPath = Array.isArray(chevronPathData) ? chevronPathData[0] : chevro
     font-weight: 550;
     line-height: 1.2;
     list-style: none;
-    transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    transition:
+      background-color 140ms var(--ease-out),
+      color 140ms var(--ease-out);
   }
 
   .docs-navigation__more summary::-webkit-details-marker {

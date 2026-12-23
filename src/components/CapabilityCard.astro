@@ -54,17 +54,21 @@ const iconPaths = Array.isArray(iconPathData) ? iconPathData : [iconPathData];
 ---
 
 <li>
-<a href={href} class={`capability-card capability-card--${kind}`}>
-  <span class="capability-card__icon" aria-hidden="true">
-    <svg viewBox={`0 0 ${iconWidth} ${iconHeight}`}>
-      {iconPaths.map((path) => <path d={path}></path>)}
-    </svg>
-  </span>
-  <span class="capability-card__copy">
-    <span class="capability-card__label">{label} <span aria-hidden="true">→</span></span>
-    <span class="capability-card__description">{description}</span>
-  </span>
-</a>
+  <a href={href} class={`capability-card capability-card--${kind}`}>
+    <span class="capability-card__icon" aria-hidden="true">
+      <svg viewBox={`0 0 ${iconWidth} ${iconHeight}`}>
+        {iconPaths.map((path) => (
+          <path d={path}></path>
+        ))}
+      </svg>
+    </span>
+    <span class="capability-card__copy">
+      <span class="capability-card__label">
+        {label} <span aria-hidden="true">→</span>
+      </span>
+      <span class="capability-card__description">{description}</span>
+    </span>
+  </a>
 </li>
 
 <style>
@@ -129,7 +133,6 @@ const iconPaths = Array.isArray(iconPathData) ? iconPathData : [iconPathData];
     .capability-card:hover {
       background: #faf9f6;
     }
-
   }
 
   @media (max-width: 600px) {

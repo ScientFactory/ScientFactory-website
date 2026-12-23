@@ -1,26 +1,71 @@
 ---
 import Guide from "../../components/Guide.astro";
 ---
-<Guide topic="Research guides" title="Research workflows in Scient"
-  description="Try Scient with three papers or six rows of data. Each exercise includes an example you can check before using AI on your own research.">
+
+<Guide
+  topic="Research guides"
+  title="Research workflows in Scient"
+  description="Try Scient with three papers or six rows of data. Each exercise includes an example you can check before using AI on your own research."
+>
   <dl>
-    <dt><a href="/guides/literature-review/">Compare papers from Zotero →</a></dt>
-    <dd>Trace a disagreement about language models to the exact table and training setup. Download the evidence table.</dd>
-    <dt><a href="/guides/data-analysis/">Turn a CSV into a figure →</a></dt>
+    <dt>
+      <a href="/guides/literature-review/">Compare papers from Zotero →</a>
+    </dt>
+    <dd>
+      Trace a disagreement about language models to the exact table and training setup. Download the
+      evidence table.
+    </dd>
+    <dt>
+      <a href="/guides/data-analysis/">Turn a CSV into a figure →</a>
+    </dt>
     <dd>Plot individual measurements in Python and see how one missing row changes the result.</dd>
-    <dt><a href="/guides/scientific-writing/">Edit a LaTeX paper with Overleaf →</a></dt>
-    <dd>Replace a causal claim with a measured difference. Check the revised sentence in the compiled PDF.</dd>
+    <dt>
+      <a href="/guides/scientific-writing/">Edit a LaTeX paper with Overleaf →</a>
+    </dt>
+    <dd>
+      Replace a causal claim with a measured difference. Check the revised sentence in the compiled
+      PDF.
+    </dd>
   </dl>
   <h2 id="plan">Plan an experiment</h2>
-  <p>Start a <a href="/docs/projects/">project</a> with your question and constraints. For the seedling example, ask “I have two lamps and six seedlings. Design a test of daily light exposure. Which experimental units are independent, and what would confound my result?”</p>
-  <p>If every short-day seedling sits under the same lamp, a difference between lamps could look like a difference in exposure. Ask for a design that separates lamp and exposure before collecting data.</p>
+  <p>
+    Start a <a href="/docs/projects/">project</a> with your question and constraints. For the
+    seedling example, ask “I have two lamps and six seedlings. Design a test of daily light
+    exposure. Which experimental units are independent, and what would confound my result?”
+  </p>
+  <p>
+    If every short-day seedling sits under the same lamp, a difference between lamps could look like
+    a difference in exposure. Ask for a design that separates lamp and exposure before collecting
+    data.
+  </p>
   <h2 id="review">Review a draft before submission</h2>
-  <p>Open the <a href="/guides/scientific-writing/">example paper</a> alongside its CSV. Ask “Check each number in Results against the source rows. Flag claims that go beyond what we measured. Leave the files unchanged.” A useful review should catch a switched group label even when the arithmetic is right.</p>
+  <p>
+    Open the <a href="/guides/scientific-writing/">example paper</a> alongside its CSV. Ask “Check
+    each number in Results against the source rows. Flag claims that go beyond what we measured.
+    Leave the files unchanged.” A useful review should catch a switched group label even when the
+    arithmetic is right.
+  </p>
   <h2 id="compare">Compare AI models on the same task</h2>
-  <p>Choose a <a href="/docs/providers/">provider and model</a> in Scient. Start two fresh conversations with the same files and question, choosing a different model for each. Check which answer cites the right rows, identifies the lamp problem and leaves unsupported claims out.</p>
+  <p>
+    Choose a <a href="/docs/providers/">provider and model</a> in Scient. Start two fresh
+    conversations with the same files and question, choosing a different model for each. Check which
+    answer cites the right rows, identifies the lamp problem and leaves unsupported claims out.
+  </p>
   <figure>
-    <img src="/screenshots/provider-picker.png" alt="Scient’s model picker with favorites and provider choices" width="540" height="372" loading="lazy" />
-    <figcaption>Choose the model before sending the prompt. Available models depend on your providers and accounts.</figcaption>
+    <img
+      src="/screenshots/provider-picker.png"
+      alt="Scient’s model picker with favorites and provider choices"
+      width="540"
+      height="372"
+      loading="lazy"
+    />
+    <figcaption>
+      Choose the model before sending the prompt. Available models depend on your providers and
+      accounts.
+    </figcaption>
   </figure>
-  <p><a href="/about/#downloads">Download Scient</a> or <a href="/docs/getting-started/">get started with a project</a>.</p>
+  <p>
+    <a href="/about/#downloads">Download Scient</a> or{" "}
+    <a href="/docs/getting-started/">get started with a project</a>.
+  </p>
 </Guide>
