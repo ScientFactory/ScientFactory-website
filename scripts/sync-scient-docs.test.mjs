@@ -109,7 +109,7 @@ describe("Scient Docs manifest", () => {
     assert.match(rewritten, /https:\/\/example\.com/);
   });
 
-  it("maps the stale v0.6.41 Voice Input link only for that release and target", () => {
+  it("maps the stale Voice Input link only for the affected releases and target", () => {
     const manifest = fixtureManifest();
     const voice = { sourcePath: "docs/user/voice-input.md" };
     manifest.pages.push({
@@ -119,11 +119,16 @@ describe("Scient Docs manifest", () => {
     const link = "[Antigravity](./providers-antigravity.md#skills-and-attachments)";
     const original = "[Antigravity](/docs/providers-antigravity/#skills-and-attachments)";
     assert.equal(rewriteHelpLinks(link, voice, manifest), original);
-    manifest.source.revision = "a6e2bf605920911758378b17a948dd050783ad45";
-    assert.equal(
-      rewriteHelpLinks(link, voice, manifest),
-      "[Antigravity](/docs/providers-antigravity/#models-files-and-permissions)",
-    );
+    for (const revision of [
+      "a6e2bf605920911758378b17a948dd050783ad45",
+      "b9c46a05d6827f40e0e764d18bca4c646d032c5f",
+    ]) {
+      manifest.source.revision = revision;
+      assert.equal(
+        rewriteHelpLinks(link, voice, manifest),
+        "[Antigravity](/docs/providers-antigravity/#models-files-and-permissions)",
+      );
+    }
     assert.equal(rewriteHelpLinks(link, manifest.pages[0], manifest), original);
     assert.equal(
       rewriteHelpLinks("[Other](./providers-antigravity.md#other)", voice, manifest),
