@@ -94,6 +94,15 @@ export async function repinManifest({ manifest, release, loadSource, reviewedAt 
   return { manifest: validateManifest(next), changed, missing };
 }
 
+/** Release guides the site neither publishes nor leaves out on purpose. */
+export function unreviewedGuides(manifest, publishedPaths, releasePaths) {
+  const reviewed = new Set([
+    ...publishedPaths,
+    ...(manifest.unpublishedGuides ?? []).map((guide) => guide.sourcePath),
+  ]);
+  return releasePaths.filter((path) => !reviewed.has(path));
+}
+
 /**
  * Compares the Help the live site serves with the Help of the newest stable release,
  * page by page, so a stale label alone with identical content does not count as lag.
@@ -106,6 +115,7 @@ export async function liveLag({
   loadReleaseSource,
   loadLiveRaw,
   now,
+  manifest = {},
   releasePaths = [],
 }) {
   const covered = index.version.stableReleaseTags?.includes(release.tag) === true;
@@ -122,8 +132,11 @@ export async function liveLag({
           return same ? null : page.sourcePath;
         }),
       );
-  const published = new Set(index.pages.map((page) => page.sourcePath));
-  const missingPages = releasePaths.filter((path) => !published.has(path));
+  const missingPages = unreviewedGuides(
+    manifest,
+    index.pages.map((page) => page.sourcePath),
+    releasePaths,
+  );
   const stalePages = comparisons.filter((path) => path !== null);
   const lagHours = (now - Date.parse(release.publishedAt)) / 3_600_000;
   const maximumLagHours = index.publication.maximumLagHours;
@@ -138,7 +151,7 @@ export async function liveLag({
   };
 }
 
-function pullRequestBody({ release, changed, unselected }) {
+function pullRequestBody({ release, changed, unselected, unpublished }) {
   const lines = [
     "## Why",
     "",
@@ -150,7 +163,15 @@ function pullRequestBody({ release, changed, unselected }) {
     `- Pages whose text changed (${changed.length}): ${changed.length ? changed.map((path) => `\`${path}\``).join(", ") : "none; only the version label moves"}.`,
     "- The page selection, titles, summaries and topics are unchanged.",
     "",
-    `Help pages at this release that the site does not publish (${unselected.length}). Adding one is a separate reviewed decision: ${unselected.length ? unselected.map((path) => `\`${path}\``).join(", ") : "none"}.`,
+    `New Help pages at this release that need a decision (${unselected.length}). Publish each one or list it in \`unpublishedGuides\`: ${unselected.length ? unselected.map((path) => `\`${path}\``).join(", ") : "none"}.`,
+    ...(unpublished.length
+      ? [
+          "",
+          "Left out on purpose. Check that each reason still holds at this release:",
+          "",
+          ...unpublished.map((guide) => `- \`${guide.sourcePath}\`: ${guide.reason}`),
+        ]
+      : []),
     "",
     "## Verification",
     "",
@@ -192,6 +213,7 @@ async function main() {
   if (args.command === "check-live") {
     const siteUrl = args.site ?? defaultSiteUrl;
     const result = await liveLag({
+      manifest,
       index: await getJson(`${siteUrl}/docs/index.json`, { Accept: "application/json" }),
       release,
       loadReleaseSource: rawSourceLoader(repository, release.revision),
@@ -202,7 +224,7 @@ async function main() {
     const hours = result.lagHours.toFixed(1);
     if (result.missingPages.length) {
       process.stderr.write(
-        `Release Help missing from the live index: ${result.missingPages.join(", ")}. Review and add the missing guides to the website manifest.\n`,
+        `Release Help missing from the live index: ${result.missingPages.join(", ")}. Review each one, then add it to the website manifest's pages or unpublishedGuides.\n`,
       );
     }
     if (result.stalePages.length === 0 && !result.missingPages.length) {
@@ -237,12 +259,20 @@ async function main() {
     );
   }
   writeFileSync(defaultManifestPath, `${JSON.stringify(result.manifest, null, 2)}\n`, "utf8");
-  const selected = new Set(result.manifest.pages.map((page) => page.sourcePath));
-  const unselected = (await helpSourcePaths(repository, release.revision)).filter(
-    (path) => !selected.has(path),
-  );
+  const releasePaths = await helpSourcePaths(repository, release.revision);
   if (args.body) {
-    writeFileSync(args.body, pullRequestBody({ release, changed: result.changed, unselected }));
+    const selected = result.manifest.pages.map((page) => page.sourcePath);
+    writeFileSync(
+      args.body,
+      pullRequestBody({
+        release,
+        changed: result.changed,
+        unselected: unreviewedGuides(result.manifest, selected, releasePaths),
+        unpublished: (result.manifest.unpublishedGuides ?? []).filter((guide) =>
+          releasePaths.includes(guide.sourcePath),
+        ),
+      }),
+    );
   }
   process.stdout.write(
     `Pinned Help to ${release.tag} (${release.revision}); ${result.changed.length} pages changed.\n`,

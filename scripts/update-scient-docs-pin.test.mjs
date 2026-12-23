@@ -133,6 +133,18 @@ describe("liveLag", () => {
     assert.equal(late.overdue, true);
   });
 
+  it("accepts only the guides the manifest leaves out on purpose", async () => {
+    const result = await liveLag({
+      index: { ...index, version: { ...index.version, stableReleaseTags: [release.tag] } },
+      release,
+      manifest: { unpublishedGuides: [{ sourcePath: "docs/user/preview.md", reason: "Preview" }] },
+      releasePaths: [...Object.keys(pinned), "docs/user/preview.md", "docs/user/new.md"],
+      now: Date.parse(release.publishedAt) + 25 * 3_600_000,
+    });
+    assert.deepEqual(result.missingPages, ["docs/user/new.md"]);
+    assert.equal(result.overdue, true);
+  });
+
   it("treats a live pin naming the release as current, even with corrected text", async () => {
     const corrected = { ...pinned, "docs/user/a.md": "# A\n\nBefore the correction.\n" };
     const covering = {
