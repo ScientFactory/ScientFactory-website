@@ -205,6 +205,14 @@
       "sha256": "98d3ca37e000b3c35990531a623cb708177b50594440273b0951ec6063fbe2bd"
     },
     {
+      "slug": "podcasts",
+      "title": "Make a podcast",
+      "summary": "Turn papers, project files or pasted text into an audio episode, and edit the script first.",
+      "topic": "Research and write",
+      "sourcePath": "docs/user/podcasts.md",
+      "sha256": "4df1ce22927d5fd6ad94f3fb3e4cd19b3e589aca9a41e4d95e3a8b095d106e27"
+    },
+    {
       "slug": "scientific-computing",
       "title": "Scientific computing",
       "summary": "Run Python, R, Julia or SQL in notebooks and the console. Review and share results.",
@@ -709,6 +717,12 @@
       "sourcePath": "docs/user/open-source-licenses.md",
       "sha256": "8fb59d94445abda8af875899f2e2a3dd8f3070ee394e9a88d180958d91516c02",
       "secondary": true
+    }
+  ],
+  "unpublishedGuides": [
+    {
+      "sourcePath": "docs/user/home-screen-widgets.md",
+      "reason": "In preview: the released mobile app cannot place widgets yet. Publish it when one can."
     }
   ]
 }

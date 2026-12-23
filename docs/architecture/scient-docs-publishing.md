@@ -89,7 +89,9 @@ label over identical text does not count. A reviewed correction under a pin
 that names the release is current for text comparisons. Missing release guides
 are reported even for a current label and fail the daily check after the same
 publication window. Review the missing paths and add their metadata and hashes
-to the manifest. A release PR still needs review before merge.
+to the manifest. To leave a guide out, list it under `unpublishedGuides` with
+the reason; each release PR repeats those reasons for review. A release PR
+still needs review before merge.
 
 Rollback reverts the manifest pin or website publishing change. It never
 rewrites canonical desktop Help. A reverted or failed deployment leaves the

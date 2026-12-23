@@ -109,6 +109,21 @@ describe("Scient Docs manifest", () => {
     assert.match(rewritten, /https:\/\/example\.com/);
   });
 
+  it("requires a reason for an unpublished guide and rejects one that is also selected", () => {
+    const manifest = fixtureManifest();
+    const sourcePath = "docs/user/preview.md";
+    const withGuide = (guide) => ({ ...manifest, unpublishedGuides: [guide] });
+    assert.doesNotThrow(() => validateManifest(withGuide({ sourcePath, reason: "In preview" })));
+    assert.throws(() => validateManifest(withGuide({ sourcePath })), /reason/);
+    assert.throws(
+      () =>
+        validateManifest(
+          withGuide({ sourcePath: manifest.pages[0].sourcePath, reason: "In preview" }),
+        ),
+      /both a selected page and an unpublished guide/,
+    );
+  });
+
   it("maps the stale Voice Input link only for the affected releases and target", () => {
     const manifest = fixtureManifest();
     const voice = { sourcePath: "docs/user/voice-input.md" };

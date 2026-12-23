@@ -94,6 +94,17 @@ export function validateManifest(value) {
       throw new Error(`${prefix}.sha256 must be a SHA-256 digest`);
     }
   }
+  if (value.unpublishedGuides !== undefined && !Array.isArray(value.unpublishedGuides)) {
+    throw new Error("unpublishedGuides must be an array when provided");
+  }
+  for (const [index, guide] of (value.unpublishedGuides ?? []).entries()) {
+    const prefix = `unpublishedGuides[${index}]`;
+    const sourcePath = requiredString(guide.sourcePath, `${prefix}.sourcePath`);
+    requiredString(guide.reason, `${prefix}.reason`);
+    if (sourcePaths.has(sourcePath)) {
+      throw new Error(`${sourcePath} is both a selected page and an unpublished guide`);
+    }
+  }
   return value;
 }
 
