@@ -33,15 +33,37 @@ const site = "https://scientfactory.com/";
 const identity = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": publisher, name: "ScientFactory", alternateName: "Scient Factory",
-      legalName: "GENORE PREV LTD", sameAs: ["https://github.com/ScientFactory"], url: site, logo: site + "icon-192.png" },
-    { "@type": "WebSite", "@id": site + "#site", name: "ScientFactory", alternateName: "Scient Factory",
-      url: site, publisher: { "@id": publisher } },
-    { "@type": "SoftwareApplication", "@id": site + "#scient", name: "Scient",
+    {
+      "@type": "Organization",
+      "@id": publisher,
+      name: "ScientFactory",
+      alternateName: "Scient Factory",
+      legalName: "GENORE PREV LTD",
+      sameAs: ["https://github.com/ScientFactory"],
+      url: site,
+      logo: site + "icon-192.png",
+    },
+    {
+      "@type": "WebSite",
+      "@id": site + "#site",
+      name: "ScientFactory",
+      alternateName: "Scient Factory",
+      url: site,
+      publisher: { "@id": publisher },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": site + "#scient",
+      name: "Scient",
       sameAs: ["https://github.com/ScientFactory/scient-desktop"],
-      applicationCategory: "EducationalApplication", operatingSystem: ["macOS", "Windows", "Linux"],
-      description, url: site, downloadUrl: site + "about/#downloads", publisher: { "@id": publisher },
-      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } },
+      applicationCategory: "EducationalApplication",
+      operatingSystem: ["macOS", "Windows", "Linux"],
+      description,
+      url: site,
+      downloadUrl: site + "about/#downloads",
+      publisher: { "@id": publisher },
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+    },
   ],
 };
 
@@ -80,12 +102,27 @@ const primaryLinks = [
     <link rel="icon" type="image/png" href="/favicon-16x16.png?v=20261003b" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261003b" />
     <title>{title}</title>
-    {currentPath === "/" && <meta name="msvalidate.01" content="714D02EF59CD8B2C3F63E6A07B8BFF70" />}
-    {currentPath === "/" && <script is:inline type="application/ld+json" set:html={JSON.stringify(identity).replaceAll("<", "\\u003c")} />}
-    <link rel="help" type="text/plain" href="/llms.txt" title="Scient research workflows and documentation" />
+    {currentPath === "/" && (
+      <meta name="msvalidate.01" content="714D02EF59CD8B2C3F63E6A07B8BFF70" />
+    )}
+    {currentPath === "/" && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(identity).replaceAll("<", "\\u003c")}
+      />
+    )}
+    <link
+      rel="help"
+      type="text/plain"
+      href="/llms.txt"
+      title="Scient research workflows and documentation"
+    />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">
+      Skip to content
+    </a>
 
     <div class="page">
       <nav class="nav" aria-label="Primary navigation">
@@ -98,11 +135,14 @@ const primaryLinks = [
             <a
               href={link.href}
               class:list={["nav-link", link.href === "/" && "nav-link--home"]}
-              aria-current={link.active ? "page" : undefined}>
+              aria-current={link.active ? "page" : undefined}
+            >
               {link.label}
             </a>
           ))}
-          <a href="https://app.scientfactory.com" class="nav-link">Sign in</a>
+          <a href="https://app.scientfactory.com" class="nav-link">
+            Sign in
+          </a>
         </div>
       </nav>
 
@@ -122,20 +162,26 @@ const primaryLinks = [
           <a href="/support/">Support</a>
           <a
             class="footer-whatsapp-link"
-            href="https://chat.whatsapp.com/Cewlzu6iLQFBa025tftLNF?s=cl&p=i&iam=2">
+            href="https://chat.whatsapp.com/Cewlzu6iLQFBa025tftLNF?s=cl&p=i&iam=2"
+          >
             <svg
               width="14"
               height="16"
               viewBox={`0 0 ${whatsappIconWidth} ${whatsappIconHeight}`}
               fill="currentColor"
               aria-hidden="true"
-              focusable="false">
-              {whatsappIconPaths.map((path) => <path d={path} />)}
+              focusable="false"
+            >
+              {whatsappIconPaths.map((path) => (
+                <path d={path} />
+              ))}
             </svg>
             Join our WhatsApp group
           </a>
         </div>
-        <span class="footer-copy">&copy; {new Date().getFullYear()} ScientFactory · GENORE PREV LTD</span>
+        <span class="footer-copy">
+          &copy; {new Date().getFullYear()} ScientFactory · GENORE PREV LTD
+        </span>
       </footer>
     </div>
 
@@ -300,7 +346,9 @@ const primaryLinks = [
       document.addEventListener("auxclick", tagDownloadLink, true);
 
       const consentPanel = document.querySelector<HTMLElement>("[data-analytics-consent]");
-      const settingsButtons = document.querySelectorAll<HTMLButtonElement>("[data-analytics-settings]");
+      const settingsButtons = document.querySelectorAll<HTMLButtonElement>(
+        "[data-analytics-settings]",
+      );
       const consentButtons = document.querySelectorAll<HTMLButtonElement>("[data-consent-level]");
 
       function showConsentPanel(): void {
@@ -431,7 +479,8 @@ const primaryLinks = [
     overflow-x: hidden;
     background: var(--surface);
     color: var(--ink);
-    font-family: "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:
+      "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -576,7 +625,9 @@ const primaryLinks = [
     color: var(--ink);
     font-size: 1rem;
     white-space: nowrap;
-    transition: border-color 220ms var(--ease-out), color 220ms var(--ease-out);
+    transition:
+      border-color 220ms var(--ease-out),
+      color 220ms var(--ease-out);
   }
 
   .nav-link:hover,

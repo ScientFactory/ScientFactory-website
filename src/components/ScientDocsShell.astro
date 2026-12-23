@@ -47,15 +47,20 @@ const sourceRevisionUrl = `https://github.com/${index.source.repository}/tree/${
   <div class="docs-shell">
     <aside class="docs-sidebar">
       <div class="docs-sidebar__identity">
-        <a href="/docs/getting-started/" class="docs-home" aria-current={currentSlug === "getting-started" ? "page" : undefined}>
+        <a
+          href="/docs/getting-started/"
+          class="docs-home"
+          aria-current={currentSlug === "getting-started" ? "page" : undefined}
+        >
           <span>Scient Docs</span>
-          {
-            isPreview && (
-              <span class="docs-channel docs-channel--preview">
-                Preview <span class="docs-channel__arrow" aria-hidden="true">→</span>
+          {isPreview && (
+            <span class="docs-channel docs-channel--preview">
+              Preview{" "}
+              <span class="docs-channel__arrow" aria-hidden="true">
+                →
               </span>
-            )
-          }
+            </span>
+          )}
         </a>
         <ScientDocsSearch />
       </div>
@@ -68,7 +73,9 @@ const sourceRevisionUrl = `https://github.com/${index.source.repository}/tree/${
         <span>Browse Scient Docs</span>
         <span>{currentPage?.title ?? "All pages"}</span>
       </summary>
-      <div class="docs-mobile-search"><ScientDocsSearch compact /></div>
+      <div class="docs-mobile-search">
+        <ScientDocsSearch compact />
+      </div>
       <ScientDocsNavigation pages={index.pages} currentSlug={currentSlug} compact />
     </details>
 
@@ -80,21 +87,25 @@ const sourceRevisionUrl = `https://github.com/${index.source.repository}/tree/${
         <span>{index.version.appliesTo}</span>
         <span aria-hidden="true">·</span>
         <span>Reviewed {index.source.reviewedAt}</span>
-        {
-          currentPage && (
-            <>
-              <span aria-hidden="true">·</span>
-              <a href={currentPage.rawUrl}>Raw Markdown</a>
-            </>
-          )
-        }
+        {currentPage && (
+          <>
+            <span aria-hidden="true">·</span>
+            <a href={currentPage.rawUrl}>Raw Markdown</a>
+          </>
+        )}
         <span aria-hidden="true">·</span>
         <a href={currentPage?.sourceUrl ?? sourceRevisionUrl}>Source {shortRevision}</a>
       </footer>
     </div>
   </div>
 
-  <script type="application/json" id="docs-search-index" set:html={JSON.stringify(index.pages.map(({ title, summary, url }) => ({ title, summary, url }))).replaceAll("<", "\\u003c")} />
+  <script
+    type="application/json"
+    id="docs-search-index"
+    set:html={JSON.stringify(
+      index.pages.map(({ title, summary, url }) => ({ title, summary, url })),
+    ).replaceAll("<", "\\u003c")}
+  />
 
   <template id="docs-download-icon-template">
     <svg
@@ -325,7 +336,9 @@ const sourceRevisionUrl = `https://github.com/${index.source.repository}/tree/${
     flex: 0 0 auto;
     fill: var(--accent);
     opacity: 0.64;
-    transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out);
+    transition:
+      opacity 160ms var(--ease-out),
+      transform 180ms var(--ease-out);
   }
 
   :global(.docs-download-link__tooltip) {
@@ -347,7 +360,9 @@ const sourceRevisionUrl = `https://github.com/${index.source.repository}/tree/${
     opacity: 0;
     pointer-events: none;
     transform: translate(0.18rem, -50%);
-    transition: opacity 140ms ease, transform 160ms var(--ease-out);
+    transition:
+      opacity 140ms ease,
+      transform 160ms var(--ease-out);
   }
 
   :global(.docs-prose a.docs-download-link:hover),
@@ -542,7 +557,5 @@ const sourceRevisionUrl = `https://github.com/${index.source.repository}/tree/${
       overscroll-behavior: contain;
       scrollbar-gutter: stable;
     }
-
   }
-
 </style>

@@ -1,17 +1,54 @@
 ---
 import Guide from "../../components/Guide.astro";
 ---
-<Guide topic="Data analysis" title="Turn a CSV into a figure with Python in Scient"
+
+<Guide
+  topic="Data analysis"
+  title="Turn a CSV into a figure with Python in Scient"
   description="Run a small analysis in Scient, check each point against the data and write a caption. This example uses six synthetic measurements and a Python script you can rerun."
-  prompt="Run plot.py on seedlings.csv in this project. Show the group means and verify the figure against each row. Make a second plot without seedling F, leaving the original files intact. Explain how the difference changes.">
+  prompt="Run plot.py on seedlings.csv in this project. Show the group means and verify the figure against each row. Make a second plot without seedling F, leaving the original files intact. Explain how the difference changes."
+>
   <figure>
-    <img src="/examples/seedlings.png" width="540" height="324" alt="At 8 hours the heights are 12, 15 and 18 mm. At 12 hours they are 17, 19 and 24 mm." />
-    <figcaption><strong>Figure 1.</strong> Seedling height after seven days under two daily light schedules. Each dot represents one seedling. Horizontal lines show group means of 15 and 20 mm.</figcaption>
+    <img
+      src="/examples/seedlings.png"
+      width="540"
+      height="324"
+      alt="At 8 hours the heights are 12, 15 and 18 mm. At 12 hours they are 17, 19 and 24 mm."
+    />
+    <figcaption>
+      <strong>Figure 1.</strong> Seedling height after seven days under two daily light schedules.
+      Each dot represents one seedling. Horizontal lines show group means of 15 and 20 mm.
+    </figcaption>
   </figure>
   <h2>Reproduce the figure</h2>
-  <p>Save <a download href="/examples/seedlings.csv">seedlings.csv</a> and <a download href="/examples/plot.py">plot.py</a> together in a project folder. Open it in Scient and select a <a href="/docs/scientific-computing/">Python environment</a> with Matplotlib installed. Ask Scient to run the script, or run <code>python plot.py</code> in that folder. It prints the counts and means and saves <a href="/examples/seedlings.png">seedlings.png</a>.</p>
+  <p>
+    Save{" "}
+    <a download href="/examples/seedlings.csv">
+      seedlings.csv
+    </a>{" "}
+    and{" "}
+    <a download href="/examples/plot.py">
+      plot.py
+    </a>{" "}
+    together in a project folder. Open it in Scient and select a{" "}
+    <a href="/docs/scientific-computing/">Python environment</a> with Matplotlib installed. Ask
+    Scient to run the script, or run <code>python plot.py</code> in that folder. It prints the
+    counts and means and saves <a href="/examples/seedlings.png">seedlings.png</a>.
+  </p>
   <h2>What changes if one row is missing?</h2>
-  <p>In a copy of the dataset, remove the final row and rerun the script. The 12-hour group now has just two observations, 17 and 19 mm. Its mean falls to 18 mm. The difference between groups drops from 5 to 3 mm.</p>
-  <p>This is a sensitivity check. Keep the complete dataset for the <a href="/guides/scientific-writing/">sample paper</a>. With three seedlings per group, these observations alone give little reason to generalize.</p>
-  <p>Prefer R? In an R environment, check the same means with <code>aggregate(height_mm ~ light_hours, read.csv("seedlings.csv"), mean)</code> from the project directory.</p>
+  <p>
+    In a copy of the dataset, remove the final row and rerun the script. The 12-hour group now has
+    just two observations, 17 and 19 mm. Its mean falls to 18 mm. The difference between groups
+    drops from 5 to 3 mm.
+  </p>
+  <p>
+    This is a sensitivity check. Keep the complete dataset for the{" "}
+    <a href="/guides/scientific-writing/">sample paper</a>. With three seedlings per group, these
+    observations alone give little reason to generalize.
+  </p>
+  <p>
+    Prefer R? In an R environment, check the same means with{" "}
+    <code>aggregate(height_mm ~ light_hours, read.csv("seedlings.csv"), mean)</code> from the
+    project directory.
+  </p>
 </Guide>

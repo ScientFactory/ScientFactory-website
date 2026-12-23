@@ -26,7 +26,16 @@ const { eyebrow, title, titleLines, intro } = Astro.props;
   />
 
   <header class="prose-hero">
-    <h1>{titleLines ? titleLines.map((line, index) => <>{index > 0 && " "}<span class="prose-title-line">{line}</span></>) : title}</h1>
+    <h1>
+      {titleLines
+        ? titleLines.map((line, index) => (
+            <>
+              {index > 0 && " "}
+              <span class="prose-title-line">{line}</span>
+            </>
+          ))
+        : title}
+    </h1>
     <p class="prose-intro">{intro}</p>
     {eyebrow && <p class="prose-eyebrow">{eyebrow}</p>}
   </header>
@@ -176,7 +185,10 @@ const { eyebrow, title, titleLines, intro } = Astro.props;
     border: 1px solid var(--line);
     border-radius: 0.8rem;
     background: color-mix(in srgb, var(--surface-muted) 58%, var(--surface));
-    transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out), transform 220ms var(--ease-out);
+    transition:
+      border-color 220ms var(--ease-out),
+      background-color 220ms var(--ease-out),
+      transform 220ms var(--ease-out);
   }
 
   :global(.content-card h3) {
@@ -269,7 +281,11 @@ const { eyebrow, title, titleLines, intro } = Astro.props;
     color: var(--ink);
     font-size: 0.88rem;
     font-weight: 500;
-    transition: border-color 220ms var(--ease-out), color 220ms var(--ease-out), background-color 220ms var(--ease-out), transform 220ms var(--ease-out);
+    transition:
+      border-color 220ms var(--ease-out),
+      color 220ms var(--ease-out),
+      background-color 220ms var(--ease-out),
+      transform 220ms var(--ease-out);
   }
 
   :global(.content-action--primary) {
@@ -358,7 +374,9 @@ const { eyebrow, title, titleLines, intro } = Astro.props;
 
 <style>
   @media (min-width: 601px) {
-    .prose-title-line { display: block; }
+    .prose-title-line {
+      display: block;
+    }
   }
 
   :global(.content-section__body) {
@@ -367,6 +385,8 @@ const { eyebrow, title, titleLines, intro } = Astro.props;
 
   @media (min-width: 721px) {
     :global(.content-section__body > p),
-    :global(.content-section h2) { max-width: none; }
+    :global(.content-section h2) {
+      max-width: none;
+    }
   }
 </style>

@@ -42,7 +42,8 @@ const capabilities = [
     kind: "latex",
     href: "/docs/latex/",
     label: "LaTeX and PDF",
-    description: "Write, compile, read, and edit your paper as a live PDF, then annotate it or export to Word.",
+    description:
+      "Write, compile, read, and edit your paper as a live PDF, then annotate it or export to Word.",
   },
   {
     kind: "citations",
@@ -72,13 +73,15 @@ const capabilities = [
     kind: "development",
     href: "/docs/source-control/",
     label: "Software development",
-    description: "Write and test code with AI, review changes, and manage pull requests from your project.",
+    description:
+      "Write and test code with AI, review changes, and manage pull requests from your project.",
   },
   {
     kind: "connectors",
     href: "/docs/extensions/#add-a-connected-service",
     label: "MCP and connectors",
-    description: "Give your AI access to the tools and data you already use, or connect your own MCP server.",
+    description:
+      "Give your AI access to the tools and data you already use, or connect your own MCP server.",
   },
 ] as const;
 ---
@@ -102,7 +105,9 @@ const capabilities = [
     />
 
     <div class="hero-content">
-      <p class="product-name reveal"><strong>Scient</strong> by ScientFactory</p>
+      <p class="product-name reveal">
+        <strong>Scient</strong> by ScientFactory
+      </p>
       <h1 id="hero-title" class="headline reveal" style="--reveal-delay: 90ms">
         <span>One intelligent</span>
         <span>workspace for every</span>
@@ -111,15 +116,19 @@ const capabilities = [
       </h1>
 
       <p class="description reveal" style="--reveal-delay: 160ms">
-        Work alongside AI agents that understand your projects, use your tools, and work directly with your files.
-        From the first idea to the final result, everything stays connected.
+        Work alongside AI agents that understand your projects, use your tools, and work directly
+        with your files. From the first idea to the final result, everything stays connected.
       </p>
 
       <p class="use-cases reveal" style="--reveal-delay: 230ms">
         Study, write, analyze data, and build software without switching between AI apps.
       </p>
 
-      <ul class="capabilities reveal" style="--reveal-delay: 230ms" aria-label="Scient capabilities">
+      <ul
+        class="capabilities reveal"
+        style="--reveal-delay: 230ms"
+        aria-label="Scient capabilities"
+      >
         {capabilities.map((capability) => (
           <CapabilityCard {...capability} />
         ))}
@@ -128,7 +137,9 @@ const capabilities = [
 
     <aside class="downloads" aria-labelledby="download-title">
       <div class="downloads-inner reveal" style="--reveal-delay: 310ms">
-        <h2 id="download-title" class="download-title">Download Scient</h2>
+        <h2 id="download-title" class="download-title">
+          Download Scient
+        </h2>
         <p class="download-promise">
           Use Scient for free with the AI subscriptions you already have.
         </p>
@@ -143,8 +154,8 @@ const capabilities = [
         <p class="provider-eyebrow">Multi-provider</p>
         <h2 id="provider-title">All the leading AI providers, in one place.</h2>
         <p class="provider-description">
-          Connect the tools and accounts you already use, choose the right model for each task,
-          and switch providers without leaving Scient.
+          Connect the tools and accounts you already use, choose the right model for each task, and
+          switch providers without leaving Scient.
           <a href="/scient/">Explore six example projects in Scient</a>.
         </p>
       </div>
@@ -206,10 +217,14 @@ const capabilities = [
 </Layout>
 
 <script>
-  const lightboxTrigger = document.querySelector<HTMLButtonElement>("[data-provider-lightbox-open]");
+  const lightboxTrigger = document.querySelector<HTMLButtonElement>(
+    "[data-provider-lightbox-open]",
+  );
   const lightbox = document.querySelector<HTMLDialogElement>("[data-provider-lightbox]");
   const lightboxFrame = lightbox?.querySelector<HTMLElement>("[data-provider-lightbox-frame]");
-  const lightboxClose = lightbox?.querySelector<HTMLButtonElement>("[data-provider-lightbox-close]");
+  const lightboxClose = lightbox?.querySelector<HTMLButtonElement>(
+    "[data-provider-lightbox-close]",
+  );
   let lightboxReturnFocus: HTMLElement | null = null;
 
   function closeProviderLightbox(): void {
@@ -218,7 +233,8 @@ const capabilities = [
 
   lightboxTrigger?.addEventListener("click", () => {
     if (!lightbox || lightbox.open) return;
-    lightboxReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : lightboxTrigger;
+    lightboxReturnFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : lightboxTrigger;
     lightbox.showModal();
     document.documentElement.setAttribute("data-provider-lightbox-open", "");
     lightbox.focus({ preventScroll: true });
@@ -227,7 +243,11 @@ const capabilities = [
   lightboxClose?.addEventListener("click", closeProviderLightbox);
 
   lightbox?.addEventListener("click", (event) => {
-    if (event.target === lightbox && lightboxFrame && !lightboxFrame.contains(event.target as Node)) {
+    if (
+      event.target === lightbox &&
+      lightboxFrame &&
+      !lightboxFrame.contains(event.target as Node)
+    ) {
       closeProviderLightbox();
     }
   });
@@ -441,7 +461,10 @@ const capabilities = [
     line-height: 1.62;
   }
 
-  .provider-description a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .provider-description a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 
   .provider-figure {
     min-width: 0;
