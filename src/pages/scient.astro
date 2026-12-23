@@ -167,7 +167,8 @@ const headings = {
                           <td>
                             {paper.score ? (
                               <>
-                                {paper.finding} <b>{paper.score}</b>.
+                                {`${paper.finding} `}
+                                <b>{paper.score}</b>.
                               </>
                             ) : (
                               `${paper.finding}.`

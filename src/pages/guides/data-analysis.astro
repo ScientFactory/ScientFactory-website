@@ -22,18 +22,12 @@ import Guide from "../../components/Guide.astro";
   </figure>
   <h2>Reproduce the figure</h2>
   <p>
-    Save{" "}
-    <a download href="/examples/seedlings.csv">
-      seedlings.csv
-    </a>{" "}
-    and{" "}
-    <a download href="/examples/plot.py">
-      plot.py
-    </a>{" "}
-    together in a project folder. Open it in Scient and select a{" "}
-    <a href="/docs/scientific-computing/">Python environment</a> with Matplotlib installed. Ask
-    Scient to run the script, or run <code>python plot.py</code> in that folder. It prints the
-    counts and means and saves <a href="/examples/seedlings.png">seedlings.png</a>.
+    Save <a download href="/examples/seedlings.csv" set:text="seedlings.csv" /> and{" "}
+    <a download href="/examples/plot.py" set:text="plot.py" /> together in a project folder. Open it
+    in Scient and select a <a href="/docs/scientific-computing/">Python environment</a> with
+    Matplotlib installed. Ask Scient to run the script, or run <code>python plot.py</code> in that
+    folder. It prints the counts and means and saves{" "}
+    <a href="/examples/seedlings.png">seedlings.png</a>.
   </p>
   <h2>What changes if one row is missing?</h2>
   <p>
