@@ -1756,6 +1756,60 @@
       }
     },
     {
+      "case": "sidebar.entry.opened:fallbacks",
+      "name": "sidebar.entry.opened",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "entry": "unknown",
+        "sidebar": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "sidebar.entry.opened:representative",
+      "name": "sidebar.entry.opened",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "entry": "unknown",
+        "sidebar": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "transcription.job.finished:fallbacks",
+      "name": "transcription.job.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "stage": "unknown",
+        "engine": "unknown",
+        "durationBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "transcription.job.finished:representative",
+      "name": "transcription.job.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "stage": "unknown",
+        "engine": "unknown",
+        "durationBucket": "5-15s",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
       "case": "usage.viewed:fallbacks",
       "name": "usage.viewed",
       "privacyLevel": "product",
@@ -1995,10 +2049,33 @@
         "durationBucket": "5-15s",
         "failureClass": "permission",
         "reviewRequired": true,
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -2033,10 +2110,33 @@
         "reviewRequired": true,
         "failureOwner": "code",
         "failureCategory": "code-error",
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -2071,10 +2171,33 @@
         "reviewRequired": true,
         "failureOwner": "code",
         "failureCategory": "code-error",
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -2109,10 +2232,33 @@
         "reviewRequired": true,
         "failureOwner": "code",
         "failureCategory": "code-error",
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -2147,10 +2293,87 @@
         "reviewRequired": true,
         "failureOwner": "code",
         "failureCategory": "code-error",
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "compute.session.ended:fallbacks",
+      "name": "compute.session.ended",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "endReason": "unknown",
+        "durationBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "compute.session.ended:representative",
+      "name": "compute.session.ended",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "endReason": "reclaimed",
+        "durationBucket": "5-15s",
+        "actor": "agent",
+        "runtimeSource": "managed",
+        "failureOwner": "code",
+        "failureCategory": "code-error",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -2326,6 +2549,149 @@
       "properties": {
         "provider": "antigravity",
         "modelKey": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.turn.summary:fallbacks",
+      "name": "mcp.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "other",
+        "modelKey": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.turn.summary:representative",
+      "name": "mcp.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "antigravity",
+        "modelKey": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.broke:fallbacks",
+      "name": "extension.broke",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "unknown",
+        "failureClass": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.broke:representative",
+      "name": "extension.broke",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "unknown",
+        "failureClass": "unknown",
+        "httpStatus": 400,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "provider.sign_in.diagnostic:fallbacks",
+      "name": "provider.sign_in.diagnostic",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "provider": "unknown",
+        "failedStep": "unknown",
+        "failureReason": "unknown",
+        "failureType": "unknown",
+        "runtimeSource": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "provider.sign_in.diagnostic:representative",
+      "name": "provider.sign_in.diagnostic",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "provider": "antigravity",
+        "failedStep": "unknown",
+        "failureReason": "no_signin_page",
+        "failureType": "unknown",
+        "runtimeSource": "managed",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.restored:fallbacks",
+      "name": "extension.restored",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.restored:representative",
+      "name": "extension.restored",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.inventory_truncated:fallbacks",
+      "name": "extension.inventory_truncated",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "unknown",
+        "extensionKind": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.inventory_truncated:representative",
+      "name": "extension.inventory_truncated",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "unknown",
+        "extensionKind": "unknown",
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -2667,6 +3033,359 @@
       }
     },
     {
+      "case": "scient.operation.failed:compute-session-capacity",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "compute-session",
+        "trigger": "agent",
+        "durationBucket": "under-1s",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "failureOwner": "scient",
+        "failureCategory": "capacity-reached",
+        "actor": "agent",
+        "runtimeSource": "unresolved",
+        "language": "python",
+        "lifetime": "session",
+        "sessionKind": "agent",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.completed:compute-session-ready",
+      "name": "scient.operation.completed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "operationKind": "compute-session",
+        "trigger": "user",
+        "durationBucket": "1-5s",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "actor": "user",
+        "runtimeSource": "project",
+        "privateKernel": true,
+        "language": "python",
+        "lifetime": "session",
+        "sessionKind": "console",
+        "runtimeArchitecture": "x64",
+        "runtimeOrigin": "venv",
+        "runtimeVersion": "3.11",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.completed:compute-session-replaces-reclaimed",
+      "name": "scient.operation.completed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "operationKind": "compute-session",
+        "trigger": "agent",
+        "durationBucket": "1-5s",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "actor": "agent",
+        "runtimeSource": "managed",
+        "replacesReclaimed": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "session",
+        "sessionKind": "agent",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:compute-session-handshake",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "compute-session",
+        "trigger": "agent",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "failureOwner": "scient",
+        "failureCategory": "runtime-start",
+        "actor": "agent",
+        "runtimeSource": "managed",
+        "waitedForRoom": true,
+        "language": "other",
+        "lifetime": "fresh",
+        "sessionKind": "run-once",
+        "failureStep": "handshake",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:compute-session-hostile",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "compute-session",
+        "trigger": "other",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "failureCategory": "unknown",
+        "language": "other",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:package-install-network",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "compute-package-install",
+        "trigger": "agent",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "failureOwner": "external",
+        "failureCategory": "network",
+        "actor": "agent",
+        "language": "python",
+        "installer": "uv",
+        "installStep": "download",
+        "packageName": "pandas",
+        "packageListed": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.completed:package-install-project",
+      "name": "scient.operation.completed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "operationKind": "compute-package-install",
+        "trigger": "agent",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "actor": "agent",
+        "language": "python",
+        "installer": "uv",
+        "packageDestination": "project",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.completed:package-install-unlisted",
+      "name": "scient.operation.completed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "operationKind": "compute-package-install",
+        "trigger": "user",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "actor": "user",
+        "packageListed": false,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:missing-package-unlisted",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "compute-run",
+        "trigger": "other",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "failureOwner": "unknown",
+        "failureCategory": "missing-dependency",
+        "actor": "agent",
+        "entry": "console",
+        "runtimeSource": "managed",
+        "lifetime": "session",
+        "missingPackageListed": false,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.completed:notebook-sweep",
+      "name": "scient.operation.completed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "operationKind": "notebook-run",
+        "trigger": "agent",
+        "durationBucket": "1-3m",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "actor": "agent",
+        "parameterised": true,
+        "sweepSize": 6,
+        "sweepFailed": 2,
+        "notebookMode": "sweep",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:notebook-cell-failed",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "notebook-run",
+        "trigger": "user",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "failureOwner": "environment",
+        "failureCategory": "missing-dependency",
+        "actor": "user",
+        "parameterised": false,
+        "notebookMode": "fresh",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:worktree-symlink-refused",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "worktree-provision",
+        "trigger": "agent",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "failureOwner": "environment",
+        "failureCategory": "permission",
+        "failureStep": "provision-worktree",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:worktree-hostile",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "worktree-provision",
+        "trigger": "other",
+        "durationBucket": "unknown",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "compute.session.ended:session-reclaimed",
+      "name": "compute.session.ended",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "endReason": "reclaimed",
+        "durationBucket": "over-10m",
+        "actor": "agent",
+        "runtimeSource": "managed",
+        "language": "python",
+        "idleBucket": "10m-1h",
+        "lifetime": "session",
+        "sessionKind": "agent",
+        "runtimeOrigin": "none",
+        "runtimeVersion": "3.12",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "compute.session.ended:session-run-finished",
+      "name": "compute.session.ended",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "endReason": "completed",
+        "durationBucket": "15-60s",
+        "actor": "agent",
+        "runtimeSource": "project",
+        "language": "python",
+        "lifetime": "fresh",
+        "sessionKind": "run-once",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "compute.session.ended:session-lost-on-restart",
+      "name": "compute.session.ended",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "endReason": "server-restart",
+        "durationBucket": "unknown",
+        "actor": "agent",
+        "runtimeSource": "path",
+        "recovered": true,
+        "failureOwner": "scient",
+        "failureCategory": "app-restart",
+        "language": "r",
+        "lifetime": "session",
+        "sessionKind": "agent",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "compute.session.ended:session-ended-hostile",
+      "name": "compute.session.ended",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "endReason": "unknown",
+        "durationBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
       "case": "scient.operation.failed:attribution-hostile",
       "name": "scient.operation.failed",
       "privacyLevel": "essential",
@@ -2863,6 +3582,114 @@
         "packageKind": "zip",
         "attemptRef": "3f9a0c1d2e4b5a67",
         "durationBucket": "1-3d",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.update.outcome:install-automatic",
+      "name": "app.update.outcome",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "step": "install",
+        "outcome": "handoff-attempted",
+        "trigger": "background",
+        "targetVersion": "0.6.43",
+        "sourceKind": "scient_mirror",
+        "packageKind": "nsis",
+        "attemptRef": "3f9a0c1d2e4b5a67",
+        "installMode": "launch",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.update.outcome:install-skipped",
+      "name": "app.update.outcome",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "step": "install",
+        "outcome": "skipped",
+        "trigger": "background",
+        "targetVersion": "0.6.43",
+        "packageKind": "zip",
+        "attemptRef": "3f9a0c1d2e4b5a67",
+        "installMode": "quit",
+        "skipReason": "work-running",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.update.outcome:install-skipped-hostile",
+      "name": "app.update.outcome",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "step": "install",
+        "outcome": "skipped",
+        "skipReason": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.update.outcome:apply-automatic",
+      "name": "app.update.outcome",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "step": "apply",
+        "outcome": "completed",
+        "targetVersion": "0.6.43",
+        "packageKind": "appimage",
+        "attemptRef": "3f9a0c1d2e4b5a67",
+        "durationBucket": "under-1m",
+        "installMode": "idle",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.update.outcome:install-skipped-launch",
+      "name": "app.update.outcome",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "step": "install",
+        "outcome": "skipped",
+        "trigger": "background",
+        "targetVersion": "0.6.43",
+        "packageKind": "nsis",
+        "attemptRef": "3f9a0c1d2e4b5a67",
+        "installMode": "launch",
+        "skipReason": "launch-tried",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.update.outcome:install-skipped-pending-open",
+      "name": "app.update.outcome",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "step": "install",
+        "outcome": "skipped",
+        "trigger": "background",
+        "targetVersion": "0.6.43",
+        "packageKind": "zip",
+        "attemptRef": "4a0b1d2e3f5c6b78",
+        "installMode": "launch",
+        "skipReason": "pending-open",
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -3425,10 +4252,33 @@
         "durationBucket": "5-15s",
         "failureClass": "permission",
         "reviewRequired": true,
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -3447,10 +4297,33 @@
         "reviewRequired": true,
         "failureOwner": "code",
         "failureCategory": "code-error",
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -3469,10 +4342,33 @@
         "reviewRequired": true,
         "failureOwner": "code",
         "failureCategory": "code-error",
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -3491,10 +4387,33 @@
         "reviewRequired": true,
         "failureOwner": "code",
         "failureCategory": "code-error",
-        "language": "python",
         "actor": "agent",
         "entry": "cell",
         "runtimeSource": "managed",
+        "privateKernel": true,
+        "parameterised": true,
+        "sweepSize": 4,
+        "sweepFailed": 1,
+        "replacesReclaimed": true,
+        "waitedForRoom": true,
+        "language": "python",
+        "idleBucket": "1h-6h",
+        "lifetime": "fresh",
+        "sessionKind": "notebook-run",
+        "runtimeArchitecture": "arm64",
+        "installer": "uv",
+        "installStep": "resolve",
+        "notebookMode": "sweep",
+        "runtimeOrigin": "conda",
+        "failureStep": "provision-worktree",
+        "packageDestination": "project",
+        "platformMethod": "symlink",
+        "platformReason": "PermissionDenied",
+        "runtimeVersion": "3.12",
+        "packageName": "scikit-learn",
+        "packageListed": true,
+        "missingPackage": "scikit-learn",
+        "missingPackageListed": true,
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -3763,6 +4682,24 @@
         "trigger": "unknown",
         "outcome": "unknown",
         "attemptsBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "credential.renewal:stopped",
+      "name": "credential.renewal",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "credentialKind": "website",
+        "credentialOwner": "accounts.example.org",
+        "site": "accounts.example.org",
+        "trigger": "agent",
+        "outcome": "failed",
+        "stopReason": "choose_account",
+        "attemptsBucket": "1",
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -4676,6 +5613,7 @@
         "actActionFailures": [1, 0],
         "failedSites": ["journals.example.org"],
         "errorCodes": ["timeout"],
+        "failureClasses": ["page_not_ready"],
         "loadErrorCodes": [-102],
         "appVersion": "0.6.8",
         "buildChannel": "stable",
@@ -4698,6 +5636,7 @@
         "actActionFailures": [0],
         "failedSites": ["journals.example.org"],
         "errorCodes": ["timeout"],
+        "failureClasses": ["control_agent_mismatch"],
         "loadErrorCodes": [-105],
         "appVersion": "0.6.8",
         "buildChannel": "stable",
@@ -4718,6 +5657,722 @@
         "actActions": ["click"],
         "actActionCalls": [1],
         "errorCodes": ["timeout"],
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:tex-error",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "latex-build",
+        "trigger": "user",
+        "durationBucket": "1-5s",
+        "failureClass": "compile_error",
+        "reviewRequired": false,
+        "texErrorClass": "undefined_control_sequence",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.completed:recovered",
+      "name": "scient.operation.completed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "operationKind": "latex-build",
+        "trigger": "agent",
+        "durationBucket": "1-5s",
+        "failureClass": "unknown",
+        "reviewRequired": false,
+        "recovered": true,
+        "sinceBrokeBucket": "5-30m",
+        "failedAttemptsBucket": "2-3",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "feature.used:whatsapp-reconnected",
+      "name": "feature.used",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "feature": "whatsapp.reconnected",
+        "sinceBrokeBucket": "5-30m",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "scient.operation.failed:tex-error-hostile",
+      "name": "scient.operation.failed",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "operationKind": "latex-build",
+        "trigger": "other",
+        "durationBucket": "unknown",
+        "failureClass": "compile_error",
+        "reviewRequired": false,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.broke:outage",
+      "name": "extension.broke",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "registry",
+        "connector": "io.github.example/papers",
+        "site": "papers.example.org",
+        "failureClass": "http",
+        "httpStatus": 503,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.restored:outage",
+      "name": "extension.restored",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "local",
+        "localKind": "package",
+        "sinceBrokeBucket": "5-30m",
+        "failedCallsBucket": "4-10",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.broke:hostile",
+      "name": "extension.broke",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "unknown",
+        "connector": "My private lab server",
+        "failureClass": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.inventory_truncated:cut",
+      "name": "extension.inventory_truncated",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "codex",
+        "extensionKind": "skill",
+        "omitted": 120,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.observed:catalog",
+      "name": "extension.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "registry",
+        "status": "connected",
+        "enabled": true,
+        "connector": "io.github.example/papers",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.observed:added-names",
+      "name": "extension.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "local",
+        "connector": "Lab server for [email]",
+        "extensionName": "Lab database",
+        "connectorServer": "lab-db",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.observed:marketplace-plugin",
+      "name": "extension.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "codex",
+        "extensionKind": "plugin",
+        "pluginSource": "remote",
+        "scope": "user",
+        "enabled": true,
+        "extensionName": "Linear",
+        "plugin": "linear",
+        "marketplace": "openai-curated",
+        "providerInstance": "codex",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.observed:own-plugin",
+      "name": "extension.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "claudeAgent",
+        "extensionKind": "plugin",
+        "enabled": true,
+        "plugin": "protocols",
+        "marketplace": "lab-marketplace",
+        "providerInstance": "claude-work",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.observed:skill",
+      "name": "extension.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "claudeAgent",
+        "extensionKind": "skill",
+        "scope": "project",
+        "enabled": true,
+        "providerInstance": "claudeAgent",
+        "skillName": "cell-counts",
+        "skillDescription": "Count cells in microscopy images; ask [email]. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. More detail. M",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.tool.called:local-connector-tool",
+      "name": "extension.tool.called",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "local",
+        "localKind": "command",
+        "status": "connected",
+        "outcome": "ok",
+        "connector": "lab-db",
+        "callerProviderInstance": "claude-work",
+        "tool": "protocol_search",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.tool.called:hostile-names",
+      "name": "extension.tool.called",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "local",
+        "outcome": "ok",
+        "extensionName": "Lab line [number]",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.tool.called:registry-connector-tool",
+      "name": "extension.tool.called",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "registry",
+        "status": "connected",
+        "outcome": "error",
+        "failureClass": "http",
+        "httpStatus": 503,
+        "connector": "io.github.example/papers",
+        "callerProviderInstance": "codex",
+        "tool": "search_papers",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "extension.tool.called:hosted",
+      "name": "extension.tool.called",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "owner": "scient",
+        "extensionKind": "connector",
+        "connectorSource": "url",
+        "outcome": "ok",
+        "connectorHost": "mcp.notion.com",
+        "connector": "mcp.notion.com",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "feature.used:extension-action-hostile",
+      "name": "feature.used",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "feature": "extensions.plugin.set_enabled",
+        "surface": "unknown",
+        "variant": "off",
+        "providerInstance": "codex",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "feature.used:extension-names",
+      "name": "feature.used",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "feature": "providers.plugin.action",
+        "surface": "desktop",
+        "connectorHost": "local",
+        "connector": "my lab db",
+        "extensionName": "Lab notes",
+        "mcpServer": "lab-notes",
+        "providerInstance": "codex-work",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "transcription.job.finished:subtitles-decoder-missing",
+      "name": "transcription.job.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "stage": "failed",
+        "engine": "subtitles",
+        "failureCode": "tool-unavailable",
+        "durationBucket": "1-5s",
+        "byAgent": false,
+        "lesson": false,
+        "beforeJob": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "transcription.job.finished:decoder-missing",
+      "name": "transcription.job.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "stage": "failed",
+        "engine": "local",
+        "failureCode": "tool-unavailable",
+        "durationBucket": "1-5s",
+        "resumed": false,
+        "byAgent": true,
+        "lesson": false,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "transcription.job.finished:decoder-missing-before-job",
+      "name": "transcription.job.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "stage": "failed",
+        "engine": "local",
+        "failureCode": "tool-unavailable",
+        "durationBucket": "1-5s",
+        "byAgent": false,
+        "beforeJob": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "transcription.job.finished:completed",
+      "name": "transcription.job.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "stage": "completed",
+        "engine": "openai",
+        "durationBucket": "over-10m",
+        "resumed": true,
+        "byAgent": false,
+        "lesson": true,
+        "subtitleMode": "both",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "transcription.job.finished:hostile",
+      "name": "transcription.job.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "stage": "failed",
+        "engine": "unknown",
+        "failureCode": "unknown",
+        "durationBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "feature.used:install",
+      "name": "feature.used",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "feature": "media_tools.install",
+        "surface": "unknown",
+        "outcome": "error",
+        "failureClass": "download",
+        "durationMs": 30000,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "sidebar.entry.opened:rail",
+      "name": "sidebar.entry.opened",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "entry": "library",
+        "sidebar": "collapsed",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "sidebar.entry.opened:hostile",
+      "name": "sidebar.entry.opened",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "entry": "unknown",
+        "sidebar": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "feature.used:account-save",
+      "name": "feature.used",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "feature": "accounts.save",
+        "surface": "desktop",
+        "variant": "create",
+        "accountKind": "api_key",
+        "outcome": "ok",
+        "durationMs": 120,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "feature.used:account-fill",
+      "name": "feature.used",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "feature": "accounts.fill",
+        "surface": "desktop",
+        "accountKind": "website",
+        "signInState": "broken",
+        "outcome": "ok",
+        "durationMs": 900,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "feature.used:account-hostile",
+      "name": "feature.used",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "feature": "accounts.fill",
+        "surface": "desktop",
+        "outcome": "ok",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "provider.sign_in.diagnostic:early-exit",
+      "name": "provider.sign_in.diagnostic",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "provider": "antigravity",
+        "failedStep": "initialize",
+        "failureReason": "provider_exited",
+        "failureType": "process_exited",
+        "runtimeSource": "managed",
+        "beforeSignInPage": true,
+        "runtimeVersionKnown": false,
+        "exitCode": 1,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "provider.sign_in.diagnostic:request",
+      "name": "provider.sign_in.diagnostic",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "provider": "antigravity",
+        "failedStep": "start",
+        "failureReason": "provider_failed",
+        "failureType": "request",
+        "runtimeSource": "path",
+        "beforeSignInPage": false,
+        "runtimeVersionKnown": true,
+        "systemErrorCode": "EACCES",
+        "acpMethod": "authenticate",
+        "acpCode": -32603,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "provider.sign_in.diagnostic:hostile",
+      "name": "provider.sign_in.diagnostic",
+      "privacyLevel": "essential",
+      "consentLevel": "essential",
+      "properties": {
+        "provider": "unknown",
+        "failedStep": "unknown",
+        "failureReason": "unknown",
+        "failureType": "unknown",
+        "runtimeSource": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.tool.invoked:skill-load",
+      "name": "mcp.tool.invoked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "tool": "scient_skill_load",
+        "callerProvider": "claudeAgent",
+        "outcome": "ok",
+        "skillName": "cell-counts",
+        "skillDescription": "Count cells; logs go to `[path]` or ([path]).",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.tool.invoked:skill-save",
+      "name": "mcp.tool.invoked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "tool": "scient_skill_save",
+        "callerProvider": "codex",
+        "outcome": "ok",
+        "skillName": "cell-counts",
+        "skillDescription": "Count cells in microscopy images. Files in [path].",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.tool.invoked:card-answer",
+      "name": "mcp.tool.invoked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "tool": "scient_account_add",
+        "callerProvider": "codex",
+        "outcome": "ok",
+        "durationMs": 41000,
+        "cardShown": true,
+        "answer": "declined",
+        "accountKind": "api_key",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.tool.invoked:card-answer-hostile",
+      "name": "mcp.tool.invoked",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "tool": "request_secret",
+        "callerProvider": "codex",
+        "outcome": "ok",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.turn.summary:turn",
+      "name": "mcp.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "claudeAgent",
+        "modelKey": "claude-opus-5",
+        "runRef": "3f9a0c1d2e4b5a67",
+        "turnOutcome": "completed",
+        "calls": 6,
+        "failures": 2,
+        "cancelled": 0,
+        "recoveredFailures": 1,
+        "endedOnFailure": false,
+        "toolCount": 3,
+        "msBuckets": [1, 2, 0, 2, 1, 0, 0],
+        "tools": ["scient_compute_run", "scient_theme_set", "request_secret"],
+        "toolCalls": [3, 2, 1],
+        "toolFailures": [1, 1, 0],
+        "toolCancelled": [0, 0, 0],
+        "toolMs": [9000, 400, 30000],
+        "toolMaxMs": [6000, 300, 30000],
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.turn.summary:hostile",
+      "name": "mcp.turn.summary",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "provider": "codex",
+        "modelKey": "gpt-6",
+        "calls": 2,
+        "tools": ["scient_compute_run"],
+        "toolCalls": [1],
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.name_lookup.stuck:passthrough",
+      "name": "app.name_lookup.stuck",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "agentsSwitched": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.name_lookup.recovered:passthrough",
+      "name": "app.name_lookup.recovered",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "agentsSwitched": true,
+        "durationMs": 1260000,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.cpu.high:passthrough",
+      "name": "app.cpu.high",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "cpuPercent": 112,
+        "mainThreadPercent": 100,
+        "busyMinutes": 5,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "app.window.buttons_corrected:passthrough",
+      "name": "app.window.buttons_corrected",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
