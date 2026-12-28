@@ -3,13 +3,13 @@
   "channel": "stable",
   "source": {
     "repository": "ScientFactory/scient-desktop",
-    "revision": "b9c46a05d6827f40e0e764d18bca4c646d032c5f",
-    "reviewedAt": "2026-12-20"
+    "revision": "7eeb8ceb8884e8b1b52abf80d31afb156275afb5",
+    "reviewedAt": "2026-12-28"
   },
   "version": {
-    "label": "Scient v0.6.43",
-    "appliesTo": "Scient Desktop v0.6.43",
-    "stableReleaseTags": ["v0.6.43"]
+    "label": "Scient v0.6.45",
+    "appliesTo": "Scient Desktop v0.6.45",
+    "stableReleaseTags": ["v0.6.45"]
   },
   "corpusDefaults": {
     "product": "Scient Desktop",
@@ -39,7 +39,7 @@
       "summary": "Download the desktop or mobile app and start it for the first time.",
       "topic": "Get started",
       "sourcePath": "docs/user/install.md",
-      "sha256": "8c871dfa7cdec19a83768901a333c9adbcc77f6f63e46654787bc4820cd3da56"
+      "sha256": "14f20e692f7017b6ec0cce35df3cf61da37dba2647b2d6321271d56dc1400c52"
     },
     {
       "slug": "providers",
@@ -47,7 +47,7 @@
       "summary": "Connect an AI provider and manage its installation.",
       "topic": "Get started",
       "sourcePath": "docs/user/providers.md",
-      "sha256": "fbb02878fbc7b1cad89b18e459b8f82c9a2578e4cdd28044a0ddc474e875d489"
+      "sha256": "18eddab05659b89265faa5f73ef1b8dbfb2ff3a25fb9a088b472a80f9a67e1b7"
     },
     {
       "slug": "projects",
@@ -63,7 +63,7 @@
       "summary": "Attach files, quote spreadsheet cells, mention skills, queue prompts and fork a chat.",
       "topic": "Get started",
       "sourcePath": "docs/user/composer.md",
-      "sha256": "e26ad0a9fc93ab913233e63c22a1b84239e71522bbe790d709b2f2eb3aa969c2"
+      "sha256": "6ff60393d24c63d2612a538e393348826b55999f2a79cb38ce3cabf82d642a2a"
     },
     {
       "slug": "welcome-wizard",
@@ -71,7 +71,7 @@
       "summary": "Bring Claude Code or Codex conversations into Scient.",
       "topic": "Get started",
       "sourcePath": "docs/user/welcome-wizard.md",
-      "sha256": "9a50f7445133d8421a2736bb0abf189a38bc59428fc2675172a00689c541f7bc"
+      "sha256": "ed5b3a1ea1c40738dab26574030bf6768176dec0ccf5193186c6b68bc81563bd"
     },
     {
       "slug": "extensions",
@@ -79,7 +79,7 @@
       "summary": "Connect services, install plugins and choose Agent access or $name only.",
       "topic": "Work with agents",
       "sourcePath": "docs/user/extensions.md",
-      "sha256": "515bca7afdee9a5cd5692f56877d466d607312b968de8811aef0ede0ea99211f"
+      "sha256": "da8e2c4e7e5dbcec2eebfefa92ce215c028b2198e6abf2e574bfc9ddef966ff5"
     },
     {
       "slug": "permission-modes",
@@ -87,7 +87,7 @@
       "summary": "Choose what your agent may do.",
       "topic": "Work with agents",
       "sourcePath": "docs/user/permission-modes.md",
-      "sha256": "c23f9e360f0b95373c8b43151d4754a4a29d339c5bdbd63081d026e50df738d3"
+      "sha256": "543fd088882e5a8c32430e0e26bfe3afa2e95000bb3f6a9fabe43d9a071e8cdc"
     },
     {
       "slug": "project-settings",
@@ -95,7 +95,7 @@
       "summary": "Schedule a recurring task, use a gate script or webhook and manage project skills.",
       "topic": "Work with agents",
       "sourcePath": "docs/user/project-settings.md",
-      "sha256": "2714d6c46414d3da3233651d6f0a6e75bdc3af9088629cfaa10bcd82543c7a51"
+      "sha256": "ae1f6c4a17f25e1b80736d90b46faf377037909af42dca9f62ac8690017b3e5a"
     },
     {
       "slug": "workflows",
@@ -127,7 +127,7 @@
       "summary": "Give ChatGPT or another MCP client access to Scient tools.",
       "topic": "Work with agents",
       "sourcePath": "docs/user/outside-agents.md",
-      "sha256": "0aa61beaa4ad02474e392d7d1a0b62d36605eef059f05fd3f70ec2c2b421f950"
+      "sha256": "f02646f60ec960c9a211a2f927a8dbba9fb6131b95b64d3dab22c98e59fe928e"
     },
     {
       "slug": "tools",
@@ -135,7 +135,7 @@
       "summary": "Manage servers and disabled skills in environment settings.",
       "topic": "Work with agents",
       "sourcePath": "docs/user/tools.md",
-      "sha256": "785d1bfbe24ecc4184e3273692ec8821a2594926aad9b426fea295a5f6a3bc07",
+      "sha256": "5a85a82f2faf843bf11aae8dc46b9ba393cec537f6091c821fc217da7e6f08e2",
       "secondary": true
     },
     {
@@ -144,7 +144,7 @@
       "summary": "Set the writer for titles, commits and transcript cleanup.",
       "topic": "Work with agents",
       "sourcePath": "docs/user/text-generation.md",
-      "sha256": "2c3a010b1e9672750482f543c28975b3e7dd94fb89848e7e3b27aac536635892",
+      "sha256": "ba6c8d7529d594993e2717ffbc2c09ebf65612bf1751f7fb06059e819b5e51fe",
       "secondary": true
     },
     {
@@ -153,7 +153,7 @@
       "summary": "Check usage and limits.",
       "topic": "Work with agents",
       "sourcePath": "docs/user/usage.md",
-      "sha256": "b8495288361b81390f6324ccf0a2489cdc52bde9a079598a7afd76de064873bd",
+      "sha256": "9ca62a18d9515253aeb5f68071c66218f4a6cec4dfae12ee9c8d40ddbd7e8e77",
       "secondary": true
     },
     {
@@ -162,7 +162,7 @@
       "summary": "Find papers, import from Zotero and cite sources with a bibliography.",
       "topic": "Research and write",
       "sourcePath": "docs/user/sources.md",
-      "sha256": "beb5753401adfbe38d51a881c1a6a116106974e646b5d048e08b68612073382c"
+      "sha256": "35a80c5388631eaa63e54698b646fbeba4483c313e5d6b86d7362f7214c16e4f"
     },
     {
       "slug": "pdf-reader",
@@ -178,7 +178,7 @@
       "summary": "Edit documents, switch views and export your work.",
       "topic": "Research and write",
       "sourcePath": "docs/user/markdown.md",
-      "sha256": "144510003144b36f678c4837ed993d413f63dfc4b827e36f0287e5cfe33e4bb5"
+      "sha256": "4d0914621e77d82bc9f98fb6a3d22c99d8ed7988ce28d17ef2244080f8170f9a"
     },
     {
       "slug": "latex",
@@ -202,7 +202,7 @@
       "summary": "Read documents, inspect spreadsheets and preview project files.",
       "topic": "Research and write",
       "sourcePath": "docs/user/file-previews.md",
-      "sha256": "98d3ca37e000b3c35990531a623cb708177b50594440273b0951ec6063fbe2bd"
+      "sha256": "16599104beda426987f311700fed44c23dedada8ce69fc7f4043554f943801da"
     },
     {
       "slug": "podcasts",
@@ -218,7 +218,7 @@
       "summary": "Run Python, R, Julia or SQL in notebooks and the console. Review and share results.",
       "topic": "Run analyses and code",
       "sourcePath": "docs/user/scientific-computing.md",
-      "sha256": "31cb57dbae7c3014576c604d406ae00b5742620737040e69387d6b8a5fffb75c"
+      "sha256": "30e111593d755a7c8d1d98d301126d8a2e640d008e231b81b053cb49f6d19109"
     },
     {
       "slug": "matlab-run-file",
@@ -242,7 +242,7 @@
       "summary": "Review changes and manage pull requests.",
       "topic": "Run analyses and code",
       "sourcePath": "docs/user/source-control.md",
-      "sha256": "baa5ec75e425c311df89bf973d11b507cdfc9e38b2967d0a6ca5423ecbbdbd78"
+      "sha256": "31aa000cbab739c16841cc5ead0261742ceef993cac8ac2c27fcd88f23f014c1"
     },
     {
       "slug": "multi-repo-projects",
@@ -250,7 +250,7 @@
       "summary": "Use several Git repositories in one project.",
       "topic": "Run analyses and code",
       "sourcePath": "docs/user/multi-repo-projects.md",
-      "sha256": "1349cbee60765fdd4de61923272b5e72ee5cf447d1fe83f7db1d26e0fa07c875"
+      "sha256": "c8d8fe1463f63175392e953e7b294b392c02c727ef8683c87dee3029078366f4"
     },
     {
       "slug": "devices",
@@ -258,7 +258,7 @@
       "summary": "Work with phones, simulators and emulators.",
       "topic": "Run analyses and code",
       "sourcePath": "docs/user/devices.md",
-      "sha256": "41e83ab1e41b592b5b19e240d5a442b6194d0ecfd181b233747aa5205f0248db"
+      "sha256": "d158681c0ba3180d32950ba4a3f4d7d6c830bbe05ad9b2dfd9cea56f9bc13ce7"
     },
     {
       "slug": "custom-frontends",
@@ -275,7 +275,7 @@
       "summary": "Organize and find your conversations.",
       "topic": "Organize and share",
       "sourcePath": "docs/user/thread-sidebar.md",
-      "sha256": "046b88f144211631f54cba7a6518de32fb6b6b345c1626e18b5ffcf39955396a"
+      "sha256": "0e5a9d4131d67c7ddaa151644d53a8c2e53891158e601a79f3a979cb2d411b13"
     },
     {
       "slug": "scient-cloud",
@@ -291,7 +291,7 @@
       "summary": "Let guests follow a conversation and participate.",
       "topic": "Organize and share",
       "sourcePath": "docs/user/thread-rooms.md",
-      "sha256": "28c692bc758a435b2c5eb6a0232137f8821bc7b6c2334d08f41660a67a3dcb8b"
+      "sha256": "c23417253b32afc5ca49eb484fb88f696c3caa599f013843dc5eb8f48f2f1cbe"
     },
     {
       "slug": "export-conversations",
@@ -307,7 +307,7 @@
       "summary": "See which context travels with a portable handoff.",
       "topic": "Organize and share",
       "sourcePath": "docs/user/portable-handoffs.md",
-      "sha256": "ddd536325cecfc2e4cbffbd764759ef25481122f65a0bec3fc88a00d7e600aa3"
+      "sha256": "26c429efc84fd755a18af3941eeab2575be5407352cdc4e12c86f9c014f1efba"
     },
     {
       "slug": "multiple-windows",
@@ -315,7 +315,7 @@
       "summary": "Open more than one desktop window.",
       "topic": "Organize and share",
       "sourcePath": "docs/user/multiple-windows.md",
-      "sha256": "70e281c4aad8c8b3f977874e508a2bbc57aa0ed92a144f301b2b9ff993a1d193"
+      "sha256": "db68a19118a8b9e9ee787f2a9e1ab323c0a4387eccbcd96ce474b3c71b0231c7"
     },
     {
       "slug": "prompt-links",
@@ -341,7 +341,7 @@
       "summary": "Save sign-ins, manage API keys and choose which agents may use them.",
       "topic": "Accounts and browser",
       "sourcePath": "docs/user/accounts.md",
-      "sha256": "718a951e72a193d6e63ee576888d0d1d53dd1becd96d8ee81eafcdd2766e48b8"
+      "sha256": "f82010e3f8f80402583b80ba57a86a3f25c40e14ed1e95a5bd33e99aaba836a2"
     },
     {
       "slug": "browser-import",
@@ -416,7 +416,7 @@
       "summary": "Choose a speech model, control where audio goes and fix recognition problems.",
       "topic": "Voice and visual replies",
       "sourcePath": "docs/user/voice-input.md",
-      "sha256": "2a5c43b96f2d81f2154b0b11c66d8d296f69386a672a614eca74e2a6e8659aa6"
+      "sha256": "93a6ffaf83389f86b5ae50285711c8e31c9c80eaa0398d9f2abf0bf18ce75f06"
     },
     {
       "slug": "snap-shot",
@@ -432,7 +432,7 @@
       "summary": "View interactive HTML and apps from tools in chat.",
       "topic": "Voice and visual replies",
       "sourcePath": "docs/user/html-renders.md",
-      "sha256": "ca62b663f4255c9dcce12383365d4aba678e8628e26f3747c8170d37782cd452"
+      "sha256": "c1165ec4254c94c5a0b0c49df66a96d53470bd8e8aad39fd2a1c65750dfdaa22"
     },
     {
       "slug": "charts-in-chat",
@@ -480,7 +480,7 @@
       "summary": "Find and customize keyboard shortcuts.",
       "topic": "Personalize Scient",
       "sourcePath": "docs/user/keybindings.md",
-      "sha256": "65988b39dd83ec766857039d6bc01d8da329158a61b0dc8b1c8554c2a0994e53"
+      "sha256": "21b970673c6653b369590cbd35e9cd8e456b0dcf28859bca2b053fcae5f98ab5"
     },
     {
       "slug": "keyboard-focus",
@@ -520,7 +520,7 @@
       "summary": "Set up Scient Agent, sign in and choose a model.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-scient-agent.md",
-      "sha256": "0b2f6a10a1e86e5a22f10b25eebc6cfd87cf97962d7a139f6d734b36918d55d5"
+      "sha256": "57b45016c5498d20b5db21bd6474b18df2feeb650ffeb8458bc9fe93d58f048c"
     },
     {
       "slug": "providers-codex",
@@ -528,7 +528,7 @@
       "summary": "Connect and use Codex.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-codex.md",
-      "sha256": "51bc7628a2c4c7f114339f7e96beab07024517f6443164961f9dcefeb24a2e80"
+      "sha256": "2bdb65cd6bf7678cce8ab2dca14b83a41b66af0a6f0a9b7ca7c8f35585410d6b"
     },
     {
       "slug": "providers-claude",
@@ -536,7 +536,7 @@
       "summary": "Connect and use Claude Code.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-claude.md",
-      "sha256": "2a7b3fdf7b4063611e92612e9c8971f311e71862e81184c3ac3d9d7f4d7c2f76"
+      "sha256": "856d1c2331f6029efb12bbff3b4acf1693962ff391cf3a72edc736d646a893ed"
     },
     {
       "slug": "providers-antigravity",
@@ -544,7 +544,7 @@
       "summary": "Connect and use Antigravity.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-antigravity.md",
-      "sha256": "576c4097f68b8593a9cbaf7f9af977df43c3d1d01c84b317d606183573429edc"
+      "sha256": "79a918f01f6531c0868ae5363414747f8007f7c3a4495583e8b901b6d5680736"
     },
     {
       "slug": "providers-grok",
@@ -552,7 +552,7 @@
       "summary": "Connect and use Grok.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-grok.md",
-      "sha256": "995fe833bbd6743820e70d03a832bbe83f4cf421b59c33a5cfe9444222263690"
+      "sha256": "62b659f2269f6986bd702d4d91041d353f542340f72b8a3a4c8ed7c426a8fc50"
     },
     {
       "slug": "providers-droid",
@@ -560,7 +560,7 @@
       "summary": "Connect and use Droid.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-droid.md",
-      "sha256": "a8e8cb32cf4bf137f23c6009cc46bc600f77f49cfc73b1e4ee809b1d7bcdda5b"
+      "sha256": "e0046bacec8bd16609bb8d21b03628b0f8d184661f2e157c3a2a76ccb7b54e8f"
     },
     {
       "slug": "providers-cursor",
@@ -584,7 +584,7 @@
       "summary": "Install and manage agents from the ACP registry.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-acp.md",
-      "sha256": "38e99647b0acaf75d4bb12af4a1fcb64eff0772d0e7301720116bb14661eef20"
+      "sha256": "f98fd65b61bd9e0ca2a182962b6ef85b48bb46ff611c873d468b9196c74a85f4"
     },
     {
       "slug": "cursor",
@@ -600,7 +600,7 @@
       "summary": "Set up fx and its tools.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-fx.md",
-      "sha256": "ab7ec4f7c88b903cab2aaf8419558ed7b4f7abf27c288419dcdcfd9a2407921f"
+      "sha256": "471f80bd99bb82004c29ff6d4feccaa8840b87a81c8f7ef2c7520b6a93d1aa01"
     },
     {
       "slug": "providers-kiro",
@@ -608,7 +608,7 @@
       "summary": "Connect and use Kiro.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-kiro.md",
-      "sha256": "17ec8bf60ad86a9948727cecaeaff6acc210d828d8bad762cad7390caa967797"
+      "sha256": "3725bd7866206fb9279a620e8f5be234b6cf27a05510b734df56e86d97ecf6e3"
     },
     {
       "slug": "providers-muse",
@@ -616,7 +616,7 @@
       "summary": "Set up and use Muse Code.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-muse.md",
-      "sha256": "5a88f9604925e841f827d3b319aa45fdcaae0932cf2cb3f0341c3607db536268"
+      "sha256": "a0c93cd3947dc6a8717f90de88b5a6391cf8a81a37789496120b24b123181d9e"
     },
     {
       "slug": "providers-omp",
@@ -632,7 +632,7 @@
       "summary": "Set up Pi and troubleshoot its runtime.",
       "topic": "Provider guides",
       "sourcePath": "docs/user/providers-pi.md",
-      "sha256": "646da40720b7e24615b214a413e3c82d611511460c2c51c652df38fb8afd18b0"
+      "sha256": "586b3099ca35566d7d3a9907432b1b8f70006c560e32f6d7410b245f7c9c7779"
     },
     {
       "slug": "remote-access",
@@ -640,7 +640,7 @@
       "summary": "Connect to Scient on another machine.",
       "topic": "Connect and troubleshoot",
       "sourcePath": "docs/user/remote-access.md",
-      "sha256": "75c52904551957a8fbdc2518adcd98e2a743ccf5bf06ff0fba7acb0f603810ab"
+      "sha256": "42ef9961a499c4317ee0ace958c1984e60bf211dc5a0e4b3bd8da88ac67e458d"
     },
     {
       "slug": "scient-connect-troubleshooting",
@@ -648,7 +648,7 @@
       "summary": "Find and fix the part of a Scient Connect connection that failed.",
       "topic": "Connect and troubleshoot",
       "sourcePath": "docs/user/scient-connect-troubleshooting.md",
-      "sha256": "514a89a7a72bdb52fa27135d8d02ea442d8ad87e4767d2653ec5004b996deace"
+      "sha256": "aa49870b1f98120403b28a221b42bb7580fe3510ecb4801ba10af0dd546d4494"
     },
     {
       "slug": "background-service",
@@ -656,7 +656,7 @@
       "summary": "Manage Scient in the background.",
       "topic": "Connect and troubleshoot",
       "sourcePath": "docs/user/background-service.md",
-      "sha256": "02562fae137ef07c141e4ec002efd5cfe237e2a2cac166c99e22bcf17d05b727"
+      "sha256": "3fe8068dafb9792adbe9e7f2041cf0df9aa88b0e72dee77d46137c7e2aea01fe"
     },
     {
       "slug": "updating",
@@ -664,7 +664,7 @@
       "summary": "Update Scient and troubleshoot installation.",
       "topic": "Connect and troubleshoot",
       "sourcePath": "docs/user/updating.md",
-      "sha256": "24ba402f00abbdd2e0114a480a2f29ef5a08fecbab974d4c42f9e3dc23309614"
+      "sha256": "7c15c87de74aa8cd09987cd3fffd8cea782c34ed0478a767f014b52587eb1e12"
     },
     {
       "slug": "feedback",
@@ -697,7 +697,7 @@
       "summary": "Configure machine-wide defaults and restrictions using a managed policy.",
       "topic": "Connect and troubleshoot",
       "sourcePath": "docs/user/managed-policy.md",
-      "sha256": "0974491965e3ec7fdfbd1f0d9a076d983ebab96a934f562ab9b5539040a4703d",
+      "sha256": "27ba1fc1efa2c6462974845755c5c578c25e85b94fb6eed9ee2d56cbbfdecb12",
       "secondary": true
     },
     {
@@ -706,7 +706,7 @@
       "summary": "Review analytics collection and privacy choices.",
       "topic": "Connect and troubleshoot",
       "sourcePath": "docs/user/telemetry.md",
-      "sha256": "d11ca42bbcb34c7ee62012a41f48c1887ae8e09400692233ef712044f0382212",
+      "sha256": "5baf2fd39203437aeee277708576c9f7c6f3eb403cfcd3f238649907cd3c1ab3",
       "secondary": true
     },
     {
