@@ -1,5 +1,5 @@
 // FILE: [asset].ts
-// Purpose: Counts a download intent, then redirects to the matching official installer.
+// Purpose: Records a redirect request, then redirects to the matching official installer.
 // Layer: Cloudflare Pages Function
 
 import { findDownloadAsset, type DownloadAssetKey } from "../../../src/lib/download-assets";
@@ -8,7 +8,7 @@ import {
   DESKTOP_LATEST_RELEASE_PAGE_URL,
   isOfficialDesktopReleaseDownload,
 } from "../../../src/lib/release-source";
-import { cleanPath, queueSiteEvent } from "../../_lib/events";
+import { cleanPath, queueSiteEvent, type SiteEvent } from "../../_lib/events";
 import { cleanReferrerHost, visitSourceFrom, type VisitSource } from "../../_lib/visitSource";
 import {
   LatestReleaseResolutionError,
@@ -83,7 +83,11 @@ function redirectResponse(location: string): Response {
  * The site's download links carry the page they were clicked on and where the visit came from
  * (`page`, `referrer_host`, `landing_path` and the `utm_*` tags). Links from elsewhere have none.
  */
-function downloadOrigin(request: Request): { pagePath: string; source: VisitSource } {
+function downloadOrigin(request: Request): {
+  pagePath: string;
+  source: VisitSource;
+  requestKind: SiteEvent["requestKind"];
+} {
   const url = new URL(request.url);
   const source = visitSourceFrom((name) => url.searchParams.get(name), url.hostname);
   let linkingHost: string | null = null;
@@ -96,8 +100,28 @@ function downloadOrigin(request: Request): { pagePath: string; source: VisitSour
   } catch {
     /* optional */
   }
+  const page = cleanPath(url.searchParams.get("page"));
+  const purpose = [request.headers.get("Sec-Purpose"), request.headers.get("Purpose")].join(" ");
+  const activated = request.headers.get("Sec-Fetch-User") === "?1";
+  const sameSite = ["same-origin", "same-site"].includes(
+    request.headers.get("Sec-Fetch-Site") ?? "",
+  );
+  // A copied URL can carry the tab's fields. Require independent browser
+  // activation and same-site context for the strongest signal.
+  const requestKind = /\b(prefetch|prerender)\b/i.test(purpose)
+    ? "prefetch"
+    : activated && sameSite && page && source.landingPath
+      ? "site_activation"
+      : page && source.landingPath
+        ? "site_context"
+        : linkingHost
+          ? "external"
+          : activated
+            ? "navigation"
+            : "unknown";
   return {
-    pagePath: cleanPath(url.searchParams.get("page")) ?? "/download",
+    requestKind,
+    pagePath: page ?? "/download",
     source: { ...source, referrerHost: source.referrerHost ?? linkingHost },
   };
 }
@@ -108,7 +132,7 @@ async function handleDownload(
 ): Promise<Response> {
   const key = assetKeyFromContext(context);
   if (!key) return new Response("Not found", { status: 404 });
-  const { pagePath, source } = downloadOrigin(context.request);
+  const { pagePath, source, requestKind } = downloadOrigin(context.request);
 
   try {
     const { release, asset } = await resolveDownload(key, context);
@@ -117,6 +141,7 @@ async function handleDownload(
       queueSiteEvent(context, {
         eventName: "download_clicked",
         pagePath,
+        requestKind,
         ...source,
         assetKey: key,
         releaseTag: release.tag_name,
@@ -136,6 +161,7 @@ async function handleDownload(
       queueSiteEvent(context, {
         eventName: "download_failed",
         pagePath,
+        requestKind,
         ...source,
         assetKey: key,
         failureStage: failure.stage,

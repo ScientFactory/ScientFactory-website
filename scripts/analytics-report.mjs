@@ -139,11 +139,27 @@ export const analyticsReportQuery = `
   UNION ALL
 
   SELECT
+    '30_day_download_request_evidence' AS report_section,
+    CASE WHEN json_extract(properties_json, '$.request_kind')
+      IN ('site_activation','site_context','prefetch','navigation','external','unknown')
+      THEN json_extract(properties_json, '$.request_kind')
+      WHEN json_extract(properties_json, '$.landing_path') IS NOT NULL THEN 'legacy_page_context'
+      ELSE 'legacy_unclassified' END AS item,
+    COUNT(*) AS event_count,
+    MAX(occurred_at) AS latest_event
+  FROM analytics_events
+  WHERE source = 'website' AND event_name = 'download_clicked'
+    AND julianday(occurred_at) >= julianday('now', '-30 days')
+  GROUP BY item
+
+  UNION ALL
+
+  SELECT
     '30_day_download_source' AS report_section,
     COALESCE(
       json_extract(properties_json, '$.utm_source'),
       json_extract(properties_json, '$.referrer_host'),
-      'direct or unknown'
+      CASE WHEN json_extract(properties_json, '$.landing_path') IS NULL THEN 'no source or landing' ELSE 'direct or unknown' END
     ) AS item,
     COUNT(*) AS event_count,
     MAX(occurred_at) AS latest_event

@@ -108,8 +108,9 @@ it("reports where downloads came from and GitHub's totals without identifiers", 
     expect(section("30_day_download_source")).toEqual({
       "google.com": 1,
       newsletter: 1,
-      "direct or unknown": 1,
+      "no source or landing": 1,
     });
+    expect(section("30_day_download_request_evidence")).toEqual({ legacy_unclassified: 3 });
     expect(section("30_day_download_campaign")).toEqual({ "newsletter / email / launch": 1 });
     expect(section("30_day_download_place")).toEqual({ "US / Boston": 1, "IL / Tel Aviv": 1 });
     expect(section("30_day_download_network")).toEqual({ "Harvard University": 1, Bezeq: 1 });

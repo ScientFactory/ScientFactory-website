@@ -132,7 +132,9 @@ Cloudflare D1 stores four website event types:
 
 Before a visitor chooses analytics, and after choosing **Essential only**, every event receives a new event-specific identifier. Those counts represent events rather than unique people. After explicit **Allow analytics** consent, the site sets a random first-party visitor identifier and creates a session identifier so visits, downloads, sessions, and return behavior can be measured. The identity is not derived from an IP address, browser fingerprint, email address, advertising identifier, referrer, or third-party account. `download_failed` is limited to a failure in ScientFactory's redirect service; the website cannot observe a transfer failure after GitHub begins serving an installer.
 
-Each visit also records where it came from: the referring site's host (never its full address) and the link's `utm_source`, `utm_medium` and `utm_campaign` tags. The browser keeps them for the tab and sends them once on the visit's first page view, and the site's download links carry them with the page the download was clicked on. A download link on another site is credited to that site's host. Values that look like an address or an email are dropped.
+Each visit also records where it came from: the referring site's host (never its full address) and the link's `utm_source`, `utm_medium` and `utm_campaign` tags. The browser keeps them in the tab for 30 minutes between page views (longer when following an internal link) and sends them on the first page view of each visit, and the site's download links carry them with the page the download was clicked on. A download link on another site is credited to that site's host. Values that look like an address or an email are dropped.
+
+The historical event name `download_clicked` counts successful installer redirects, including automated requests. It cannot measure completed transfers. Both redirect outcomes carry `request_kind`. Prefetch headers take precedence. A `site_activation` needs a browser activation header, a same-site request, a page and a landing path. A `site_context` has both paths but lacks that corroboration. Other requests record an external referrer, an activated navigation or unknown. Browsers without activation headers may still report page context. The labels are evidence only. They store no raw headers and HEAD probes do not count.
 
 Downloads made directly from GitHub never reach this site. Once a day the events Worker saves GitHub's running total for each release file in `github_release_downloads`. GitHub counts every fetch: Mac `.dmg` files are installs only and Mac updates fetch the `.zip`, but Windows `.exe` and Linux `.AppImage` totals also include updates that fell back to GitHub from the update mirror. A token in the optional `GITHUB_TOKEN` Worker secret only raises GitHub's rate limit.
 
@@ -325,7 +327,13 @@ country dimensions count distinct installation/day/IP network observations, not
 people. Aggregate totals survive individual deletion; temporary membership rows
 do not. The raw observations and email/device association views support analysis;
 `analytics_download_installation_candidates` explicitly labels same-IP/time matches
-as tentative and never merges identities. Shared accounts, networks and computers
+as tentative and never merges identities. Migration 0012 requires both the first
+recorded desktop session and the first observed upload from that address within
+24 hours of a redirect. It rejects conflicting platform or version evidence,
+prefetches, later network changes and previously seen installations. A first-seen
+clock rounded to the request hour is allowed. The session clock decides order.
+Apply this migration before using the new view columns. It recomputes candidates
+on read and does not rewrite historical events. Shared accounts, networks and computers
 must not be presented as proof of one human.
 
 Provider capability and desktop behavior are documented in the dependent desktop
