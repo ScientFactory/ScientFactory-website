@@ -3012,6 +3012,100 @@
       }
     },
     {
+      "case": "work.observed:dictation-admission",
+      "name": "work.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "signal": "dictation",
+        "step": "accepted",
+        "engineClass": "local-whisper",
+        "languageGroup": "he",
+        "correction": "disabled",
+        "edit": "minor",
+        "clientOs": "Windows",
+        "route": "linked",
+        "elapsedMs": 680,
+        "clips": 2,
+        "mixedTyping": true,
+        "autoSend": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "work.observed:delivery-checkpoint",
+      "name": "work.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "signal": "checkpoint",
+        "completed": 21,
+        "failed": 1,
+        "interrupted": 0,
+        "cancelled": 3,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "work.observed:speech-speed",
+      "name": "work.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "signal": "speech",
+        "step": "inference",
+        "backend": "cpu",
+        "modelSize": "large",
+        "queueMs": 125,
+        "loadMs": 830,
+        "inferenceMs": 3456,
+        "fallback": true,
+        "cold": true,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "work.observed:machine-load",
+      "name": "work.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "signal": "machine",
+        "step": "stall",
+        "memoryTier": "le16",
+        "cores": "le8",
+        "available": "low",
+        "load": "busy",
+        "lagMs": 6010,
+        "diskMs": 64,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "work.observed:responsive",
+      "name": "work.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "signal": "experience",
+        "step": "switch_ready",
+        "clientOs": "macOS",
+        "route": "local",
+        "elapsedMs": 370,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
       "case": "work.observed:severe-stall",
       "name": "work.observed",
       "privacyLevel": "product",
@@ -3846,6 +3940,9 @@
         "architecture": "x64",
         "uiReadyBucket": "30-60s",
         "backendReadyBucket": "30-60s",
+        "shellBucket": "2-4s",
+        "backendWaitBucket": "30-60s",
+        "restoreBucket": "8-15s",
         "windowShownBucket": "30-60s",
         "projectRestored": false,
         "appVersion": "0.6.8",

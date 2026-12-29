@@ -174,7 +174,50 @@ it.skipIf(!desktopRoot)(
         observedBy: "server",
       });
       runtime.record("work.observed", {
+        signal: "dictation",
+        step: "accepted",
+        edit: "minor",
+        clientOs: "Windows",
+        engineClass: "local-whisper",
+        clips: 2,
+        mixedTyping: true,
+        transcript: "PRIVATE-DETAIL",
+        audioBase64: "PRIVATE-DETAIL",
+        deviceName: "PRIVATE-DETAIL",
+      });
+      runtime.record("work.observed", {
+        signal: "experience",
+        step: "switch_ready",
+        elapsedMs: 410,
+        route: "linked",
+      });
+      runtime.record("work.observed", {
+        signal: "checkpoint",
+        completed: 1,
+        cancelled: 0,
+        failed: 0,
+        interrupted: 0,
+      });
+      runtime.record("work.observed", {
+        signal: "speech",
+        step: "inference",
+        backend: "cpu",
+        modelSize: "medium",
+        loadMs: 94,
+        inferenceMs: 820,
+        modelId: "PRIVATE-MODEL",
+      });
+      runtime.record("work.observed", {
+        signal: "machine",
+        step: "sample",
+        memoryTier: "le16",
+        load: "busy",
+        available: "low",
+        machineName: "PRIVATE-DEVICE",
+      });
+      runtime.record("work.observed", {
         signal: "terminal",
+        localOrdinal: 1,
         runRef: "0123456789abcdef",
         workOrigin: "direct",
         result: "completed",
@@ -206,7 +249,7 @@ it.skipIf(!desktopRoot)(
         failures: 1,
         recoveredFailures: 1,
       });
-      expect(await runtime.flush()).toBe(32);
+      expect(await runtime.flush()).toBe(37);
       // The current runtime records one delivery diagnostic after a successful upload.
       expect(await runtime.flush()).toBe(1);
       expect(
@@ -215,7 +258,7 @@ it.skipIf(!desktopRoot)(
           .get()!.n,
       ).toBe(1);
       expect(await runtime.pendingCount()).toBe(0);
-      expect(store.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(33);
+      expect(store.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(38);
       for (const upload of uploads) expect(upload.body).not.toContain("PRIVATE");
       expect(
         JSON.parse(
@@ -268,11 +311,50 @@ it.skipIf(!desktopRoot)(
       const work = stored.batch
         .filter((row) => row.event === "work.observed")
         .map((row) => row.properties);
-      expect(work).toHaveLength(3);
+      expect(work).toHaveLength(8);
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "checkpoint",
+          completed: 1,
+          cancelled: 0,
+        }),
+      );
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "speech",
+          backend: "cpu",
+          inferenceMs: 820,
+        }),
+      );
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "machine",
+          memoryTier: "le16",
+          available: "low",
+        }),
+      );
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "dictation",
+          step: "accepted",
+          edit: "minor",
+          clips: 2,
+          clientOs: "Windows",
+        }),
+      );
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "experience",
+          step: "switch_ready",
+          route: "linked",
+          elapsedMs: 410,
+        }),
+      );
       expect(work).toEqual(
         expect.arrayContaining([
           expect.objectContaining({
             signal: "terminal",
+            localOrdinal: 1,
             runRef: "0123456789abcdef",
             pending: 1,
             firstProgressMs: 575,
