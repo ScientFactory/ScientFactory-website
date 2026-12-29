@@ -20,6 +20,14 @@ export interface SiteEvent extends VisitSource {
   readonly eventName: SiteEventName;
   readonly pagePath?: string | null;
   readonly assetKey?: string | null;
+  /** Bounded request evidence. No raw headers or browser identifiers. */
+  readonly requestKind?:
+    | "prefetch"
+    | "site_activation"
+    | "site_context"
+    | "navigation"
+    | "external"
+    | "unknown";
   readonly releaseTag?: string | null;
   readonly assetName?: string | null;
   readonly destinationHost?: string | null;
@@ -116,6 +124,7 @@ export async function insertSiteEvent(
     Object.entries({
       page_path: cleanPath(event.pagePath),
       asset_key: limited(event.assetKey, 64),
+      request_kind: event.requestKind ?? null,
       release_tag: limited(event.releaseTag, 80),
       asset_name: limited(event.assetName, 255),
       destination_host: limited(event.destinationHost, 253),

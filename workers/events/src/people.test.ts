@@ -219,6 +219,14 @@ it("records website network only when enabled and exposes tentative download can
   await insertSiteEvent(f.database, { eventName: "download_clicked" }, request, true);
   await f.send("provider.turn.sent", {});
   expect(
+    f.sqlite.prepare("SELECT * FROM analytics_download_installation_candidates").get(),
+  ).toBeUndefined();
+  await f.send("app.session.started", {
+    platform: "macos",
+    appVersion: "0.6.8",
+    buildChannel: "stable",
+  });
+  expect(
     f.sqlite.prepare("SELECT evidence FROM analytics_download_installation_candidates").get(),
   ).toMatchObject({ evidence: "shared_ip_within_24h" });
 });

@@ -117,6 +117,7 @@ describe("tracked download redirect", () => {
       JSON.stringify({
         page_path: "/download",
         asset_key: "macArm64",
+        request_kind: "unknown",
         release_tag: "v0.5.7",
         asset_name: "Scient-0.5.7-arm64.dmg",
         destination_host: "github.com",
@@ -144,6 +145,7 @@ describe("tracked download redirect", () => {
     await flushWaitUntil(context);
     const click = db.bind.mock.calls.find((call) => call[1] === "download_clicked");
     expect(JSON.parse(String(click?.[5]))).toMatchObject({
+      request_kind: "site_context",
       page_path: "/docs/install",
       referrer_host: "news.ycombinator.com",
       utm_source: "hn",
@@ -166,8 +168,39 @@ describe("tracked download redirect", () => {
     const click = db.bind.mock.calls.find((call) => call[1] === "download_clicked");
     expect(JSON.parse(String(click?.[5]))).toMatchObject({
       page_path: "/download",
+      request_kind: "external",
       referrer_host: "reddit.com",
     });
+  });
+
+  it.each([
+    ["?page=/docs&landing_path=/", "same-origin", "", "site_activation"],
+    ["?page=/docs&landing_path=/", "cross-site", "", "site_context"],
+    ["?page=/docs&landing_path=/", "same-origin", "prefetch;prerender", "prefetch"],
+    ["", "none", "", "navigation"],
+  ])("classifies %s %s %s without retaining fetch headers", async (query, site, purpose, kind) => {
+    const db = createDatabase();
+    const context = createContext("macArm64", db.database);
+    (context as { request: Request }).request = new Request(
+      "https://scientfactory.com/api/download/macArm64" + query,
+      {
+        headers: {
+          "Sec-Fetch-User": "?1",
+          "Sec-Fetch-Site": site,
+          "Sec-Purpose": purpose,
+          "User-Agent": "private-agent",
+        },
+      },
+    );
+    vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(handoffResponse()));
+    const response = await onRequestGet(context);
+    await flushWaitUntil(context);
+    expect(response.status).toBe(302);
+    const properties = String(
+      db.bind.mock.calls.find((call) => call[1] === "download_clicked")?.[5],
+    );
+    expect(JSON.parse(properties)).toMatchObject({ request_kind: kind });
+    expect(properties).not.toMatch(/private-agent|Sec-Fetch|same-origin|cross-site|prerender/);
   });
 
   it("does not let a database failure block a valid redirect", async () => {
@@ -203,6 +236,7 @@ describe("tracked download redirect", () => {
     expect(JSON.parse(String(failure?.[5]))).toEqual({
       page_path: "/download",
       asset_key: "macArm64",
+      request_kind: "unknown",
       failure_stage: "release_fetch",
       failure_reason: "upstream_unavailable",
       upstream_status: 429,
