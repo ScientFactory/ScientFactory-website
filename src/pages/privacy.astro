@@ -6,174 +6,226 @@ import Layout from "../layouts/Layout.astro";
 <Layout
   theme="light"
   title="Privacy — ScientFactory"
-  description="How ScientFactory handles website, Desktop analytics, phone app and Scient Connect information."
+  description="What Scient measures, what stays out of analytics and how you can manage your data."
 >
   <Prose
     eyebrow="Last updated 29 December 2026"
-    title="Privacy, plainly stated."
-    intro="This notice covers the ScientFactory website, analytics in Scient Desktop, the Scient phone app and the optional Scient Connect service."
+    title="Privacy."
+    intro="Scient Desktop analytics never include your prompts, conversations, file contents, voice recordings or transcripts."
   >
-    <section class="content-section" aria-labelledby="privacy-analytics">
-      <p class="content-section__label">Website analytics</p>
-      <div class="content-section__body">
-        <h2 id="privacy-analytics">Website analytics</h2>
-        <p>
-          We collect website usage, device and network information to understand how people find and
-          start using Scient, measure downloads and improve the service.
-        </p>
-        <p>
-          Optional analytics cookies help us recognize returning visits. You can change your choice
-          through <strong>Cookie settings</strong> in the footer. Event counts and network
-          information are still recorded without these cookies.
-        </p>
-        <p>
-          We do not use advertising trackers, cross-site tracking or session recording on this
-          website.
-        </p>
-      </div>
-    </section>
-
     <section class="content-section" aria-labelledby="privacy-app">
       <p class="content-section__label">Scient Desktop</p>
       <div class="content-section__body">
-        <h2 id="privacy-app">Scient Desktop</h2>
+        <h2 id="privacy-app">What we measure</h2>
+        <h3>App use and performance</h3>
         <p>
-          Scient collects usage, reliability, account, device and network information to understand
-          how people use the app and improve it. This includes which features, agents and models are
-          used, whether they work as expected, and the name of each site a page loads from in
-          Scient's built-in browser, such as accounts.google.com, never the rest of the address.
+          To improve Scient, we track which features, agents and models people use, how quickly the
+          app responds and where errors occur.
+        </p>
+        <h3>Accounts and devices</h3>
+        <p>
+          We may link usage to your sign-in email and your provider's plan. This includes the names
+          of sites you visit in Scient's browser, but never the rest of the address. Our team may
+          use AI tools to review this information.
         </p>
         <p>
-          Where available, account information includes provider sign-in emails and reported plans.
-          We may review site names and other usage per person, linked to your sign-in email,
-          including with AI tools, to improve Scient. Device and network information helps us
-          associate installations and understand where the app is used. You may also optionally tell
-          us about your work, field and role, or skip these questions.
+          We use device and network data to recognize installations and estimate location. Questions
+          about your work, field and role are optional.
+        </p>
+        <h3>Connected AI services</h3>
+        <p>
+          When you use an AI service, it receives your request and the context it needs to respond.
+          Its own privacy policy applies.
+        </p>
+        <details>
+          <summary>How we measure dictation and performance</summary>
+          <p>
+            For dictation, we measure things like processing time, audio quality warnings and how
+            much text you edit. Voice analytics exclude your personal vocabulary and individual
+            keystrokes.
+          </p>
+          <p>
+            Performance data includes device capabilities, resource use, errors and connection
+            interruptions. Desktop analytics also exclude research results, passwords, API keys and
+            access tokens.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="privacy-analytics">
+      <p class="content-section__label">Website</p>
+      <div class="content-section__body">
+        <h2 id="privacy-analytics">Visits and cookies</h2>
+        <p>
+          We use website activity, device and network information to understand how people find and
+          download Scient. We don't use advertising trackers, cross-site tracking or session
+          recording.
         </p>
         <p>
-          Desktop performance data includes processor and memory ranges, memory and CPU use,
-          database size, connection interruptions and how long actions take. For voice dictation, we
-          measure recording length ranges, audio level warnings, language setting, engine and model
-          size category, errors, how much dictated text is edited and whether Scient accepts or
-          queues a message. Voice analytics exclude recordings, transcripts, personal vocabulary and
-          individual keystrokes.
+          Optional analytics cookies help us recognize return visits. You can change your choice in{" "}
+          <strong>Cookie settings</strong> in the footer. We still count events and record network
+          information without these cookies.
         </p>
-        <p>
-          Our analytics do not collect your prompts, conversations, files, research results,
-          passwords, API keys or access tokens. Connected AI services receive the requests and
-          supporting context needed to provide their services under their own terms and privacy
-          policies.
-        </p>
+        <details id="privacy-hosting">
+          <summary>Hosting and downloads</summary>
+          <p>
+            Cloudflare delivers the website and may process request information to operate, secure
+            and troubleshoot it. ScientFactory or GitHub serves installers. GitHub's own privacy
+            terms apply when it serves your download.
+          </p>
+          <p>
+            We record download clicks and errors when redirecting you to the installer. We can't see
+            if a transfer fails after it starts.
+          </p>
+        </details>
       </div>
     </section>
 
     <section class="content-section" aria-labelledby="privacy-connect">
       <p class="content-section__label">Scient Connect</p>
       <div class="content-section__body">
-        <h2 id="privacy-connect">Reach your own computers, only if you turn it on.</h2>
+        <h2 id="privacy-connect">Linking your computers</h2>
         <p>
-          Scient Connect is optional and off until you sign in. To link your computers, we keep your
-          account and the name and address of each computer you link. Your conversations and files
-          travel encrypted between your devices through Cloudflare; we don't see or store them. We
-          keep short technical logs for 30 days to fix problems.
+          Scient Connect is optional and off until you sign in. Your conversations and files travel
+          encrypted between your devices through Cloudflare. We don't see or store them.
         </p>
-        <p>We use Clerk for sign-in, and Cloudflare, PlanetScale and Axiom to run the service.</p>
+        <p>
+          We keep your account and each linked computer's name and address. We keep technical logs
+          for 30 days to fix problems.
+        </p>
+        <details>
+          <summary>Services that run Scient Connect</summary>
+          <p>We use Clerk for sign-in, and Cloudflare, PlanetScale and Axiom to run the service.</p>
+        </details>
       </div>
     </section>
 
     <section class="content-section" aria-labelledby="privacy-phone">
-      <p class="content-section__label">Scient phone app</p>
+      <p class="content-section__label">Phone app</p>
       <div class="content-section__body">
-        <h2 id="privacy-phone">Scient phone app</h2>
+        <h2 id="privacy-phone">Using Scient on your phone</h2>
         <p>
-          You can pair the phone app directly with your computer, or sign in to use Scient Connect.
-          When you sign in, we receive your account email and user ID through Clerk.
+          Pair your phone directly with your computer or sign in to Scient Connect. When you sign
+          in, Clerk sends us your account email and user ID. The phone app has no advertising or
+          analytics trackers.
         </p>
         <p>
-          To deliver notifications, Live Activities and widgets, we keep a random ID for your phone,
-          its name, its operating system and app version, its notification tokens, and the project
-          and conversation titles and short status lines those notifications show. Apple and Google
-          carry the notifications. The latest status shown on your phone is kept until a newer one
-          replaces it or you remove the phone or your account; notification delivery records are
-          kept for 7 days.
+          We don't store your conversations or files. Scient Connect encrypts them in transit. For a
+          direct connection, use HTTPS or an encrypted private network such as a tailnet. A plain{" "}
+          <code>http://</code> address on a local network is unencrypted.
         </p>
-        <p>
-          The app sends error reports (error message, stack trace, app version, device model and
-          operating system) and startup timings with a random ID that isn't tied to your account;
-          you can turn them off in the app's Diagnostics settings. Requests to Scient Connect are
-          also traced, and those traces are linked to your account. Diagnostics and logs are kept
-          for 30 days. The app has no advertising or analytics trackers.
-        </p>
-        <p>
-          Your conversations and files travel between the phone and your own computers, and we don't
-          store them. Through Scient Connect they are encrypted. A direct connection is encrypted
-          when your computer's address uses HTTPS or a private network such as a tailnet; a plain{" "}
-          <code>http://</code> address on a local network is not encrypted.
-        </p>
-        <p>
-          Voice dictation runs on the phone, or on your own computer with the speech service you
-          choose there. On Android, Google's on-device speech component (ML Kit) sends Google device
-          and app information, identifiers and diagnostics under Google's terms.
-        </p>
-        <p>
-          Deleting your account in the app removes your account, linked computers, phone
-          registrations and notification records right away.{" "}
-          <a href="/support/#support-delete">What account deletion removes</a>.
-        </p>
+        <details>
+          <summary>Notifications, Live Activities and widgets</summary>
+          <p>
+            We keep your phone's name, a random ID, the operating system and app version,
+            notification tokens, and the project titles, conversation titles and short status
+            messages shown on your phone. Apple and Google deliver notifications.
+          </p>
+          <p>
+            We keep the latest status until it changes or you remove the phone or account. We keep
+            delivery records for 7 days.
+          </p>
+        </details>
+        <details>
+          <summary>Diagnostics and how to turn them off</summary>
+          <p>
+            You can turn off error reports and startup timings in the app's{" "}
+            <strong>Diagnostics</strong>
+            settings. These reports use a random ID separate from your account. They can include the
+            error message, stack trace, app version, device model and operating system.
+          </p>
+          <p>
+            We also trace requests to Scient Connect and link those traces to your account. We keep
+            diagnostics and logs for 30 days.
+          </p>
+        </details>
+        <details>
+          <summary>Voice dictation on your phone</summary>
+          <p>
+            Dictation runs on your phone or on your computer using the speech service you choose. On
+            Android, Google's on-device speech component (ML Kit) sends Google device and app
+            information, identifiers and diagnostics under Google's terms.
+          </p>
+        </details>
       </div>
     </section>
 
     <section class="content-section" aria-labelledby="privacy-storage">
-      <p class="content-section__label">Storage and retention</p>
+      <p class="content-section__label">Storage</p>
       <div class="content-section__body">
-        <h2 id="privacy-storage">Storage and retention</h2>
+        <h2 id="privacy-storage">How long we keep data</h2>
         <p>
-          Website and Desktop analytics are stored in ScientFactory's Cloudflare database. Until 17
-          November 2026, ordinary usage information was also copied to our EU-hosted PostHog
-          project; we no longer send it there.
+          We store website and Desktop analytics in Cloudflare. We keep detailed usage records while
+          an installation is active and for two years after its last activity. Desktop diagnostics
+          and failure records expire after 60 days.
         </p>
         <p>
-          Detailed installation usage is retained while the installation remains active and for two
-          years after its last activity. Diagnostic and failure records expire after 60 days.
-          Aggregate totals without personal identifiers may be retained indefinitely.
+          When we verify a request to delete an installation's data, we remove its detailed records.
+          We may keep a minimal record to prevent deleted data from returning. We may keep totals
+          without personal identifiers indefinitely.
         </p>
-        <p>
-          Verified installation-deletion requests remove that installation's detailed records.
-          Aggregate totals and a minimal record needed to prevent deleted data from being recreated
-          may remain.
-        </p>
-      </div>
-    </section>
-
-    <section class="content-section" aria-labelledby="privacy-hosting">
-      <p class="content-section__label">Hosting and downloads</p>
-      <div class="content-section__body">
-        <h2 id="privacy-hosting">Hosting and downloads</h2>
-        <p>
-          Cloudflare delivers the website and may process standard request information to operate,
-          secure and troubleshoot the service.
-        </p>
-        <p>
-          Installers are served by ScientFactory or by GitHub under its own privacy terms. Our
-          website records download clicks and failures in its redirect service; it cannot observe a
-          later transfer failure after the download starts.
-        </p>
+        <details>
+          <summary>Past use of PostHog</summary>
+          <p>
+            Until 17 November 2026, we also copied ordinary usage data to our EU-hosted PostHog
+            project. We no longer send data there.
+          </p>
+        </details>
       </div>
     </section>
 
     <section class="content-section" aria-labelledby="privacy-contact">
       <p class="content-section__label">Contact</p>
       <div class="content-section__body">
-        <h2 id="privacy-contact">Contact</h2>
+        <h2 id="privacy-contact">Questions and account deletion</h2>
+        <p>
+          For privacy questions or to request account deletion, email{" "}
+          <a href="mailto:support@scientfactory.com">support@scientfactory.com</a>.
+        </p>
+        <p>
+          You can also delete your account in the phone app. This immediately removes your account,
+          linked computers, phone registrations and notification records.{" "}
+          <a href="/support/#support-delete">What account deletion removes</a>.
+        </p>
         <p>
           ScientFactory and Scient are operated by GENORE PREV LTD, an Israeli company (company
           number 516936846).
-        </p>
-        <p>
-          For questions about your data, or to ask us to delete your Scient account, email{" "}
-          <a href="mailto:support@scientfactory.com">support@scientfactory.com</a>.
         </p>
       </div>
     </section>
   </Prose>
 </Layout>
+
+<style>
+  h3,
+  summary {
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.35rem;
+  }
+
+  details {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    cursor: pointer;
+    padding: 1rem 0;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  details[open]:last-child p:last-child {
+    margin-bottom: 0;
+  }
+</style>
