@@ -26,10 +26,15 @@ function source(page: URL, referrer: string): VisitSource {
   return { ...result, landing_path: page.pathname };
 }
 
-function readVisit(page: URL, now: number): VisitSource | undefined {
+function readVisit(page: URL, now: number, referrer: string): VisitSource | undefined {
   try {
     const stored = JSON.parse(sessionStorage.getItem(key) ?? "null");
-    if (!stored || !Number.isFinite(stored.at) || stored.at > now || now - stored.at >= maxIdle)
+    if (!stored || !Number.isFinite(stored.at) || stored.at > now) return;
+    // An internal navigation after a long read continues the original visit.
+    if (
+      now - stored.at >= maxIdle &&
+      (!referrer || site(new URL(referrer).hostname) !== site(page.hostname))
+    )
       return;
     const { landing_path, referrer_host } = stored.visit;
     if (typeof landing_path !== "string" || !landing_path.startsWith("/")) return;
@@ -51,7 +56,7 @@ export function visitForPage(
   navigation: string | undefined,
   now = Date.now(),
 ) {
-  const earlier = readVisit(page, now);
+  const earlier = readVisit(page, now, referrer);
   const arrival = source(page, referrer);
   const repeated = navigation === "reload" || navigation === "back_forward";
   const isLandingPage =

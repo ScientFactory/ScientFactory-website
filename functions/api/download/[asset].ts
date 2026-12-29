@@ -114,10 +114,10 @@ function downloadOrigin(request: Request): {
       ? "site_activation"
       : page && source.landingPath
         ? "site_context"
-        : activated
-          ? "navigation"
-          : linkingHost
-            ? "external"
+        : linkingHost
+          ? "external"
+          : activated
+            ? "navigation"
             : "unknown";
   return {
     requestKind,

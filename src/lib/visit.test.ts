@@ -56,3 +56,9 @@ it("works without storage and ignores invalid labels", () => {
     ).visit,
   ).toEqual({ landing_path: "/docs/" });
 });
+
+it("keeps the original source across an internal navigation after a long read", () => {
+  const first = visitForPage(docs, "https://reddit.com/", "navigate", 1);
+  const next = visitForPage(new URL("/", docs), docs.href, "navigate", 31 * 60 * 1000);
+  expect(next).toEqual({ ...first, isLandingPage: false });
+});

@@ -159,7 +159,12 @@ describe("tracked download redirect", () => {
     const context = createContext("macArm64", db.database);
     (context as { request: Request }).request = new Request(
       "https://scientfactory.com/api/download/macArm64",
-      { headers: { Referer: "https://www.reddit.com/r/science/comments/abc" } },
+      {
+        headers: {
+          Referer: "https://www.reddit.com/r/science/comments/abc",
+          "Sec-Fetch-User": "?1",
+        },
+      },
     );
     vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(handoffResponse()));
 
