@@ -53,15 +53,15 @@ it.skipIf(!desktopRoot)(
     const address = server.address();
     if (!address || typeof address === "string") throw new Error("No fixture port");
     const endpoint = `http://127.0.0.1:${address.port}/v1/events`;
-    const runtime = createAnalyticsRuntime({
+    const options = {
       enabled: true,
-      consent: "product",
       outboxPath: join(fixture, "outbox.sqlite"),
       endpoint,
       workerUrl: pathToFileURL(join(root, "apps/server/dist/analytics-worker.mjs")),
       appVersion: "0.6.8",
       buildChannel: "development",
-    });
+    };
+    const runtime = createAnalyticsRuntime(options);
     const originalFetch = globalThis.fetch;
     try {
       runtime.record("provider.turn.sent", {
@@ -135,6 +135,8 @@ it.skipIf(!desktopRoot)(
         callerProvider: "codex",
         targetProvider: "claudeAgent",
         durationSeconds: 90,
+        parentRef: "0123456789abcdef",
+        taskRef: "1234567890abcdef",
       });
       for (const outcome of ["started", "completed", "failed"] as const) {
         runtime.record(`scient.operation.${outcome}`, {
@@ -171,10 +173,93 @@ it.skipIf(!desktopRoot)(
         ownerId: "b".repeat(64),
         observedBy: "server",
       });
-      expect(await runtime.flush()).toBe(28);
+      runtime.record("work.observed", {
+        signal: "dictation",
+        step: "accepted",
+        edit: "minor",
+        clientOs: "Windows",
+        engineClass: "local-whisper",
+        clips: 2,
+        mixedTyping: true,
+        transcript: "PRIVATE-DETAIL",
+        audioBase64: "PRIVATE-DETAIL",
+        deviceName: "PRIVATE-DETAIL",
+      });
+      runtime.record("work.observed", {
+        signal: "experience",
+        step: "switch_ready",
+        elapsedMs: 410,
+        route: "linked",
+      });
+      runtime.record("work.observed", {
+        signal: "checkpoint",
+        completed: 1,
+        cancelled: 0,
+        failed: 0,
+        interrupted: 0,
+      });
+      runtime.record("work.observed", {
+        signal: "speech",
+        step: "inference",
+        backend: "cpu",
+        modelSize: "medium",
+        loadMs: 94,
+        inferenceMs: 820,
+        modelId: "PRIVATE-MODEL",
+      });
+      runtime.record("work.observed", {
+        signal: "machine",
+        step: "sample",
+        memoryTier: "le16",
+        load: "busy",
+        available: "low",
+        machineName: "PRIVATE-DEVICE",
+      });
+      runtime.record("work.observed", {
+        signal: "terminal",
+        localOrdinal: 1,
+        runRef: "0123456789abcdef",
+        workOrigin: "direct",
+        result: "completed",
+        children: 2,
+        pending: 1,
+        unsuccessful: 0,
+        firstProgressMs: 575,
+        internalNote: "PRIVATE-DETAIL",
+      });
+      runtime.record("work.observed", {
+        signal: "drained",
+        runRef: "0123456789abcdef",
+        pending: 0,
+        unsuccessful: 1,
+        elapsedMs: 1200,
+      });
+      runtime.record("work.observed", {
+        signal: "event_loop_stall",
+        delayMaxMs: 5200,
+        rssMb: 512,
+        databaseMb: 3072,
+      });
+      runtime.record("mcp.turn.summary", {
+        tools: ["scient_compute_run"],
+        toolCalls: [2],
+        toolFailures: [1],
+        toolRecovered: [1],
+        calls: 2,
+        failures: 1,
+        recoveredFailures: 1,
+      });
+      expect(await runtime.flush()).toBe(37);
+      // The current runtime records one delivery diagnostic after a successful upload.
+      expect(await runtime.flush()).toBe(1);
+      expect(
+        store.sqlite
+          .prepare("SELECT count(*) AS n FROM analytics_events WHERE event_name='app.diagnostics'")
+          .get()!.n,
+      ).toBe(1);
       expect(await runtime.pendingCount()).toBe(0);
-      expect(store.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(28);
-      expect(uploads[0]!.body).not.toContain("PRIVATE");
+      expect(store.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(38);
+      for (const upload of uploads) expect(upload.body).not.toContain("PRIVATE");
       expect(
         JSON.parse(
           String(
@@ -217,6 +302,79 @@ it.skipIf(!desktopRoot)(
         stored.batch.find((event: { event: string }) => event.event === "provider.turn.usage")
           .properties,
       ).toMatchObject({ createdBy: "user", creationSource: "web", scheduled: false });
+      expect(
+        stored.batch.find((row) => row.event === "mcp.delegated_task.finished").properties,
+      ).toMatchObject({
+        parentRef: "0123456789abcdef",
+        taskRef: "1234567890abcdef",
+      });
+      const work = stored.batch
+        .filter((row) => row.event === "work.observed")
+        .map((row) => row.properties);
+      expect(work).toHaveLength(8);
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "checkpoint",
+          completed: 1,
+          cancelled: 0,
+        }),
+      );
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "speech",
+          backend: "cpu",
+          inferenceMs: 820,
+        }),
+      );
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "machine",
+          memoryTier: "le16",
+          available: "low",
+        }),
+      );
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "dictation",
+          step: "accepted",
+          edit: "minor",
+          clips: 2,
+          clientOs: "Windows",
+        }),
+      );
+      expect(work).toContainEqual(
+        expect.objectContaining({
+          signal: "experience",
+          step: "switch_ready",
+          route: "linked",
+          elapsedMs: 410,
+        }),
+      );
+      expect(work).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            signal: "terminal",
+            localOrdinal: 1,
+            runRef: "0123456789abcdef",
+            pending: 1,
+            firstProgressMs: 575,
+          }),
+          expect.objectContaining({
+            signal: "drained",
+            runRef: "0123456789abcdef",
+            unsuccessful: 1,
+          }),
+          expect.objectContaining({
+            signal: "event_loop_stall",
+            delayMaxMs: 5200,
+            databaseMb: 3072,
+          }),
+        ]),
+      );
+      expect(JSON.stringify(work)).not.toContain("PRIVATE");
+      expect(
+        stored.batch.find((row) => row.event === "mcp.turn.summary").properties.toolRecovered,
+      ).toEqual([1]);
       for (const provider of ["scient", "omp", "muse", "acpRegistry"]) {
         const events = stored.batch.filter(
           (event: { properties: { provider?: string } }) => event.properties.provider === provider,
@@ -258,15 +416,37 @@ it.skipIf(!desktopRoot)(
         stored.batch.find(
           (event: { event: string }) => event.event === "provider.lifecycle.completed",
         ).properties,
-      ).toMatchObject({ source: "desktop", runtimeSource: "scient_managed" });
+      ).toMatchObject({ runtimeSource: "scient_managed" });
+      expect(
+        store.sqlite
+          .prepare(
+            "SELECT source FROM analytics_events WHERE event_name='provider.lifecycle.completed'",
+          )
+          .get()!.source,
+      ).toBe("desktop");
       expect(
         stored.batch.find((event: { event: string }) => event.event === "scient.operation.skipped")
           .properties,
       ).toMatchObject({ operationKind: "source-import", trigger: "user" });
-      await runtime.setConsent("off");
-      expect(runtime.record("project.opened")).toBe(false);
-      expect(await runtime.flush()).toBe(0);
-      expect(await runtime.deleteData()).toBe(true);
+      // Desktop now resolves availability at startup instead of changing consent in place.
+      await runtime.close();
+      const disabled = createAnalyticsRuntime({ ...options, enabled: false });
+      expect(disabled.record("project.opened")).toBe(false);
+      expect(await disabled.flush()).toBe(0);
+      await disabled.close();
+      // Exercise the gateway's deletion API against this test installation only.
+      const installation = store.sqlite
+        .prepare("SELECT distinct_id FROM analytics_events LIMIT 1")
+        .get()!.distinct_id;
+      const deletion = await originalFetch(new URL("/v1/installations/delete", endpoint), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Scient-Installation-Token": uploads[0]!.token,
+        },
+        body: JSON.stringify({ schema_version: 1, installation_id: installation }),
+      });
+      expect(deletion.status).toBe(202);
       expect(store.sqlite.prepare("SELECT count(*) AS n FROM analytics_events").get()!.n).toBe(0);
       expect(
         store.sqlite.prepare("SELECT posthog_state FROM analytics_deletion_requests").get()!
