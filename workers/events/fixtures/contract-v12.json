@@ -824,6 +824,44 @@
       }
     },
     {
+      "case": "work.observed:fallbacks",
+      "name": "work.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "signal": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "work.observed:representative",
+      "name": "work.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "signal": "terminal",
+        "workOrigin": "direct",
+        "result": "completed",
+        "provider": "codex",
+        "runRef": "0123456789abcdef",
+        "children": 2,
+        "pending": 1,
+        "unsuccessful": 0,
+        "overlap": 3,
+        "queued": true,
+        "started": true,
+        "queueMs": 5,
+        "elapsedMs": 8400,
+        "firstProgressMs": 750,
+        "longestGapMs": 3000,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
       "case": "provider.turn.interrupted:fallbacks",
       "name": "provider.turn.interrupted",
       "privacyLevel": "product",
@@ -2974,6 +3012,21 @@
       }
     },
     {
+      "case": "work.observed:severe-stall",
+      "name": "work.observed",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "signal": "event_loop_stall",
+        "delayMaxMs": 5200,
+        "rssMb": 512,
+        "databaseMb": 3072,
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
       "case": "scient.operation.started:capture-v2-interactive-started",
       "name": "scient.operation.started",
       "privacyLevel": "product",
@@ -3413,6 +3466,22 @@
         "modelKey": "gpt-5.6-sol",
         "failureClass": "provider_error",
         "durationBucket": "unknown",
+        "appVersion": "0.6.8",
+        "buildChannel": "stable",
+        "contractRevision": "12"
+      }
+    },
+    {
+      "case": "mcp.delegated_task.finished:delegated-references",
+      "name": "mcp.delegated_task.finished",
+      "privacyLevel": "product",
+      "consentLevel": "product",
+      "properties": {
+        "taskRef": "1234567890abcdef",
+        "parentRef": "6543210987abcdef",
+        "status": "completed",
+        "callerProvider": "other",
+        "targetProvider": "other",
         "appVersion": "0.6.8",
         "buildChannel": "stable",
         "contractRevision": "12"
@@ -6304,6 +6373,7 @@
         "tools": ["scient_compute_run", "scient_theme_set", "request_secret"],
         "toolCalls": [3, 2, 1],
         "toolFailures": [1, 1, 0],
+        "toolRecovered": [1, 0, 0],
         "toolCancelled": [0, 0, 0],
         "toolMs": [9000, 400, 30000],
         "toolMaxMs": [6000, 300, 30000],
