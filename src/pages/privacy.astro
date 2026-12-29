@@ -11,7 +11,7 @@ import Layout from "../layouts/Layout.astro";
   <Prose
     eyebrow="Last updated 29 December 2026"
     title="Privacy."
-    intro="Scient Desktop analytics never include your prompts, conversations, file contents, voice recordings or transcripts."
+    intro="Scient Desktop analytics never include your prompts, conversations, file contents, research results, voice recordings or transcripts."
   >
     <section class="content-section" aria-labelledby="privacy-app">
       <p class="content-section__label">Scient Desktop</p>
@@ -19,37 +19,46 @@ import Layout from "../layouts/Layout.astro";
         <h2 id="privacy-app">What we measure</h2>
         <h3>App use and performance</h3>
         <p>
-          To improve Scient, we track which features, agents and models people use, how quickly the
-          app responds and where errors occur.
+          We collect data about the features you use and your browsing activity in Scient. We track
+          response times and errors to improve the app.
         </p>
-        <h3>Accounts and devices</h3>
+        <h3>Providers</h3>
         <p>
-          We may link usage to your sign-in email and your provider's plan. This includes the names
-          of sites you visit in Scient's browser, but never the rest of the address. Our team may
-          use AI tools to review this information.
+          We record which AI providers, agents and models you use. When available, we may link your
+          usage to your sign-in email and subscription plan.
         </p>
+        <h3>What your AI provider receives</h3>
         <p>
-          We use device and network data to recognize installations and estimate location. Questions
-          about your work, field and role are optional.
-        </p>
-        <h3>Connected AI services</h3>
-        <p>
-          When you use an AI service, it receives your request and the context it needs to respond.
-          Its own privacy policy applies.
+          Your provider receives your request and the context it needs to respond. Its own privacy
+          policy applies.
         </p>
         <details>
-          <summary>How we measure dictation and performance</summary>
+          <summary>Voice dictation</summary>
           <p>
-            For dictation, we measure things like processing time, audio quality warnings and how
-            much text you edit. Voice analytics exclude your personal vocabulary and individual
-            keystrokes.
-          </p>
-          <p>
-            Performance data includes device capabilities, resource use, errors and connection
-            interruptions. Desktop analytics also exclude research results, passwords, API keys and
-            access tokens.
+            <strong>
+              We never receive your voice recordings or transcripts through analytics.
+            </strong>
+            We measure processing time, audio quality warnings and how much of the dictated text you
+            edit. Analytics never include your personal vocabulary or individual keystrokes.
           </p>
         </details>
+        <details>
+          <summary>How we use this data</summary>
+          <p>
+            Our team may use AI tools to review app activity linked to your sign-in email. Sharing
+            your field, role and type of work is optional.
+          </p>
+          <p>
+            We use device and network data to recognize installations and estimate location. To
+            understand slowdowns, we measure device capabilities, resource use and connection
+            interruptions.
+          </p>
+        </details>
+        <p>
+          <a class="inline-link" href="/docs/telemetry/">
+            What we collect and how to turn off analytics
+          </a>
+        </p>
       </div>
     </section>
 
